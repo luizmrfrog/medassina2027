@@ -246,6 +246,8 @@ Os documentos existentes nessa camada são:
 - `standards/deployment.md`
 - `standards/testing.md`
 - `standards/browser-compatibility.md`
+- `standards/responsive-design.md`
+- `standards/animation-design.md`
 
 ### 5.4. Camada de documentação
 
@@ -278,18 +280,9 @@ docs/
 
 Deverá registrar as decisões que orientam a evolução da plataforma.
 
-As regras operacionais ficam em `.cursor/rules/`:
+As regras operacionais ficam em `.cursor/rules/`. Somente `project-governance.mdc` é carregada sempre.
 
-- `.cursor/rules/project-governance.mdc`
-- `.cursor/rules/frontend-architecture.mdc`
-- `.cursor/rules/visual-excellence.mdc`
-- `.cursor/rules/design-system.mdc`
-- `.cursor/rules/responsive-design.mdc`
-- `.cursor/rules/animation-design.mdc`
-- `.cursor/rules/accessibility.mdc`
-- `.cursor/rules/performance.mdc`
-- `.cursor/rules/seo.mdc`
-- `.cursor/rules/quality-assurance.mdc`
+Os procedimentos ficam em `docs/operations/`, e a situação de cada projeto em `docs/projetos.md`.
 
 ## 6. Relação entre os projetos
 
@@ -530,10 +523,9 @@ Este documento deverá ser interpretado em conjunto com:
 - `docs/architecture/shared-resources.md`
 - `docs/architecture/project-isolation.md`
 - `docs/architecture/static-architecture.md`
-- `docs/decisions/2026-12-26-alinhamento-documental.md`
-- `docs/decisions/2026-12-27-arquitetura-estatica-nodejs-npm.md`
-- `docs/decisions/2026-12-27-vite-toolchain.md`
-- `docs/decisions/2026-12-27-infraestrutura-compartilhada.md`
+- `docs/decisions/README.md`, com o índice das decisões
+- `docs/projetos.md`
+- `docs/operations/README.md`
 - `standards/design-system.md`
 - `standards/visual-identity.md`
 - `standards/frontend-standards.md`
@@ -546,16 +538,6 @@ Este documento deverá ser interpretado em conjunto com:
 - `standards/deployment.md`
 - `standards/testing.md`
 - `standards/browser-compatibility.md`
-- `.cursor/rules/project-governance.mdc`
-- `.cursor/rules/frontend-architecture.mdc`
-- `.cursor/rules/visual-excellence.mdc`
-- `.cursor/rules/design-system.mdc`
-- `.cursor/rules/responsive-design.mdc`
-- `.cursor/rules/animation-design.mdc`
-- `.cursor/rules/accessibility.mdc`
-- `.cursor/rules/performance.mdc`
-- `.cursor/rules/seo.mdc`
-- `.cursor/rules/quality-assurance.mdc`
 
 Os documentos específicos detalham os requisitos que esta visão geral explica em nível arquitetural.
 

@@ -1,5 +1,5 @@
-import { cpSync, createReadStream, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { extname, join, relative, resolve } from 'node:path';
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { getProject, REPO_ROOT, SHARED_ROOT } from './projects.mjs';
 
@@ -38,20 +38,51 @@ function collectHtmlEntries(directory, root = directory, entries = {}) {
   return entries;
 }
 
-function copyDirectory(sourceDir, destinationDir) {
-  if (!existsSync(sourceDir)) {
-    return;
+// Arquivos de servidor e de busca que ficam na raiz da saída do projeto.
+const PUBLIC_ROOT_FILES = ['.htaccess', 'robots.txt', 'sitemap.xml'];
+
+function listFiles(directory) {
+  if (!existsSync(directory)) {
+    return [];
   }
 
-  mkdirSync(destinationDir, { recursive: true });
-  cpSync(sourceDir, destinationDir, { recursive: true });
+  return readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+// Copia somente os arquivos citados no HTML, CSS ou JavaScript gerado.
+function copyReferencedAssets(sourceDir, outDir, publicPrefix) {
+  const output = listFiles(outDir)
+    .filter((filePath) => ['.html', '.css', '.js'].includes(extname(filePath)))
+    .map((filePath) => readFileSync(filePath, 'utf8'))
+    .join('\n');
+
+  for (const filePath of listFiles(sourceDir)) {
+    const publicPath = `${publicPrefix}/${relative(sourceDir, filePath).replaceAll('\\', '/')}`;
+
+    if (!output.includes(publicPath) && !output.includes(encodeURI(publicPath))) {
+      continue;
+    }
+
+    const destination = resolve(outDir, publicPath);
+    mkdirSync(dirname(destination), { recursive: true });
+    copyFileSync(filePath, destination);
+  }
 }
 
 function copyProjectAssetsPlugin(project) {
   return {
     name: 'medassina-copy-project-assets',
     closeBundle() {
-      copyDirectory(resolve(project.root, 'assets'), resolve(project.outDir, 'assets'));
+      copyReferencedAssets(resolve(project.root, 'assets'), project.outDir, 'assets');
+
+      for (const fileName of PUBLIC_ROOT_FILES) {
+        const source = resolve(project.root, fileName);
+        if (existsSync(source)) {
+          copyFileSync(source, resolve(project.outDir, fileName));
+        }
+      }
     },
   };
 }
@@ -98,7 +129,7 @@ function copySharedAssetsPlugin(project) {
         return;
       }
 
-      copyDirectory(sharedAssetsDir, resolve(project.outDir, 'assets', 'shared'));
+      copyReferencedAssets(sharedAssetsDir, project.outDir, 'assets/shared');
     },
   };
 }

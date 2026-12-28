@@ -1,7 +1,7 @@
 # AGENTS.md
 # MEDASSINA — Diretrizes para agentes de IA
 
-Versão: 1.7  
+Versão: 1.8  
 Escopo: Repositório completo da plataforma digital Medassina  
 Aplicação: Site institucional e 15 sites de congressos
 
@@ -51,11 +51,14 @@ A plataforma Medassina possui uma hierarquia documental obrigatória. Todos os a
 3. `standards/`: fonte oficial dos requisitos e padrões específicos de cada domínio técnico, visual, funcional e operacional.
 4. `AGENTS.md`: regras de governança, comportamento, procedimentos e limites de atuação dos agentes.
 5. `.cursor/rules/`: instruções operacionais que orientam o Cursor na aplicação das decisões e padrões da plataforma.
-6. Documentação específica do projeto: identidade, conteúdo e particularidades do site institucional ou do congresso.
+6. Documentação específica do projeto e `docs/architecture/`: identidade, conteúdo, particularidades e explicação da arquitetura.
 7. Documentação oficial das ferramentas e tecnologias utilizadas.
 
 ## 2.2. Regras de interpretação
 
+- `docs/decisions/` registra as decisões do usuário e tem a autoridade delas.
+- `docs/projetos.md` é a fonte do nome oficial, da situação, da autorização e das pendências de cada projeto. A "etapa vigente" citada por agentes e skills é a que está nesse registro.
+- `docs/archive/` guarda documentos superados e não orienta o trabalho.
 - Os documentos em `standards/` são a fonte de verdade para os requisitos específicos de seus respectivos domínios.
 - As Cursor Rules devem orientar a aplicação desses padrões. Elas não substituem nem contradizem os padrões oficiais.
 - Regras gerais deverão respeitar requisitos específicos definidos nos documentos oficiais.
@@ -87,7 +90,7 @@ A hierarquia documental aprovada permanece inalterada. Rules, Agents e Skills s�
 
 | Instrumento | Localização | Finalidade |
 |---|---|---|
-| Rules | `.cursor/rules/` | Instruções operacionais persistentes que orientam a aplicação dos padrões. |
+| Rules | `.cursor/rules/` | Instruções curtas que orientam a aplicação dos padrões. Só `project-governance.mdc` é carregada sempre. |
 | Agents | `.cursor/agents/` | Papéis especializados que o agente principal pode delegar. |
 | Skills | `.cursor/skills/<nome>/SKILL.md` | Procedimentos executáveis para uma tarefa específica. |
 
@@ -192,7 +195,7 @@ A versão sem barra final redireciona de forma permanente para a versão com bar
 
 Cada congresso é uma landing page: um único `index.html` na URL permanente. Visão, Local, Minicursos, Científico, Hotel e Ingresso são seções dessa landing page. Não criar páginas separadas para essas áreas.
 
-Área do Congressista é backend externo. Na navegação e no rodapé ela é somente um botão. Não criar seção, página, pasta ou URL própria. Sem link oficial enviado, o botão permanece sem destino. Não inventar URL.
+Área do Congressista é backend externo. Na navegação e no rodapé ela é somente um botão. Não criar seção, página, pasta ou URL própria. Sem link oficial enviado, o botão permanece visível e sem destino, com estado acessível de indisponível. Não inventar URL.
 
 A única página HTML adicional é Anais, por exemplo `https://medassina.com.br/conem/anais/`, com `anais/index.html` próprio. Ela apresenta a edição vigente e preserva o arquivo histórico para download das publicações anteriores. Essa página não cria URL por ano.
 

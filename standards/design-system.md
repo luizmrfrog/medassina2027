@@ -1,7 +1,7 @@
 # DESIGN SYSTEM
 ## Plataforma Digital Medassina
 
-**Versão:** 1.6  
+**Versão:** 1.7  
 **Status:** Finalizado  
 **Escopo:** Site institucional Medassina + 15 sites de congressos  
 **Revisão:** 2026-12-28 — identidade escura do CONEM aprovada pelo usuário. Demais paletas dos congressos permanecem as da tabela oficial.
@@ -765,7 +765,6 @@ Estrutura de referência:
 shared/
 ├── components/
 │   └── legal-modal/
-│       ├── legal-modal.html
 │       ├── legal-modal.css
 │       └── legal-modal.js
 │
@@ -875,7 +874,7 @@ Todos os componentes e módulos deverão funcionar adequadamente em dispositivos
 
 O sistema deverá utilizar layouts flexíveis, grids adaptáveis e unidades responsivas.
 
-As configurações de breakpoints deverão seguir `.cursor/rules/responsive-design.mdc`.
+As configurações de breakpoints deverão seguir `standards/responsive-design.md`.
 
 Não será permitido considerar um componente aprovado apenas porque funciona em desktop.
 
@@ -933,50 +932,48 @@ Referência:
 
 ```text
 shared/
+├── assets/logos/
 ├── components/
-│   ├── navigation/
-│   ├── hero/
+│   ├── congress-header/
 │   ├── countdown/
-│   ├── publication-card/
+│   ├── dialog/
 │   ├── legal-modal/
-│   └── footer/
-│
-├── content/
-│   └── legal/
-│       └── politicas.md
-│
+│   ├── publication-card/
+│   ├── site-footer/
+│   ├── skip-link/
+│   └── ticket-status/
+├── content/legal/politicas.md
 ├── styles/
-│   ├── tokens/
-│   │   ├── core.css
-│   │   ├── medassina.css
-│   │   └── congressos.css
 │   ├── base/
+│   ├── tokens/        core.css e medassina.css
 │   └── utilities/
-│
-├── scripts/
-├── assets/
 └── utilities/
 
-site/
-└── medassina/
-    ├── assets/
-    ├── styles/
-    ├── scripts/
-    └── ...
+site/medassina/
+├── index.html
+├── 404.html
+├── .htaccess
+├── robots.txt
+├── sitemap.xml
+├── scripts/
+└── styles/
 
-congressos/
-└── conem/
-    ├── assets/
-    │   └── publications/
-    │       ├── covers/
-    │       └── files/
-    ├── content/
-    ├── styles/
-    ├── scripts/
-    └── ...
+congressos/<slug>/
+├── index.html
+├── anais/index.html
+├── sitemap.xml
+├── config/congress.js
+├── content/
+├── assets/
+│   ├── fonts/
+│   ├── img/
+│   ├── logos/
+│   └── publications/  covers/ e files/, quando houver Anais
+├── scripts/
+└── styles/
 ```
 
-A estrutura interna definitiva deverá ser validada durante a implementação do projeto piloto.
+Essa é a estrutura existente em 2026-12-28. O Hero e a composição das páginas são locais de cada projeto. O CONEM mantém também `design-system/`, exclusivo dele. A paleta de cada congresso fica no próprio projeto, e não em um arquivo central.
 
 Os arquivos compartilhados não deverão conter conteúdo ou identidade visual exclusiva de um projeto.
 
@@ -987,6 +984,8 @@ Os arquivos de publicações deverão permanecer organizados dentro do respectiv
 ## 20. Processo de implementação e validação
 
 A implementação do Design System deverá seguir um processo progressivo.
+
+Este é o único processo oficial. Ao concluir uma etapa, apresentar o resultado e aguardar aprovação explícita do usuário antes da seguinte. Silêncio não é aprovação. A autorização de cada projeto fica em `docs/projetos.md`. Correções técnicas de baixo risco seguem a autonomia definida em `AGENTS.md`.
 
 ### Etapa 1 — Fundamentos
 
@@ -1022,7 +1021,7 @@ Corrigir problemas identificados e melhorar os componentes compartilhados sem co
 
 Utilizar a infraestrutura validada para desenvolver os demais congressos e o site institucional, respeitando suas identidades e necessidades próprias.
 
-A aprovação de cada projeto deverá seguir o processo independente definido em `.cursor/rules/quality-assurance.mdc` e `standards/testing.md`.
+A aprovação de cada projeto deverá seguir o processo independente definido em `standards/testing.md`.
 
 ## 21. Critérios de qualidade do Design System
 

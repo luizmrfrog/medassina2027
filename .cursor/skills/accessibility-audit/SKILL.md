@@ -17,7 +17,7 @@ Auditar acessibilidade com referência WCAG 2.2 AA e registrar evidências, falh
 
 ## Pré-requisitos
 
-1. Ler `standards/accessibility.md` e `.cursor/rules/accessibility.mdc`.
+1. Ler `standards/accessibility.md`.
 2. Identificar componentes interativos da página.
 3. Ter a página renderizada. Análise só de código é insuficiente para concluir a auditoria.
 
@@ -41,8 +41,7 @@ Auditar acessibilidade com referência WCAG 2.2 AA e registrar evidências, falh
 
 - `standards/accessibility.md`
 - `standards/design-system.md` para contraste das paletas
-- `.cursor/rules/accessibility.mdc`
-- `.cursor/rules/animation-design.mdc`
+- `standards/animation-design.md`
 
 ## Critérios de validação
 

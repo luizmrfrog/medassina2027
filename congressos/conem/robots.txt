@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://medassina.com.br/conem/sitemap.xml

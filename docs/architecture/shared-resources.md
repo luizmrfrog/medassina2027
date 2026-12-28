@@ -256,7 +256,7 @@ O núcleo compartilhado deverá consumir variáveis, sem depender de códigos he
 
 Localização:
 
-`shared/scripts/`
+`shared/components/<nome>/`, junto do componente, ou `shared/utilities/`. Não existe `shared/scripts/`.
 
 Deverão conter comportamentos JavaScript reutilizáveis.
 

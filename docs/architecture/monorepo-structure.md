@@ -66,7 +66,6 @@ medassina-congressos/
 ├── shared/
 │   ├── components/
 │   ├── styles/
-│   ├── scripts/
 │   ├── assets/
 │   │   └── logos/
 │   ├── utilities/
@@ -96,9 +95,16 @@ medassina-congressos/
 │   ├── cscmed/
 │   └── ctem/
 │
+├── .github/workflows/
+│
 └── docs/
     ├── architecture/
-    └── decisions/
+    ├── archive/
+    ├── decisions/
+    ├── operations/
+    ├── qa/
+    ├── references/
+    └── projetos.md
 ```
 
 Essa estrutura representa a organização arquitetural de referência. Os diretórios poderão ser criados progressivamente conforme cada etapa de implementação.
@@ -161,8 +167,6 @@ Diretório centralizado dos scripts de automação do monorepo.
 
 A lógica de desenvolvimento, build e testes deverá ser centralizada nesse diretório, recebendo o identificador do projeto e executando somente as operações necessárias para ele.
 
-Esse diretório não substitui `shared/scripts/`, reservado a comportamentos frontend reutilizáveis.
-
 Não duplicar a mesma lógica de automação em 16 implementações independentes.
 
 A centralização da automação não elimina a independência dos 16 projetos. Cada projeto deverá continuar podendo ser desenvolvido, testado, preparado e publicado individualmente.
@@ -174,6 +178,7 @@ Os arquivos atuais de automação são:
 - `scripts/run-dev.mjs`
 - `scripts/run-build.mjs`
 - `scripts/run-test.mjs`
+- `scripts/run-shared-test.mjs`
 
 ## 5. Diretório .cursor/
 
@@ -196,22 +201,11 @@ Arquivos atuais:
 - `seo.mdc`
 - `quality-assurance.mdc`
 
-As regras deverão orientar a execução dos padrões oficiais sem substituí-los.
+Somente `project-governance.mdc` é carregada sempre. As demais entram conforme o arquivo editado ou a tarefa. Todas apontam para `standards/`, sem repetir os requisitos.
 
 ### 5.2. agents/
 
-Armazena definições de agentes especializados, quando houver necessidade real de separar responsabilidades.
-
-Exemplos de especializações futuras:
-
-- Arquitetura.
-- Frontend.
-- Direção de arte.
-- SEO.
-- Acessibilidade.
-- QA.
-
-Não criar agentes especializados sem uma necessidade concreta.
+Armazena os sete agentes especializados: `frontend-developer`, `ui-ux-designer`, `qa-engineer`, `seo-specialist`, `accessibility-specialist`, `performance-engineer` e `architecture-reviewer`. Funções e limites estão em `AGENTS.md`.
 
 ### 5.3. skills/
 
@@ -265,16 +259,7 @@ As paletas oficiais institucionais e dos 15 congressos deverão seguir `standard
 
 ### 6.3. scripts/
 
-Armazena scripts JavaScript reutilizáveis.
-
-Exemplos:
-
-- Comportamentos de componentes compartilhados.
-- Funções de interface.
-- Inicialização de recursos comuns.
-- Comportamentos funcionais reutilizáveis.
-
-Os scripts deverão evitar dependências desnecessárias entre projetos.
+Não existe `shared/scripts/`. O JavaScript reutilizável fica junto do componente, em `shared/components/<nome>/`, ou em `shared/utilities/`.
 
 ### 6.4. assets/
 
@@ -481,45 +466,29 @@ Exemplo:
 
 ```text
 congressos/conem/
-│
 ├── index.html
+├── sitemap.xml
+├── vite.config.js
 ├── anais/
 │   └── index.html
-│
 ├── assets/
-│   ├── images/
-│   ├── icons/
-│   ├── logos/
 │   ├── fonts/
-│   └── publications/
+│   ├── img/
+│   ├── logos/
+│   └── publications/     quando houver Anais
 │       ├── covers/
 │       └── files/
-│
-├── styles/
-│   ├── main.css
-│   ├── components.css
-│   └── responsive.css
-│
-├── scripts/
-│   ├── main.js
-│   └── modules/
-│
+├── config/
+│   └── congress.js
 ├── content/
-│   ├── pages/
-│   ├── speakers/
-│   ├── schedule/
-│   ├── courses/
-│   ├── scientific/
-│   ├── annals/
-│   ├── hotel/
-│   └── sponsors/
-│
-└── config/
-    ├── project.js
-    └── integrations.js
+├── design-system/        exclusivo do CONEM
+├── scripts/
+│   └── main.js
+└── styles/
+    └── main.css
 ```
 
-Essa estrutura é uma referência organizacional, não um template obrigatório de interface.
+Essa é a estrutura existente do piloto, não um template obrigatório de interface.
 
 Os diretórios poderão ser adaptados conforme as necessidades reais do congresso.
 
@@ -691,7 +660,7 @@ Documentos atuais:
 - `project-isolation.md`
 - `static-architecture.md`
 
-Não há, neste momento, documentos futuros de arquitetura já nomeados e ainda inexistentes.
+A proposta do site-base foi arquivada em `docs/archive/`.
 
 ### 11.2. decisions/
 
@@ -699,18 +668,27 @@ Armazena decisões arquiteturais e técnicas relevantes.
 
 As decisões deverão registrar:
 
-- Contexto.
+- Data e situação.
 - Problema.
-- Alternativas consideradas.
 - Decisão aprovada.
+- Alternativas consideradas.
 - Consequências.
-- Data e versão.
+- Decisão substituída, quando houver.
+
+O índice e o modelo estão em `docs/decisions/README.md`.
 
 Não duplicar integralmente documentos oficiais.
 
-### 11.3. Procedimentos operacionais
+### 11.3. operations/
 
-Procedimentos recorrentes de desenvolvimento, validação, publicação e rollback ainda não possuem diretório próprio. Quando forem documentados, deverão respeitar `standards/` e as decisões registradas em `docs/decisions/`.
+Armazena os procedimentos de publicação e recuperação, virada de edição, publicação de Anais e página institucional.
+
+### 11.4. Outros
+
+- `docs/projetos.md`: nome oficial, situação, autorização e pendências dos 16 projetos.
+- `docs/qa/`: matriz de qualidade e evidências.
+- `docs/references/`: site da edição anterior, sem rastreadores.
+- `docs/archive/`: documentos superados.
 
 ## 12. Regras de compartilhamento
 

@@ -1,7 +1,8 @@
 # Infraestrutura compartilhada do monorepo
 
 Data: 2026-12-27  
-Status: Implementado para validação
+Status: Implementado para validação  
+Atualização: desde 2026-12-28, o build copia somente os assets citados nas páginas
 
 ## Contexto
 

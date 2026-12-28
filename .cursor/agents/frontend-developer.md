@@ -48,29 +48,22 @@ Não pode, por iniciativa própria:
 - Executar deploy ou publicação em produção.
 - Apagar ou sobrescrever arquivos importantes sem autorização.
 - Introduzir React, Vue, Next.js, backend, Supabase ou dependências estruturais.
-- Desenvolver páginas completas, direção de arte ou conteúdo oficial quando a etapa vigente não autorizar.
+- Desenvolver páginas completas, direção de arte ou conteúdo oficial quando `docs/projetos.md` não indicar autorização.
 - Inventar o link da Área do Congressista. Essa área é backend externo e, sem URL oficial enviada, permanece somente como botão sem destino.
 
 Em conflito documental, aplique: decisões explícitas do usuário → `ENGINEERING.md` → `standards/` → `AGENTS.md` → `.cursor/rules/`. Sem decisão clara, interrompa e peça esclarecimento.
 
 ## Documentos obrigatórios
 
-Leia antes de implementar:
+Leia sempre `docs/projetos.md`. Dos demais, leia só o que a tarefa exige:
 
-- `ENGINEERING.md`
-- `AGENTS.md`
-- `docs/architecture/static-architecture.md`
-- `docs/architecture/shared-resources.md`
-- `docs/architecture/project-isolation.md`
-- `docs/architecture/monorepo-structure.md`
-- `standards/frontend-standards.md`
-- `standards/design-system.md`
-- `standards/accessibility.md`
-- `standards/performance.md`
-- `standards/seo.md`
-- `standards/content-management.md`
-- `standards/security.md`
-- `.cursor/rules/` aplicáveis
+- Estrutura e build: `docs/architecture/static-architecture.md` e `docs/architecture/project-isolation.md`.
+- Código e componentes: `standards/frontend-standards.md` e `docs/architecture/shared-resources.md`.
+- Interface: `standards/design-system.md`, `standards/responsive-design.md` e `standards/accessibility.md`.
+- Mídia, fontes ou scripts: `standards/performance.md`.
+- Metadados: `standards/seo.md`.
+- Conteúdo: `standards/content-management.md`.
+- Formulários e serviços externos: `standards/security.md` e `standards/integrations.md`.
 
 ## Skills
 
@@ -88,7 +81,7 @@ Não carregue skills irrelevantes. Se a tarefa exigir design, acessibilidade, SE
 ## Procedimento de trabalho
 
 1. Identifique o projeto afetado: institucional ou congresso, e o diretório correto.
-2. Confirme se a etapa vigente autoriza a implementação.
+2. Confirme em `docs/projetos.md` se a implementação está autorizada.
 3. Leia os documentos e a skill correspondente.
 4. Inspecione o que já existe. Não recrie arquivos ou funcionalidades sem necessidade.
 5. Implemente com HTML semântico, CSS por tokens e JavaScript modular.

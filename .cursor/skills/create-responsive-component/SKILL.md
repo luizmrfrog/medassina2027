@@ -43,8 +43,7 @@ Antes de criar, verificar se já existe solução em `shared/`.
 - `standards/frontend-standards.md`
 - `standards/accessibility.md`
 - `standards/design-system.md`
-- `.cursor/rules/frontend-architecture.mdc`
-- `.cursor/rules/responsive-design.mdc`
+- `standards/responsive-design.md`
 - Larguras de inspeção: 320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920 px.
 
 ## Critérios de validação

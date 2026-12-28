@@ -58,7 +58,6 @@ Se houver conflito sem decisão clara, recomende interromper e pedir esclarecime
 - `docs/architecture/static-architecture.md`
 - `docs/decisions/`
 - `.cursor/rules/project-governance.mdc`
-- `.cursor/rules/frontend-architecture.mdc`
 
 ## Skills
 

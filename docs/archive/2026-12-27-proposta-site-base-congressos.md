@@ -1,5 +1,7 @@
 # Proposta técnica — site-base dos congressos
 
+> **Arquivada em 2026-12-28. Não usar como orientação.** O documento mistura situações já superadas. Consulte `docs/projetos.md`, `docs/architecture/` e `docs/decisions/`.
+
 **Versão:** 1.5  
 **Status:** Revisada após landing page única e Área do Congressista como botão  
 **Data:** 2026-12-27  
@@ -137,7 +139,7 @@ Lucide, carregado de `unpkg.com/lucide@latest`, usado em menu, benefícios, loca
 | Unsplash | Fundo do local | Imagem de terceiros |
 | YouTube | Capas e iframes com autoplay | Depoimentos |
 | WhatsApp | `wa.me/5562981901910` | Contato e suporte |
-| Eventogyn | Área do congressista e submissão | Integração externa |
+| Plataforma externa da edição de 2026 | Área do congressista e submissão | Integração externa |
 | Jotform | Proposta de minicurso | Integração externa |
 | Letsbook / Atlantica | Reserva do hotel | Link comercial |
 | Google Docs | Escala de apresentações | Documento externo |
@@ -268,7 +270,7 @@ Um único campo `registration.status` controla Hero, botões, seção de ingress
 | `closed` | Inscrições encerradas | Sem destino de compra |
 | `coming-soon` | Inscrições em breve | Sem destino de compra |
 
-O estado inicial da estrutura-base é `available`. Sem `href` confirmado, o botão não aponta para um link inventado nem para o Eventogyn do CONEM.
+O estado inicial da estrutura-base é `available`. Sem `href` confirmado, o botão não aponta para um link inventado nem para a plataforma da edição de 2026.
 
 O original mistura `Esgotado` e `Inscrições encerradas` no mesmo fluxo. Na arquitetura, esses são estados distintos. O CONEM 2026 da referência não define automaticamente o estado do piloto.
 
@@ -365,9 +367,9 @@ Não confirmar como vigentes, porque pertencem à referência do CONEM 2026 ou n
 - Local Shopping RioMar Recife como dado republicável.
 - Preços R$ 260, R$ 305, ISS de 5%, desconto de 30% e promocode `CONEM26`.
 - Taxa de submissão R$ 55,00.
-- Links de Eventogyn, Jotform, Letsbook, Google Docs e WhatsApp.
+- Links da plataforma de 2026, Jotform, Letsbook, Google Docs e WhatsApp.
 - Telefones divergentes: `(63) 99242-1841` no rodapé e `+55 (62) 98190-1910` nos links.
-- E-mails `adm@medassina.com.br` e `privacidade@eventogyn.com.br` aparecem no arquivo; o uso público depende da fonte oficial já aprovada em `politicas.md`, sem reescrevê-la.
+- E-mails de contato aparecem no arquivo; o uso público depende da fonte oficial já aprovada em `politicas.md`, sem reescrevê-la.
 - Instagram sem URL.
 - Nomes Kleyviany, Amanda e Lucas, instituições e vídeos.
 - Patrocinadores MedGrupo, Dasa Educa, Smart e o arquivo `c1b.webp`.

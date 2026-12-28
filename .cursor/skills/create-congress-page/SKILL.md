@@ -21,7 +21,7 @@ Não use esta skill para o site institucional em `site/medassina/`.
 
 ## Pré-requisitos
 
-1. Confirmar que a etapa vigente autoriza desenvolvimento de páginas. Sem autorização, pare.
+1. Confirmar em `docs/projetos.md` que o desenvolvimento do projeto está autorizado e usar o nome oficial registrado. Sem autorização, pare.
 2. Identificar o slug e o diretório `congressos/<slug>/`. Não usar `congresses/`.
 3. Ler `ENGINEERING.md`, `AGENTS.md`, `standards/design-system.md`, `standards/content-management.md`, `standards/seo.md` e `docs/architecture/project-isolation.md`.
 4. Consultar a identidade e o conteúdo oficial do congresso. Se faltar dado, marcar como pendente.
@@ -34,7 +34,7 @@ Não use esta skill para o site institucional em `site/medassina/`.
 3. Não criar páginas, pastas ou URLs para Local, Hotel, Minicursos, Científico, Visão, Área do Congressista ou Ingresso.
 4. Não criar diretório, página ou URL por ano ou edição.
 5. Montar HTML semântico com `lang="pt-BR"`, um `h1` e landmarks adequados.
-6. Incluir a navegação principal nesta ordem: VISÃO, LOCAL, MINICURSOS, CIENTÍFICO, ANAIS, ÁREA DO CONGRESSISTA, INGRESSO. ANAIS é obrigatório, inclusive no mobile. Visão, Local, Minicursos, Científico e Ingresso apontam para âncoras da própria página. ANAIS aponta para `/<slug>/anais/`. ÁREA DO CONGRESSISTA é somente um botão para o backend externo. Sem link oficial enviado, o botão permanece visível e sem destino. Não inventar URL.
+6. Incluir a navegação principal nesta ordem: VISÃO, LOCAL, MINICURSOS, CIENTÍFICO, ANAIS, ÁREA DO CONGRESSISTA, INGRESSO. ANAIS é obrigatório, inclusive no mobile. Visão, Local, Minicursos, Científico e Ingresso apontam para âncoras da própria página. ANAIS aponta para `/<slug>/anais/`. ÁREA DO CONGRESSISTA é somente um botão para o backend externo. Sem link oficial enviado, o botão permanece visível, com `aria-disabled="true"` e nome acessível que informa a pendência. Não inventar URL.
 7. Na landing page, prever Hero com contador abaixo da navegação. Seguir `build-hero-section` e `implement-countdown`.
 8. Prever hotel parceiro na landing page. Sem dados confirmados, usar exatamente: `Informações sobre hospedagem em breve`.
 9. No rodapé, incluir o acionamento do `LegalModal` com o texto `Políticas, privacidade, proteção de dados e cancelamento`. Seguir `implement-legal-modal`.

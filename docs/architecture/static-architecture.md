@@ -217,6 +217,8 @@ Os comandos deverão utilizar nomes previsíveis:
 | Testes | `test:nome-do-projeto` |
 | Build geral | `build:all` |
 | Testes gerais | `test:all` |
+| Testes compartilhados | `test:shared` |
+| Capturas do piloto | `screenshots:conem` |
 
 Os nomes deverão utilizar os identificadores permanentes dos projetos:
 
@@ -255,7 +257,7 @@ Cada build gera a saída em `dist/<projeto>/`. O site institucional usa `base: '
 
 Os recursos de `shared/` podem ser importados com o alias `@shared`. O resultado publicado não depende de arquivos externos ao diretório de saída do projeto.
 
-O build institucional incorpora as logomarcas de `shared/assets/` em `dist/medassina/assets/shared/`. Os congressos incorporam no próprio bundle os componentes, estilos e o conteúdo jurídico que utilizam.
+O build copia somente os assets citados no HTML, CSS ou JavaScript gerado. O build institucional incorpora as logomarcas utilizadas de `shared/assets/` em `dist/medassina/assets/shared/`. Os congressos incorporam no próprio bundle os componentes, estilos e o conteúdo jurídico que utilizam.
 
 Não adotar dependências ou ferramentas adicionais sem justificativa técnica.
 
