@@ -2,6 +2,24 @@ import { getFocusableElements, trapFocus } from '../../utilities/focus.js';
 import { lockScroll, unlockScroll } from '../../utilities/scroll-lock.js';
 import './dialog.css';
 
+function createCloseIcon() {
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('class', 'shared-dialog__close-icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M7 7l10 10M17 7L7 17');
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '2');
+  path.setAttribute('stroke-linecap', 'round');
+  icon.append(path);
+
+  return icon;
+}
+
 export function createDialog({
   id,
   title,
@@ -29,7 +47,12 @@ export function createDialog({
   closeButton.className = 'shared-dialog__close';
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', closeLabel);
-  closeButton.textContent = closeLabel;
+
+  const closeLabelElement = document.createElement('span');
+  closeLabelElement.className = 'shared-dialog__close-label';
+  closeLabelElement.textContent = closeLabel;
+
+  closeButton.append(createCloseIcon(), closeLabelElement);
 
   const body = document.createElement('div');
   body.className = 'shared-dialog__body';

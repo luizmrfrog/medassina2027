@@ -10,6 +10,7 @@ import { initNavbar } from '../design-system/js/navbar.js';
 import { initReveal } from '../design-system/js/reveal.js';
 import { initMediaFallback } from '../design-system/js/media-fallback.js';
 import { initSpeakerCarousel } from '../design-system/js/speakers.js';
+import { initProgress } from '../design-system/js/progress.js';
 import '../styles/overrides.css';
 
 document.documentElement.dataset.toolchain = TOOLCHAIN_SHARED_MARKER;
@@ -20,6 +21,7 @@ initNavbar();
 initReveal();
 initMediaFallback();
 initSpeakerCarousel();
+initProgress();
 mountCongressistaCta(document, congress.congressista.href);
 document.querySelectorAll('[data-legal-modal-trigger]').forEach((trigger, index) => {
   createLegalModal({ trigger, id: `legal-modal-${index + 1}` });

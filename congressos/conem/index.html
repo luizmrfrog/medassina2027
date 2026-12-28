@@ -9,6 +9,7 @@
     <link rel="icon" href="/conem/assets/img/logo-conem.webp" type="image/webp" />
     <link rel="preload" href="/conem/assets/fonts/montserrat-latin-900.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/conem/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/img/rua-do-bom-jesus-recife.webp" as="image" type="image/webp" />
     <noscript>
       <style>
         @media (max-width: 1023px) {
@@ -33,9 +34,6 @@
   <body>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
     <div class="grain" aria-hidden="true"></div>
-    <div class="prototype-banner" role="status">
-      <p>Protótipo para validação visual. Datas, local, hotel, lote e valores ainda não são oficiais.</p>
-    </div>
 
     <header class="navbar" data-navbar>
       <nav class="container navbar__inner" aria-label="Navegação principal">
@@ -71,6 +69,16 @@
 
     <main id="conteudo-principal">
       <section class="hero" id="topo" aria-labelledby="titulo-principal">
+        <div class="hero__media" aria-hidden="true">
+          <img
+            src="./assets/img/rua-do-bom-jesus-recife.webp"
+            alt=""
+            width="1024"
+            height="724"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
         <div class="hero__content">
           <div class="countdown hero__countdown" data-countdown role="timer" aria-label="Contagem regressiva para o início do congresso">
             <p class="eyebrow eyebrow--sm eyebrow--muted">O congresso começa em</p>
@@ -362,6 +370,26 @@
             <p class="lead u-mx-auto u-maxw-prose u-text-soft">Um ingresso, os três dias completos. Pague no cartão em até 10x ou no Pix.</p>
           </div>
           <div class="glass panel panel--xl reveal" data-delay="300" data-ticket-status="available">
+            <div class="progress progress--ticket u-mb-10" data-progress="92" style="--progress: 92%">
+              <div class="progress__head">
+                <p class="label" id="lote-progresso-label">Lote promocional</p>
+                <p class="progress__value"><span data-progress-value>92</span>%</p>
+              </div>
+              <div
+                class="progress__track"
+                role="progressbar"
+                aria-labelledby="lote-progresso-label"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="92"
+                aria-valuetext="92% do lote promocional preenchido"
+              >
+                <div class="progress__fill" data-progress-fill></div>
+              </div>
+              <div class="progress__foot">
+                <span class="label">92% do lote promocional preenchido</span>
+              </div>
+            </div>
             <div class="grid grid--lg-2 gap-16">
               <div class="stack stack--10">
                 <h3 class="title-card">Passaporte CONEM 2027</h3>
@@ -378,7 +406,7 @@
                 <p class="price-tile__note u-mb-8">ou 10x de R$ 18,00</p>
                 <a class="btn btn--primary btn--lg btn--block" href="/conem/#ingresso">Garantir meu ingresso</a>
                 <p class="text-note u-mt-8">O link oficial de compra ainda não foi confirmado. Próximo lote: R$ 220 a partir de 01/05.</p>
-                <p class="text-note u-mt-4">A política de cancelamento está no rodapé, em Políticas, privacidade e proteção de dados.</p>
+                <p class="text-note u-mt-4">A política de cancelamento está no rodapé, em Políticas, privacidade, proteção de dados e cancelamento.</p>
               </div>
             </div>
           </div>
@@ -536,7 +564,7 @@
             </details>
             <details class="glass">
               <summary>E se eu precisar cancelar? <i data-lucide="plus" class="icon"></i></summary>
-              <p>O reembolso depende da antecedência. Os prazos estão em Políticas, privacidade e proteção de dados, no rodapé desta página.</p>
+              <p>O reembolso depende da antecedência. Os prazos estão em Políticas, privacidade, proteção de dados e cancelamento, no rodapé desta página.</p>
             </details>
             <details class="glass">
               <summary>Venho de outra cidade. Onde fico? <i data-lucide="plus" class="icon"></i></summary>
@@ -572,7 +600,7 @@
               <li><a class="footer__link" href="/conem/#minicursos">Minicursos</a></li>
               <li><a class="footer__link" href="/conem/#cientifico">Científico</a></li>
               <li><a class="footer__link" href="/conem/anais/">Anais</a></li>
-              <li><button class="congressista-cta" type="button" data-congressista-cta aria-disabled="true" aria-label="Área do Congressista. Link ainda não confirmado.">Área do Congressista</button></li>
+              <li><button class="footer__link" type="button" data-congressista-cta aria-disabled="true" aria-label="Área do Congressista. Link ainda não confirmado.">Área do Congressista</button></li>
               <li><a class="footer__link" href="/conem/#ingresso">Ingresso</a></li>
               <li><a class="footer__link" href="/conem/#hotel">Hospedagem</a></li>
               <li><a class="footer__link" href="/conem/#duvidas">Dúvidas</a></li>
@@ -594,17 +622,22 @@
           </div>
           <div>
             <h2 class="footer__title">Siga o CONEM</h2>
-            <p class="footer__hint">O perfil oficial do Instagram ainda não foi confirmado.</p>
+            <div class="social">
+              <p class="social__profile">
+                <span class="icon-tile icon-tile--glass"><i data-lucide="instagram" class="icon"></i></span>
+                <span class="social__handle">@congressonordestino</span>
+              </p>
+            </div>
           </div>
         </div>
         <div class="footer__bottom">
           <div class="footer__lockup">
-            <img class="footer__lockup-logo footer__lockup-logo--medassina" src="./assets/img/logo-medassina-negativo.webp" alt="MEDASSINA" width="900" height="219" />
-            <img class="footer__lockup-logo footer__lockup-logo--medgrupo" src="./assets/logos/logo-medgrupo-horizontal.svg" alt="MEDGRUPO" width="474" height="234" />
+            <img class="footer__lockup-logo footer__lockup-logo--medassina" src="./assets/img/logo-medassina-branca.webp" alt="MEDASSINA" width="1024" height="249" />
+            <img class="footer__lockup-logo footer__lockup-logo--medgrupo" src="./assets/logos/logo-medgrupo-horizontal-branca.svg" alt="MEDGRUPO" width="474" height="234" />
           </div>
           <p class="footer__copy">CONEM • Todos os direitos reservados.<br />Realização MEDASSINA Educação e Gestão em Saúde.</p>
           <div class="footer__legal">
-            <button type="button" data-legal-modal-trigger>Políticas, privacidade e proteção de dados</button>
+            <button type="button" data-legal-modal-trigger>Políticas, privacidade, proteção de dados e cancelamento</button>
           </div>
         </div>
       </div>

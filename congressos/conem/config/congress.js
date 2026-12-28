@@ -12,6 +12,7 @@ export const congress = {
     status: 'available',
     href: '',
     pageHref: '/conem/#ingresso',
+    promotionalLotFilledPercent: 92,
   },
   congressista: {
     href: '',
@@ -19,7 +20,7 @@ export const congress = {
   contact: {
     phone: '+55 (62) 98190-1910',
     email: 'adm@medassina.com.br',
-    instagram: '',
+    instagram: '@congressonordestino',
     whatsapp: '5562981901910',
     whatsappConfirmed: true,
   },

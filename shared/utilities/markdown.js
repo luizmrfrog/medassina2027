@@ -25,19 +25,46 @@ function splitTableRow(line) {
     .map((cell) => cell.trim());
 }
 
+function isUnorderedItem(line) {
+  return line.trim().startsWith('- ');
+}
+
+function isOrderedItem(line) {
+  return /^\d+\.\s+/.test(line.trim());
+}
+
+function isHeading(line) {
+  return /^(#{1,3})\s+/.test(line.trim());
+}
+
+function isBlockStart(lines, index) {
+  const trimmed = lines[index].trim();
+  return (
+    !trimmed
+    || isHeading(trimmed)
+    || isUnorderedItem(trimmed)
+    || isOrderedItem(trimmed)
+    || (trimmed.startsWith('|') && index + 1 < lines.length && isTableSeparator(lines[index + 1]))
+  );
+}
+
 export function markdownToHtml(markdown, { headingOffset = 0 } = {}) {
   const lines = String(markdown).replaceAll('\r\n', '\n').split('\n');
   const html = [];
   let index = 0;
-  let listItems = [];
+  let unorderedItems = [];
+  let orderedItems = [];
 
-  const flushList = () => {
-    if (listItems.length === 0) {
-      return;
+  const flushLists = () => {
+    if (unorderedItems.length > 0) {
+      html.push(`<ul>${unorderedItems.map((item) => `<li>${renderInline(item)}</li>`).join('')}</ul>`);
+      unorderedItems = [];
     }
 
-    html.push(`<ul>${listItems.map((item) => `<li>${renderInline(item)}</li>`).join('')}</ul>`);
-    listItems = [];
+    if (orderedItems.length > 0) {
+      html.push(`<ol>${orderedItems.map((item) => `<li>${renderInline(item)}</li>`).join('')}</ol>`);
+      orderedItems = [];
+    }
   };
 
   while (index < lines.length) {
@@ -45,13 +72,13 @@ export function markdownToHtml(markdown, { headingOffset = 0 } = {}) {
     const trimmed = line.trim();
 
     if (!trimmed) {
-      flushList();
+      flushLists();
       index += 1;
       continue;
     }
 
     if (trimmed.startsWith('|') && index + 1 < lines.length && isTableSeparator(lines[index + 1])) {
-      flushList();
+      flushLists();
       const headers = splitTableRow(trimmed);
       index += 2;
       const rows = [];
@@ -61,37 +88,60 @@ export function markdownToHtml(markdown, { headingOffset = 0 } = {}) {
         index += 1;
       }
 
-      html.push('<table>');
+      html.push('<div class="legal-modal__table"><table>');
       html.push(`<thead><tr>${headers.map((cell) => `<th scope="col">${renderInline(cell)}</th>`).join('')}</tr></thead>`);
       html.push('<tbody>');
       for (const row of rows) {
         html.push(`<tr>${row.map((cell) => `<td>${renderInline(cell)}</td>`).join('')}</tr>`);
       }
-      html.push('</tbody></table>');
+      html.push('</tbody></table></div>');
       continue;
     }
 
     const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
     if (heading) {
-      flushList();
+      flushLists();
       const level = Math.min(6, heading[1].length + headingOffset);
       html.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
       index += 1;
       continue;
     }
 
-    if (trimmed.startsWith('- ')) {
-      listItems.push(trimmed.slice(2));
+    if (isUnorderedItem(trimmed)) {
+      if (orderedItems.length > 0) {
+        flushLists();
+      }
+      unorderedItems.push(trimmed.slice(2));
       index += 1;
       continue;
     }
 
-    flushList();
-    html.push(`<p>${renderInline(trimmed)}</p>`);
-    index += 1;
+    if (isOrderedItem(trimmed)) {
+      if (unorderedItems.length > 0) {
+        flushLists();
+      }
+      orderedItems.push(trimmed.replace(/^\d+\.\s+/, ''));
+      index += 1;
+      continue;
+    }
+
+    flushLists();
+    const parts = [];
+
+    while (index < lines.length && !isBlockStart(lines, index)) {
+      const current = lines[index];
+      parts.push(renderInline(current.trim()));
+      const continues = / {2}$/.test(current);
+      index += 1;
+      if (!continues) {
+        break;
+      }
+    }
+
+    html.push(`<p>${parts.join('<br>')}</p>`);
   }
 
-  flushList();
+  flushLists();
   return html.join('');
 }
 
@@ -104,6 +154,7 @@ export function markdownToPlainText(markdown) {
     .replace(/\|$/gm, '')
     .replace(/\|/g, ' ')
     .replace(/^\-\s+/gm, '')
+    .replace(/^\d+\.\s+/gm, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\*(.+?)\*/g, '$1')
     .replace(/\s+/g, ' ')

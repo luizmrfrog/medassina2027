@@ -317,7 +317,7 @@ Dados configuráveis:
 - Telefone, e-mail e redes, somente se confirmados.
 - Acionamento do `LegalModal`.
 
-O texto do acionamento aprovado é **Políticas, privacidade e proteção de dados**. Os três botões do original não devem duplicar o documento jurídico. O modal oficial já contém privacidade, proteção de dados e cancelamento.
+O texto do acionamento aprovado é **Políticas, privacidade, proteção de dados e cancelamento**. Os três botões do original não devem duplicar o documento jurídico. O modal oficial já contém privacidade, proteção de dados e cancelamento.
 
 O componente não inclui cores do CONEM. Cada projeto define aparência por tokens. A hierarquia das colunas permanece a mesma.
 

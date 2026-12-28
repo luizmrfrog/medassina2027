@@ -733,7 +733,7 @@ Esse componente será acionado por um link no rodapé de todos os congressos.
 
 Texto de referência para o link:
 
-**Políticas, privacidade e proteção de dados**
+**Políticas, privacidade, proteção de dados e cancelamento**
 
 Ao clicar, deverá abrir uma janela modal sobre a página atual, sem redirecionar o visitante.
 

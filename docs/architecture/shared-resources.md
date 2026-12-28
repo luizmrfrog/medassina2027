@@ -177,7 +177,7 @@ O componente poderá ser utilizado pelo site institucional quando aplicável.
 
 A aparência não deverá ser idêntica entre os projetos.
 
-O texto de referência do link no rodapé é: **Políticas, privacidade e proteção de dados**.
+O texto de referência do link no rodapé é: **Políticas, privacidade, proteção de dados e cancelamento**.
 
 #### PublicationCard
 

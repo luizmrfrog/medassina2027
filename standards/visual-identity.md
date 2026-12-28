@@ -638,7 +638,7 @@ A apresentação poderá variar em:
 
 O rodapé deverá concluir a experiência visual, mantendo coerência com a identidade do projeto.
 
-Deverá apresentar os elementos institucionais e funcionais necessários, incluindo o acesso às políticas, privacidade e proteção de dados.
+Deverá apresentar os elementos institucionais e funcionais necessários, incluindo o acesso às políticas, privacidade, proteção de dados e cancelamento.
 
 O conteúdo jurídico será compartilhado entre os 15 congressos e apresentado pelo componente `LegalModal`.
 

@@ -37,7 +37,7 @@ Não use esta skill para o site institucional em `site/medassina/`.
 6. Incluir a navegação principal nesta ordem: VISÃO, LOCAL, MINICURSOS, CIENTÍFICO, ANAIS, ÁREA DO CONGRESSISTA, INGRESSO. ANAIS é obrigatório, inclusive no mobile. Visão, Local, Minicursos, Científico e Ingresso apontam para âncoras da própria página. ANAIS aponta para `/<slug>/anais/`. ÁREA DO CONGRESSISTA é somente um botão para o backend externo. Sem link oficial enviado, o botão permanece visível e sem destino. Não inventar URL.
 7. Na landing page, prever Hero com contador abaixo da navegação. Seguir `build-hero-section` e `implement-countdown`.
 8. Prever hotel parceiro na landing page. Sem dados confirmados, usar exatamente: `Informações sobre hospedagem em breve`.
-9. No rodapé, incluir o acionamento do `LegalModal` com o texto `Políticas, privacidade e proteção de dados`. Seguir `implement-legal-modal`.
+9. No rodapé, incluir o acionamento do `LegalModal` com o texto `Políticas, privacidade, proteção de dados e cancelamento`. Seguir `implement-legal-modal`.
 10. Na página de Anais, destacar a edição vigente e o arquivo histórico com `PublicationCard`. Seguir `implement-publication-card`.
 11. Aplicar a paleta oficial do congresso a partir de `standards/design-system.md`. Não copiar a identidade de outro congresso nem a institucional.
 12. Definir title, description, canonical e Open Graph com dados confirmados.

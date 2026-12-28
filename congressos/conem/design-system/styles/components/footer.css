@@ -27,7 +27,11 @@
 }
 
 @media (min-width: 1024px) {
-  .footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24); margin-bottom: var(--space-40); }
+  .footer__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.05fr) minmax(16.5rem, 1.2fr);
+    gap: var(--space-24);
+    margin-bottom: var(--space-40);
+  }
 }
 
 .footer__about {
@@ -73,6 +77,23 @@
   transform: translateX(0.5rem);
 }
 
+.footer__nav button.footer__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.footer__nav .footer__link[aria-disabled="true"] {
+  cursor: default;
+}
+
 .footer__hint {
   margin-bottom: var(--space-10);
   font-size: var(--fs-sm);
@@ -97,7 +118,24 @@
 
 .social {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4);
+}
+
+.social__profile {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 2.75rem;
+  margin: 0;
+  color: rgb(var(--white-rgb) / 0.8);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-black);
+}
+
+.social__handle {
+  white-space: nowrap;
 }
 
 .social a:hover .icon-tile { background: var(--color-primary); }
@@ -123,9 +161,6 @@
 
 .footer__lockup-logo--medgrupo {
   height: 3.25rem;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--white);
 }
 
 @media (min-width: 768px) {
