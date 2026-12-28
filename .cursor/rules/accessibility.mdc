@@ -1,0 +1,414 @@
+---
+description: Define os requisitos obrigatórios de acessibilidade para o site institucional Medassina e os 15 sites de congressos.
+alwaysApply: true
+---
+
+# Accessibility — Medassina
+
+Versão: 1.0  
+Status: Finalizado  
+Escopo: Site institucional Medassina + 15 sites de congressos.
+
+## 1. Objetivo
+
+Garantir que todas as experiências digitais da Medassina sejam acessíveis, compreensíveis e utilizáveis pelo maior número possível de pessoas, independentemente de suas condições físicas, sensoriais, cognitivas ou tecnológicas.
+
+A acessibilidade deve fazer parte de todas as etapas:
+
+- Planejamento.
+- Design.
+- Arquitetura.
+- Desenvolvimento.
+- Produção de conteúdo.
+- Testes.
+- Manutenção.
+
+Nenhum projeto deve ser considerado concluído sem avaliação de acessibilidade.
+
+A página de Anais, acessível pela navegação ANAIS, deve permitir leitura, navegação por teclado e download acessível da edição vigente e das edições anteriores.
+
+## 2. Padrão de referência
+
+Adotar como referência principal as diretrizes WCAG 2.2, nível AA, do W3C.
+
+Aplicar os quatro princípios fundamentais:
+
+1. Perceptível: informações e componentes devem poder ser percebidos pelos usuários.
+2. Operável: componentes e navegação devem ser utilizáveis.
+3. Compreensível: informações e operações devem ser claras e previsíveis.
+4. Robusto: o conteúdo deve funcionar com diferentes navegadores e tecnologias assistivas.
+
+O nível AA é o objetivo mínimo de conformidade dos projetos.
+
+Sempre que viável, implementar melhorias adicionais do nível AAA, sem comprometer a experiência ou criar requisitos incompatíveis com o projeto.
+
+## 3. HTML semântico
+
+Utilizar HTML semântico para representar corretamente a estrutura e a finalidade dos conteúdos.
+
+Regras:
+
+- Utilizar elementos HTML conforme sua função.
+- Priorizar `header`, `nav`, `main`, `section`, `article`, `aside` e `footer` quando apropriados.
+- Utilizar botões para ações.
+- Utilizar links para navegação.
+- Não utilizar elementos genéricos para substituir componentes semânticos.
+- Garantir estrutura lógica de títulos.
+- Evitar elementos interativos aninhados indevidamente.
+- Definir idioma principal da página com o atributo `lang`.
+- Garantir que a estrutura permaneça compreensível sem CSS.
+
+Não utilizar elementos semânticos apenas por conveniência visual.
+
+## 4. Hierarquia de títulos
+
+A estrutura de títulos deve representar corretamente a organização do conteúdo.
+
+Regras:
+
+- Utilizar um título principal identificando o conteúdo da página.
+- Organizar subtítulos de forma hierárquica.
+- Não pular níveis sem justificativa estrutural.
+- Não escolher elementos de título apenas pelo tamanho visual.
+- Utilizar CSS para controlar a aparência.
+- Garantir que a hierarquia faça sentido para leitores de tela.
+
+Os títulos devem permitir que o usuário compreenda e navegue pela estrutura da página.
+
+## 5. Contraste e utilização de cores
+
+Garantir contraste suficiente entre textos, fundos e elementos interativos.
+
+Critérios mínimos de referência WCAG AA:
+
+- Texto normal: 4,5:1.
+- Texto grande: 3:1.
+- Componentes visuais e elementos gráficos essenciais: 3:1 em relação às cores adjacentes relevantes.
+
+Não utilizar apenas cores para transmitir informações.
+
+Exemplos:
+
+- Erros devem apresentar texto ou ícone identificável, além da cor.
+- Estados de sucesso devem possuir indicação textual ou visual complementar.
+- Links devem ser distinguíveis de textos comuns.
+- Informações importantes não devem depender exclusivamente de cores.
+
+Cada identidade visual deve ser verificada individualmente.
+
+Não presumir que uma combinação de cores é acessível apenas porque pertence à paleta oficial do congresso.
+
+Se uma cor institucional não oferecer contraste suficiente, utilizar outra combinação para o texto ou componente, sem alterar arbitrariamente a identidade oficial da marca.
+
+## 6. Tipografia e legibilidade
+
+Garantir que os conteúdos sejam legíveis em diferentes condições de visualização.
+
+Regras:
+
+- Utilizar fontes com boa legibilidade.
+- Evitar tamanhos excessivamente pequenos.
+- Garantir espaçamento adequado entre linhas.
+- Evitar blocos de texto muito extensos.
+- Manter hierarquia tipográfica clara.
+- Não utilizar textos justificados quando isso prejudicar a leitura.
+- Evitar textos inseridos exclusivamente em imagens.
+- Permitir ampliação do conteúdo sem perda de funcionalidade.
+
+O layout deve continuar funcional com zoom de até 200%.
+
+Também deve suportar os requisitos de redimensionamento de texto e espaçamento definidos pela WCAG 2.2.
+
+## 7. Navegação por teclado
+
+Todas as funcionalidades devem ser acessíveis por teclado.
+
+Regras:
+
+- Garantir acesso aos links, botões, formulários e menus.
+- Utilizar ordem lógica de navegação.
+- Preservar indicador de foco visível.
+- Evitar armadilhas de teclado.
+- Permitir fechar modais com Escape quando apropriado.
+- Garantir que elementos ocultos não recebam foco indevidamente.
+- Não remover o contorno de foco sem substituição adequada.
+- Garantir acesso às ações principais sem mouse.
+
+A navegação por teclado deve ser testada em todas as páginas e componentes interativos.
+
+## 8. Foco visível
+
+Todo elemento interativo deve apresentar estado de foco claramente identificável.
+
+Regras:
+
+- Utilizar `:focus-visible` quando apropriado.
+- Garantir contraste adequado do indicador.
+- Evitar que o foco seja escondido por cabeçalhos ou elementos fixos.
+- Garantir que o foco não seja encoberto por outros componentes.
+- Não depender exclusivamente de mudanças sutis de cor.
+
+Exemplo:
+
+```css
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+```
+
+O estilo final deve respeitar a identidade visual de cada projeto e manter visibilidade suficiente.
+
+## 9. Links e botões
+
+Links e botões devem apresentar finalidade clara.
+
+Regras:
+
+- Utilizar links para navegação.
+- Utilizar botões para executar ações.
+- Evitar textos genéricos como "clique aqui" quando não houver contexto suficiente.
+- Identificar claramente o destino de links externos.
+- Garantir nomes acessíveis.
+- Evitar botões sem texto ou descrição acessível.
+- Garantir estados visuais de hover, foco, ativo e desabilitado.
+- Evitar áreas de interação excessivamente pequenas.
+
+Buscar áreas de toque de pelo menos 44 × 44 CSS pixels sempre que possível, respeitando os critérios aplicáveis da WCAG 2.2.
+
+## 10. Imagens e conteúdo visual
+
+Imagens devem possuir tratamento adequado para acessibilidade.
+
+Regras:
+
+- Utilizar texto alternativo em imagens informativas.
+- Utilizar `alt=""` em imagens puramente decorativas.
+- Não repetir informações já apresentadas no contexto sem necessidade.
+- Evitar nomes de arquivos como texto alternativo.
+- Descrever a finalidade ou informação relevante da imagem.
+- Garantir que logotipos tenham identificação apropriada.
+- Não utilizar imagens como substitutas de conteúdo textual.
+
+Para gráficos, diagramas e infográficos:
+
+- Fornecer descrição textual.
+- Apresentar os dados relevantes em formato acessível.
+- Não depender exclusivamente da imagem para comunicar informações.
+
+## 11. Vídeos e conteúdos multimídia
+
+Conteúdos em vídeo e áudio devem ser acessíveis.
+
+Regras:
+
+- Disponibilizar legendas para vídeos com fala.
+- Fornecer transcrições quando apropriado.
+- Identificar conteúdos relevantes apresentados visualmente.
+- Evitar reprodução automática de áudio.
+- Oferecer controles acessíveis.
+- Garantir navegação por teclado nos controles.
+- Evitar conteúdos que dependam exclusivamente de áudio ou imagem.
+
+Para vídeos institucionais, depoimentos e apresentações de palestrantes, considerar legendas e alternativas textuais.
+
+## 12. Formulários
+
+Todos os formulários devem ser acessíveis.
+
+Regras:
+
+- Associar cada campo a um rótulo.
+- Não depender exclusivamente de placeholders.
+- Identificar campos obrigatórios.
+- Apresentar instruções claras.
+- Informar erros de validação em texto.
+- Identificar o campo que apresenta erro.
+- Preservar os dados preenchidos após erros sempre que possível.
+- Garantir navegação por teclado.
+- Fornecer mensagens de sucesso e confirmação.
+
+Mensagens de erro devem explicar o problema e orientar o usuário sobre como corrigi-lo.
+
+## 13. Componentes interativos
+
+Todos os componentes interativos devem considerar acessibilidade desde sua implementação.
+
+Atenção especial a:
+
+- Menus.
+- Accordions.
+- Modais.
+- Carrosséis.
+- Tabs.
+- Contadores.
+- Formulários.
+- Filtros.
+- Elementos expansíveis.
+- Componentes fixos.
+
+Regras:
+
+- Utilizar elementos HTML nativos sempre que possível.
+- Aplicar atributos ARIA somente quando necessários.
+- Não substituir semântica HTML nativa sem justificativa.
+- Garantir nomes e estados acessíveis.
+- Comunicar mudanças importantes de estado.
+- Manter comportamento previsível.
+- Garantir navegação por teclado e tecnologias assistivas.
+
+## 14. Atributos ARIA
+
+Utilizar ARIA de forma correta e criteriosa.
+
+Regras:
+
+- Priorizar HTML semântico.
+- Não adicionar atributos ARIA desnecessários.
+- Garantir que nomes acessíveis correspondam à função dos elementos.
+- Utilizar `aria-label` quando não houver rótulo visível adequado.
+- Utilizar `aria-expanded` em componentes expansíveis quando aplicável.
+- Utilizar `aria-controls` quando houver relação entre controle e conteúdo.
+- Utilizar regiões `aria-live` somente quando houver necessidade de anunciar mudanças dinâmicas.
+- Não aplicar `role` que contradiga a semântica nativa do elemento.
+
+ARIA não deve ser utilizada para compensar uma estrutura HTML mal construída.
+
+## 15. Modais e elementos sobrepostos
+
+Modais, menus e outros elementos sobrepostos devem manter a acessibilidade.
+
+Regras:
+
+- Identificar corretamente o elemento como diálogo quando apropriado.
+- Garantir nome acessível.
+- Gerenciar o foco ao abrir.
+- Manter o foco dentro de diálogos modais enquanto estiverem abertos.
+- Permitir fechamento por teclado.
+- Retornar o foco ao elemento que abriu o modal.
+- Evitar que o conteúdo de fundo permaneça interativo quando o modal for verdadeiramente modal.
+
+## 16. Animações e movimento
+
+A acessibilidade deve respeitar as preferências individuais de movimento.
+
+Regras:
+
+- Implementar `prefers-reduced-motion`.
+- Evitar animações intensas e repetitivas.
+- Não utilizar flashes que possam causar desconforto.
+- Não depender de animações para transmitir informações.
+- Garantir que conteúdo continue acessível sem animação.
+- Evitar movimentos automáticos prolongados sem possibilidade de controle quando aplicável.
+
+As regras detalhadas de animação também devem respeitar `.cursor/rules/animation-design.mdc` e `standards/accessibility.md`. Quando `prefers-reduced-motion` estiver ativo, remover movimentos decorativos e preservar transições funcionais essenciais. Não aplicar `transition: none` a todos os elementos.
+
+## 17. Idioma e compreensão
+
+Todos os projetos devem apresentar linguagem clara e consistente.
+
+Regras:
+
+- Definir corretamente o idioma da página.
+- Identificar mudanças de idioma em trechos específicos quando necessário.
+- Evitar instruções ambíguas.
+- Explicar siglas e termos técnicos quando necessário.
+- Organizar informações extensas em seções compreensíveis.
+- Evitar mensagens de erro excessivamente técnicas.
+
+Considerar que os congressos possuem conteúdos médicos e científicos, que podem exigir terminologia especializada.
+
+A clareza deve ser preservada sem comprometer a precisão técnica.
+
+## 18. Acessibilidade em dispositivos móveis
+
+Garantir que a experiência seja acessível em smartphones e tablets.
+
+Regras:
+
+- Garantir áreas de toque adequadas.
+- Evitar dependência de gestos complexos.
+- Permitir navegação por tecnologias assistivas.
+- Preservar orientação e leitura do conteúdo.
+- Garantir que o zoom não comprometa funcionalidades.
+- Evitar elementos fixos que ocultem informações.
+- Garantir acesso a menus e controles.
+
+A responsividade deve respeitar as diretrizes de `.cursor/rules/responsive-design.mdc`.
+
+## 19. Testes e validação
+
+A acessibilidade deve ser testada continuamente.
+
+Utilizar uma combinação de avaliação automatizada e testes manuais.
+
+Ferramentas que podem ser utilizadas:
+
+- Lighthouse.
+- axe DevTools.
+- WAVE.
+- Accessibility Insights.
+- Ferramentas de inspeção do navegador.
+
+Realizar testes manuais de:
+
+- Navegação completa por teclado.
+- Visibilidade do foco.
+- Contraste.
+- Zoom.
+- Leitura por leitor de tela.
+- Formulários.
+- Menus.
+- Modais.
+- Carrosséis.
+- Mensagens de erro.
+- Conteúdos multimídia.
+
+Sempre que possível, realizar testes com leitores de tela, como NVDA, VoiceOver ou TalkBack.
+
+Ferramentas automatizadas não substituem a avaliação humana.
+
+## 20. Critérios de aprovação
+
+Uma página não deve ser considerada validada sem verificar:
+
+- Estrutura semântica.
+- Hierarquia de títulos.
+- Contraste.
+- Navegação por teclado.
+- Foco visível.
+- Nomes acessíveis.
+- Textos alternativos.
+- Formulários.
+- Componentes interativos.
+- Ampliação e redimensionamento.
+- Redução de movimento.
+- Compatibilidade com tecnologias assistivas.
+
+Problemas críticos de acessibilidade devem ser corrigidos antes da publicação.
+
+## 21. Gestão de mudanças
+
+Alterações em componentes compartilhados devem considerar seu impacto nos 16 projetos.
+
+Antes de modificar um componente ou padrão global, verificar:
+
+- Semântica.
+- Estados de interação.
+- Compatibilidade com leitores de tela.
+- Navegação por teclado.
+- Contraste nos diferentes temas.
+- Responsividade.
+- Possíveis regressões.
+
+Não remover recursos de acessibilidade para atender exclusivamente a uma necessidade estética.
+
+## 22. Princípio fundamental
+
+A acessibilidade não é um recurso adicional nem uma concessão estética.
+
+É parte da qualidade técnica, visual e funcional de uma experiência digital.
+
+Todos os usuários devem conseguir compreender, navegar e interagir com os projetos da Medassina.
+
+**Design de qualidade é design acessível.**

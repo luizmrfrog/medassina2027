@@ -1,0 +1,135 @@
+/* =====================================================================
+   LAYOUT — container, seções, grades e pilhas.
+   Breakpoints (mobile-first):  sm 640px · md 768px · lg 1024px · xl 1280px
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Container
+   --------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--prose { max-width: calc(var(--w-prose) + var(--gutter) * 2); }
+.container--narrow { max-width: calc(var(--w-narrow) + var(--gutter) * 2); }
+.container--medium { max-width: calc(var(--w-medium) + var(--gutter) * 2); }
+.container--wide { max-width: calc(var(--w-wide) + var(--gutter) * 2); }
+.container--xl { max-width: calc(var(--w-xl) + var(--gutter) * 2); }
+
+/* ---------------------------------------------------------------------
+   Seção
+   Toda seção tem fundo navy, padding vertical e esconde o excesso dos
+   brilhos (glows) posicionados fora da área.
+   --------------------------------------------------------------------- */
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.section--spacious { padding-block: var(--section-pad-lg); }
+.section--divided { border-top: 1px solid var(--border-faint); }
+.section--visible { overflow: visible; }
+
+/* Conteúdo da seção sempre acima dos glows decorativos */
+.section > .container {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* Âncoras não ficam escondidas atrás da navbar fixa */
+[id] {
+  scroll-margin-top: var(--nav-offset);
+}
+
+/* Cabeçalho de seção centralizado (eyebrow + título + texto) */
+.section-head {
+  max-width: var(--w-medium);
+  margin-inline: auto;
+  margin-bottom: var(--space-20);
+  text-align: center;
+}
+
+.section-head--tight { margin-bottom: var(--space-12); }
+
+/* ---------------------------------------------------------------------
+   Grades
+   --------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--space-8));
+}
+
+/* Impede que conteúdo largo estoure a coluna no celular */
+.grid > * { min-width: 0; }
+
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 768px) {
+  .grid--md-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--md-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .grid--lg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--lg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--lg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Divisão assimétrica 7/5 (foto + cartão) */
+  .grid--lg-7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+.grid--center { align-items: center; }
+.grid--stretch { align-items: stretch; }
+
+/* Espaçamentos de grade pré-definidos */
+.gap-4 { --grid-gap: var(--space-4); }
+.gap-6 { --grid-gap: var(--space-6); }
+.gap-8 { --grid-gap: var(--space-8); }
+.gap-10 { --grid-gap: var(--space-10); }
+.gap-12 { --grid-gap: var(--space-12); }
+.gap-16 { --grid-gap: var(--space-16); }
+.gap-24 { --grid-gap: var(--space-16); }
+.gap-32 { --grid-gap: var(--space-16); }
+
+@media (min-width: 1024px) {
+  .gap-24 { --grid-gap: var(--space-24); }
+  .gap-32 { --grid-gap: var(--space-32); }
+}
+
+/* ---------------------------------------------------------------------
+   Pilha vertical (stack) e linha horizontal (cluster)
+   --------------------------------------------------------------------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-8));
+}
+
+.stack--2 { --stack-gap: var(--space-2); }
+.stack--3 { --stack-gap: var(--space-3); }
+.stack--4 { --stack-gap: var(--space-4); }
+.stack--6 { --stack-gap: var(--space-6); }
+.stack--8 { --stack-gap: var(--space-8); }
+.stack--10 { --stack-gap: var(--space-10); }
+.stack--12 { --stack-gap: var(--space-12); }
+.stack--16 { --stack-gap: var(--space-16); }
+.stack--40 { --stack-gap: var(--space-24); }
+
+@media (min-width: 768px) {
+  .stack--40 { --stack-gap: var(--space-40); }
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-4));
+}
+
+.cluster--center { justify-content: center; }
+.cluster--between { justify-content: space-between; }

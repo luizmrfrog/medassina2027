@@ -1,0 +1,12 @@
+/*
+  Tokens primitivos da identidade institucional aprovada.
+  Não aplicar automaticamente aos congressos.
+  Tipografia e direção de arte institucionais permanecem em aberto.
+*/
+
+:root {
+  --medassina-primaria: #4E5A62;
+  --medassina-secundaria: #48887B;
+  --medassina-terciaria: #EC504A;
+  --medassina-quaternaria: #FFCC29;
+}

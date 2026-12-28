@@ -1,0 +1,189 @@
+/* =====================================================================
+   BOTÕES
+   Hierarquia:  primary (flame, ação principal) > accent (dourado) >
+                ghost (contorno) > sold (desativado/esgotado).
+   Todo botão: MAIÚSCULAS, peso 900, letter-spacing largo,
+   cresce no hover (scale 1.05) e encolhe no clique (scale .95).
+   ===================================================================== */
+
+.btn {
+  --btn-pad-y: var(--space-3);
+  --btn-pad-x: var(--space-6);
+  --btn-radius: var(--radius-pill);
+  --btn-fs: var(--fs-xs);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
+  font-size: var(--btn-fs);
+  font-weight: var(--fw-black);
+  line-height: 1.2;
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.95); }
+
+/* Ícone dentro do botão desliza para a direita no hover */
+.btn .icon { transition: transform var(--dur-fast) var(--ease-standard); }
+.btn:hover .icon--nudge { transform: translateX(4px); }
+
+/* Tamanhos ----------------------------------------------------------- */
+.btn--sm {
+  --btn-pad-y: var(--space-3);
+  --btn-pad-x: var(--space-5);
+  --btn-fs: var(--fs-xs);
+}
+
+.btn--lg {
+  --btn-pad-y: var(--space-5);
+  --btn-pad-x: var(--space-6);
+  --btn-radius: var(--radius-md);
+  --btn-fs: var(--fs-sm);
+}
+
+/* Botão gigante do hero */
+.btn--xl {
+  --btn-pad-y: var(--space-6);
+  --btn-pad-x: var(--space-10);
+  --btn-radius: var(--radius-md);
+  --btn-fs: var(--fs-lg);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .btn--xl {
+    --btn-pad-y: var(--space-8);
+    --btn-pad-x: var(--space-14);
+    --btn-fs: var(--fs-xl);
+  }
+}
+
+.btn--block { display: flex; width: 100%; }
+.btn--wrap { white-space: normal; }
+
+/* Primary (flame) ---------------------------------------------------- */
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--white);
+  box-shadow: var(--glow-primary);
+}
+
+.btn--primary:hover { background-color: var(--color-primary-hover); }
+
+/* Pulso de brilho: use só no CTA mais importante da página */
+.btn--pulse { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgb(var(--flame-rgb) / 0.4); transform: scale(1); }
+  50% { box-shadow: 0 0 45px rgb(var(--flame-rgb) / 0.7); transform: scale(1.03); }
+}
+
+/* Accent (dourado) --------------------------------------------------- */
+.btn--accent {
+  background-color: var(--color-accent);
+  color: var(--navy-900);
+  box-shadow: var(--glow-accent-soft);
+}
+
+.btn--accent:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-4px);
+}
+
+.btn--accent:active { transform: scale(0.95); }
+
+/* Ghost (contorno translúcido) --------------------------------------- */
+.btn--ghost {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--white);
+  font-weight: var(--fw-bold);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Variante ghost que sobe em vez de crescer (usada em cards) */
+.btn--lift:hover { transform: translateY(-4px); }
+
+/* Sold / desativado (ingressos esgotados) ---------------------------- */
+.btn--sold {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid rgb(var(--white-rgb) / 0.15);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--white-rgb) / 0.04);
+  color: rgb(var(--white-rgb) / 0.55);
+  white-space: normal;
+  transition: all 0.4s ease;
+}
+
+.btn--sold:hover {
+  transform: none;
+  border-color: rgb(var(--flame-rgb) / 0.6);
+  color: rgb(var(--white-rgb) / 0.8);
+  background: rgb(var(--flame-rgb) / 0.06);
+}
+
+.btn--sold .btn__title {
+  display: block;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--ls-wide);
+}
+
+.btn--sold .btn__hint {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-widest);
+  color: var(--color-accent);
+}
+
+.btn[aria-disabled='true'] { cursor: not-allowed; }
+
+/* Botão-ícone redondo (fechar modal, menu) ---------------------------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-subtle);
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.icon-btn:hover {
+  background: var(--surface-3);
+  color: var(--white);
+}
+
+/* Link de texto com seta (dentro de botões e cards) */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-weight: var(--fw-black);
+}

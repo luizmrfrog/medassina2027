@@ -1,0 +1,355 @@
+/* =====================================================================
+   SUPERFÍCIES DE VIDRO E CARDS
+   Três vidros base, do mais sólido ao mais leve:
+     .glass        → premium: petróleo 12% + blur 25px + sombra profunda
+     .glass-card   → interativo: petróleo 20% + borda dourada + sobe no hover
+     .glass-field  → neutro: branco 3% (cards de vídeo, depoimentos)
+   ===================================================================== */
+
+.glass {
+  background: var(--glass-premium-bg);
+  -webkit-backdrop-filter: var(--glass-premium-blur);
+  backdrop-filter: var(--glass-premium-blur);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-card {
+  background: var(--glass-card-bg);
+  -webkit-backdrop-filter: var(--glass-card-blur);
+  backdrop-filter: var(--glass-card-blur);
+  border: 1px solid rgb(var(--gold-rgb) / 0.15);
+  transition: all var(--dur-medium) var(--ease-out-expo);
+}
+
+.glass-card:hover {
+  background: var(--glass-card-bg-hover);
+  border-color: rgb(var(--gold-rgb) / 0.4);
+  transform: translateY(var(--hover-lift));
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.glass-field {
+  background: var(--glass-field-bg);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border-soft);
+}
+
+/* ---------------------------------------------------------------------
+   Ícone em caixa (icon tile)
+   --------------------------------------------------------------------- */
+.icon-tile {
+  --tile: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: var(--radius-sm);
+  transition: all var(--dur-base) var(--ease-standard);
+}
+
+.icon-tile--sm { --tile: 2.5rem; }
+.icon-tile--md { --tile: 3.5rem; border-radius: var(--radius-md); }
+.icon-tile--lg { --tile: 5rem; border-radius: var(--radius-lg); }
+.icon-tile--xl { --tile: 6rem; border-radius: var(--radius-xl); }
+
+/* Translúcido dourado (notas, código promocional) */
+.icon-tile--accent {
+  background: rgb(var(--gold-rgb) / 0.1);
+  border: 1px solid rgb(var(--gold-rgb) / 0.25);
+  color: var(--color-accent);
+}
+
+/* Translúcido neutro que vira dourado no hover do pai (.link-row) */
+.icon-tile--neutral {
+  background: var(--surface-2);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Petróleo que acende no hover do card */
+.icon-tile--secondary {
+  background: rgb(var(--petroleum-rgb) / 0.3);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Branco sólido (passos numerados) */
+.icon-tile--white {
+  background: var(--white);
+  color: var(--navy-900);
+  box-shadow: var(--glow-white);
+}
+
+/* Vidro (botões de contato no rodapé) */
+.icon-tile--glass {
+  background: var(--glass-premium-bg);
+  -webkit-backdrop-filter: var(--glass-premium-blur);
+  backdrop-filter: var(--glass-premium-blur);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Círculo de vidro grande (dados do local) */
+.icon-tile--orb {
+  --tile: 6rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-premium-bg);
+  -webkit-backdrop-filter: var(--glass-premium-blur);
+  backdrop-filter: var(--glass-premium-blur);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ---------------------------------------------------------------------
+   Feature card (4 diferenciais em grade 2x2)
+   --------------------------------------------------------------------- */
+.feature-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-2xl);
+}
+
+@media (min-width: 768px) {
+  .feature-card { padding: var(--space-8); }
+}
+
+.feature-card__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-6);
+  color: var(--color-accent);
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.feature-card:hover .feature-card__icon { transform: scale(1.1); }
+.feature-card .title-sm { margin-bottom: var(--space-3); }
+
+/* Grade 2x2 com a 1ª coluna deslocada para baixo (efeito "escada") */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.feature-grid__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feature-grid__col--offset { padding-top: var(--space-16); }
+
+@media (min-width: 768px) {
+  .feature-grid,
+  .feature-grid__col { gap: var(--space-8); }
+}
+
+/* ---------------------------------------------------------------------
+   Action card (links grandes: grade horária, edital, proposta)
+   --------------------------------------------------------------------- */
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  height: 100%;
+  padding: var(--space-10);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  transition: all var(--dur-medium) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .action-card { padding: var(--space-14); border-radius: 3.125rem; }
+}
+
+.action-card:hover {
+  background: rgb(var(--petroleum-rgb) / 0.4);
+  border-color: rgb(var(--petroleum-rgb) / 0.5);
+  transform: translateY(-12px);
+}
+
+.action-card:hover .icon-tile--secondary {
+  background: var(--color-secondary);
+  transform: scale(1.1);
+}
+
+.action-card .title-card { font-size: var(--fs-h4); margin-bottom: var(--space-4); }
+.action-card .text { font-weight: var(--fw-medium); color: var(--text-subtle); }
+
+/* ---------------------------------------------------------------------
+   Panel: card grande de conteúdo (oferta, hotel, preço)
+   --------------------------------------------------------------------- */
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+}
+
+@media (min-width: 768px) {
+  .panel { padding: var(--space-10); }
+  .panel--xl { padding: var(--space-20); border-radius: var(--radius-4xl); }
+  .panel--lg { padding: var(--space-12); border-radius: 3.125rem; }
+}
+
+.panel > * { position: relative; z-index: var(--z-raised); }
+.panel > .glow { z-index: var(--z-base); }
+
+/* Faixa colorida no topo do card */
+.panel--stripe::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--stripe, var(--color-accent));
+  z-index: var(--z-raised);
+}
+
+.panel--stripe-secondary { --stripe: var(--color-secondary); }
+.panel--accent-border { border-color: rgb(var(--gold-rgb) / 0.3); }
+
+.panel--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------
+   Pricing (cartão de condição/tarifa)
+   --------------------------------------------------------------------- */
+.price-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.price-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.price-card__meta {
+  margin: var(--space-3) 0 var(--space-8);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-subtle);
+}
+
+.price-card__meta strong { color: var(--white); }
+.price-card__footer { margin-top: auto; }
+
+.price-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.price-tile {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.price-tile--wide { grid-column: 1 / -1; padding: var(--space-6); }
+
+.price-tile__value {
+  margin-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 0.9rem + 2vw, 1.875rem);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  letter-spacing: var(--ls-tighter);
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+
+.price-tile__value--xl { font-size: 3rem; color: var(--white); }
+.price-tile__value small { font-size: 0.5em; }
+.price-tile__note { font-size: var(--fs-eyebrow); font-weight: var(--fw-medium); color: var(--text-faint); }
+
+/* ---------------------------------------------------------------------
+   Avisos
+   --------------------------------------------------------------------- */
+/* Recado em vermelho (organização) */
+.notice {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid rgb(var(--flame-rgb) / 0.3);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--flame-rgb) / 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 768px) {
+  .notice { gap: var(--space-6); padding: var(--space-8); border-radius: var(--radius-xl); }
+}
+
+.notice__icon { flex-shrink: 0; width: 36px; height: 36px; color: var(--color-primary); }
+
+.notice__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-xl);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.notice__text {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+/* Nota informativa (vidro + ícone dourado) */
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+}
+
+.note p {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+.note strong { color: var(--white); }
+
+/* Alerta compacto em petróleo (datas, condições) */
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid rgb(var(--petroleum-rgb) / 0.4);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--petroleum-rgb) / 0.15);
+}
+
+.callout .icon { flex-shrink: 0; margin-top: 2px; color: var(--color-accent); }
+
+.callout p {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+.callout strong { color: var(--white); font-weight: var(--fw-black); }

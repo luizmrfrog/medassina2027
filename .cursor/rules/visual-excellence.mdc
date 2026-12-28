@@ -1,0 +1,400 @@
+---
+description: Diretrizes de direção de arte, excelência visual, composição, tipografia, identidade e acabamento das experiências digitais da Medassina.
+alwaysApply: true
+---
+
+# VISUAL EXCELLENCE — MEDASSINA
+
+## 1. FILOSOFIA VISUAL
+
+A qualidade visual é um requisito central da plataforma Medassina.
+
+O objetivo não é simplesmente criar páginas bonitas ou funcionais, mas desenvolver experiências digitais com direção de arte consistente, personalidade, sofisticação e alto nível de acabamento.
+
+Toda interface deve demonstrar:
+
+- Intenção visual.
+- Hierarquia clara.
+- Composição equilibrada.
+- Personalidade.
+- Coerência estética.
+- Atenção aos detalhes.
+- Consistência.
+- Qualidade de execução.
+
+O padrão de referência deve ser o de equipes profissionais de design digital, estúdios de branding e agências especializadas em experiências digitais de alto nível.
+
+Não entregue interfaces com aparência genérica ou de template pronto.
+
+## 2. IDENTIDADE VISUAL DOS 16 PROJETOS
+
+A plataforma possui duas categorias de identidade:
+
+1. Identidade institucional da Medassina.
+2. Identidades individuais dos 15 congressos.
+
+Cada projeto deve preservar sua própria linguagem visual.
+
+### 2.1. Site institucional
+
+O site em `site/medassina/` deve comunicar a identidade da Medassina como empresa.
+
+Sua direção de arte deve transmitir profissionalismo, credibilidade, inovação e posicionamento institucional.
+
+Não utilize automaticamente as cores ou elementos gráficos dos congressos no site institucional.
+
+Consulte os materiais oficiais da identidade institucional antes de definir elementos visuais.
+
+Não invente uma identidade institucional para preencher lacunas documentais.
+
+### 2.2. Sites dos congressos
+
+Cada congresso possui identidade própria.
+
+Antes de desenvolver qualquer interface, consulte os arquivos e documentos correspondentes.
+
+Preserve:
+
+- Logotipo.
+- Paleta cromática.
+- Tipografia.
+- Elementos gráficos.
+- Linguagem visual.
+- Fotografias.
+- Materiais oficiais.
+- Diretrizes de comunicação.
+
+Não padronize visualmente os 15 congressos a ponto de eliminar suas personalidades.
+
+A infraestrutura pode ser compartilhada. A direção de arte não precisa ser idêntica.
+
+Cada congresso possui a página permanente de Anais, acessível pela navegação ANAIS. A direção de arte dessa página deve valorizar as capas das publicações, destacar a edição vigente e identificar com clareza o arquivo histórico disponível para download.
+
+## 3. DIREÇÃO DE ARTE ANTES DA IMPLEMENTAÇÃO
+
+Não comece a desenvolver uma interface diretamente pela escrita do código.
+
+Antes de implementar:
+
+1. Compreenda o objetivo da página.
+2. Identifique seu público.
+3. Consulte a identidade visual.
+4. Analise o conteúdo disponível.
+5. Defina a hierarquia de informações.
+6. Estabeleça a direção de arte.
+7. Planeje a composição.
+8. Identifique imagens e recursos visuais necessários.
+
+Para páginas relevantes, pense na interface como uma composição visual completa, e não como uma coleção de componentes independentes.
+
+Cada seção deve possuir uma função dentro da narrativa visual da página.
+
+## 4. REFERÊNCIAS E REPERTÓRIO VISUAL
+
+Utilize referências de alta qualidade para ampliar o repertório de soluções.
+
+Considere trabalhos de:
+
+- Estúdios internacionais de design.
+- Agências de branding.
+- Plataformas digitais premiadas.
+- Sites institucionais contemporâneos.
+- Plataformas de congressos e eventos internacionais.
+- Projetos editoriais digitais.
+- Experiências interativas sofisticadas.
+
+As referências devem servir como inspiração para decisões de composição, tipografia, navegação, animação e organização de conteúdo.
+
+Não copie literalmente:
+
+- Layouts.
+- Identidades visuais.
+- Ilustrações.
+- Elementos proprietários.
+- Interfaces completas.
+
+O objetivo é desenvolver soluções originais, adequadas à Medassina e a cada congresso.
+
+## 5. HIERARQUIA VISUAL
+
+Toda página deve possuir uma hierarquia visual evidente.
+
+O visitante precisa compreender rapidamente:
+
+- Onde está.
+- Qual é o assunto principal.
+- Qual informação é prioritária.
+- Quais são as informações complementares.
+- Qual ação deve realizar.
+
+Utilize adequadamente:
+
+- Tamanho tipográfico.
+- Peso.
+- Contraste.
+- Espaçamento.
+- Posicionamento.
+- Cor.
+- Profundidade.
+- Alinhamento.
+
+Não transforme todos os elementos em elementos de destaque.
+
+Uma boa hierarquia depende também de saber o que deve receber menos atenção.
+
+## 6. COMPOSIÇÃO E LAYOUT
+
+Evite composições previsíveis e repetitivas.
+
+Não utilize automaticamente o mesmo padrão de:
+
+- Hero.
+- Cards.
+- Grades.
+- Seções.
+- Botões.
+- Blocos de conteúdo.
+
+A composição deve ser definida de acordo com o conteúdo, a identidade e o objetivo da página.
+
+Explore, quando fizer sentido:
+
+- Assimetria controlada.
+- Contrastes de escala.
+- Sobreposições.
+- Espaços negativos.
+- Grades editoriais.
+- Composições tipográficas.
+- Divisões de tela.
+- Elementos em camadas.
+- Variações de alinhamento.
+- Ritmo visual entre seções.
+
+Não utilize esses recursos apenas por efeito estético.
+
+Cada escolha deve melhorar a experiência ou reforçar a comunicação.
+
+## 7. TIPOGRAFIA
+
+A tipografia é parte fundamental da direção de arte.
+
+Utilize fontes compatíveis com a identidade de cada projeto.
+
+Estabeleça uma hierarquia tipográfica consistente entre:
+
+- Títulos principais.
+- Títulos de seção.
+- Subtítulos.
+- Textos de apoio.
+- Corpo de texto.
+- Legendas.
+- Elementos de interface.
+
+Explore escala, peso, espaçamento e contraste tipográfico com intenção.
+
+Evite:
+
+- Textos excessivamente pequenos.
+- Linhas muito longas.
+- Títulos sem personalidade.
+- Mistura desnecessária de famílias tipográficas.
+- Pesos tipográficos sem consistência.
+- Hierarquias difíceis de interpretar.
+
+Não utilize fontes sem verificar sua disponibilidade, licença e comportamento de carregamento.
+
+## 8. CORES E CONTRASTE
+
+Respeite rigorosamente as cores oficiais de cada projeto.
+
+Utilize as paletas documentadas em `standards/design-system.md`.
+
+Não invente cores oficiais.
+
+Cores complementares e sugestões de harmonização não devem ser apresentadas como cores originais das logomarcas.
+
+Utilize contraste para estabelecer hierarquia e garantir legibilidade.
+
+Não aplique texto branco automaticamente sobre fundos coloridos.
+
+Observe as recomendações de acessibilidade WCAG:
+
+- Contraste mínimo de 4,5:1 para textos comuns.
+- Contraste mínimo de 3:1 para textos grandes.
+
+A distribuição de cores deve ser equilibrada e coerente com a identidade do projeto.
+
+## 9. ESPAÇAMENTO E RITMO VISUAL
+
+O espaçamento deve ser tratado como parte da composição.
+
+Estabeleça uma escala consistente para:
+
+- Margens.
+- Padding.
+- Distância entre elementos.
+- Espaçamento entre seções.
+- Largura de conteúdo.
+- Respiro tipográfico.
+
+Evite páginas excessivamente compactas ou com espaços vazios sem intenção.
+
+O ritmo visual deve conduzir a leitura e diferenciar as seções.
+
+## 10. IMAGENS E DIREÇÃO FOTOGRÁFICA
+
+Imagens devem ser selecionadas e utilizadas com intenção.
+
+Considere:
+
+- Relevância temática.
+- Qualidade.
+- Enquadramento.
+- Iluminação.
+- Coerência estética.
+- Proporção.
+- Resolução.
+- Compatibilidade com a identidade visual.
+
+Não utilize imagens genéricas apenas para preencher espaços.
+
+Fotografias oficiais e fotografias fornecidas pelo usuário devem ser preservadas. Substituí-las ou alterá-las exige autorização explícita.
+
+Imagens conceituais e ilustrativas geradas por inteligência artificial podem compor fundos, texturas, ilustrações e direções de arte.
+
+Essas imagens não podem ser apresentadas como registros reais de pessoas, palestrantes, locais ou acontecimentos.
+
+Não altere fotografias oficiais sem autorização explícita.
+
+Não distorça, redesenhe ou modifique logotipos.
+
+Quando a imagem for importante para a composição, planeje seu enquadramento e comportamento em diferentes tamanhos de tela.
+
+## 11. BOTÕES, CARDS E COMPONENTES VISUAIS
+
+Os componentes devem possuir acabamento visual consistente.
+
+Observe:
+
+- Proporções.
+- Alinhamentos.
+- Bordas.
+- Raios.
+- Sombras.
+- Estados de interação.
+- Contraste.
+- Espaçamento interno.
+- Hierarquia textual.
+
+Evite utilizar cards para absolutamente tudo.
+
+Nem todo conteúdo precisa estar dentro de uma caixa.
+
+Não transforme todas as ações em botões visualmente idênticos.
+
+Diferencie adequadamente ações principais, secundárias e terciárias.
+
+## 12. ANIMAÇÕES E MICROINTERAÇÕES
+
+As animações devem reforçar a identidade e a experiência.
+
+Explore, quando pertinente:
+
+- Transições suaves.
+- Entradas de conteúdo.
+- Estados de hover.
+- Feedback de interação.
+- Movimentos sutis.
+- Parallax com moderação.
+- Animações de elementos gráficos.
+- Transições entre estados.
+
+As animações devem ser:
+
+- Fluidas.
+- Naturais.
+- Intencionais.
+- Performáticas.
+- Compatíveis com dispositivos móveis.
+
+Evite efeitos exagerados, movimentos constantes e animações que prejudiquem a leitura.
+
+Respeite `prefers-reduced-motion`.
+
+## 13. DESIGN RESPONSIVO
+
+A excelência visual deve existir em todas as resoluções.
+
+Não considere a versão mobile uma adaptação simplificada do desktop.
+
+Reavalie a composição conforme o espaço disponível.
+
+Considere:
+
+- Redimensionamento tipográfico.
+- Reorganização de elementos.
+- Mudança de alinhamento.
+- Redução de sobreposições.
+- Alteração da ordem de conteúdo.
+- Comportamento de imagens.
+- Navegação por toque.
+- Espaçamento.
+
+Uma composição visual excelente no desktop não pode se tornar desorganizada no mobile.
+
+## 14. ACABAMENTO E CONTROLE DE QUALIDADE VISUAL
+
+Antes de considerar uma página concluída, avalie:
+
+- Consistência de alinhamento.
+- Equilíbrio entre espaços.
+- Qualidade tipográfica.
+- Integridade das imagens.
+- Contraste.
+- Hierarquia.
+- Responsividade.
+- Coerência entre seções.
+- Estados de interação.
+- Consistência com a identidade visual.
+
+Verifique a interface renderizada, não apenas o código.
+
+Utilize Playwright e capturas de tela quando disponíveis para identificar problemas visuais.
+
+Não declare que uma interface está visualmente validada se não tiver sido efetivamente inspecionada.
+
+## 15. O QUE NÃO DEVE SER ENTREGUE
+
+Evite entregar:
+
+- Layouts genéricos.
+- Interfaces com aparência de template.
+- Hero sections previsíveis sem intenção visual.
+- Cards repetidos em todas as seções.
+- Gradientes utilizados indiscriminadamente.
+- Sombras excessivas.
+- Bordas arredondadas sem critério.
+- Ícones decorativos sem função.
+- Animações sem propósito.
+- Tipografia sem hierarquia.
+- Imagens genéricas.
+- Elementos desalinhados.
+- Espaçamentos inconsistentes.
+- Seções visualmente desconectadas.
+- Interfaces bonitas no desktop e ruins no mobile.
+
+Não confunda excesso de efeitos com sofisticação.
+
+Não confunda minimalismo com ausência de personalidade.
+
+## 16. PRINCÍPIO FINAL
+
+Cada página deve parecer ter sido projetada especificamente para seu propósito e sua identidade.
+
+O site institucional deve representar a Medassina.
+
+Cada congresso deve representar sua própria comunidade, temática e personalidade.
+
+A excelência visual deve ser consistente, mas não padronizada.
+
+A plataforma deve combinar infraestrutura compartilhada com experiências digitais visualmente distintas, originais e memoráveis.

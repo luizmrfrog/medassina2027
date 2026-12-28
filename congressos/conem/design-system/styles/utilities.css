@@ -1,0 +1,59 @@
+/* =====================================================================
+   UTILITÁRIOS — poucos e previsíveis (prefixo u-).
+   Use para ajustes pontuais de espaçamento e alinhamento.
+   ===================================================================== */
+
+.u-center { text-align: center; }
+.u-mx-auto { margin-inline: auto; }
+.u-relative { position: relative; }
+.u-full { width: 100%; }
+.u-flex { display: flex; }
+.u-col { flex-direction: column; }
+.u-items-center { align-items: center; }
+.u-mt-auto { margin-top: auto; }
+.u-upper { text-transform: uppercase; }
+.u-italic { font-style: italic; }
+.u-nowrap { white-space: nowrap; }
+
+.u-mb-2 { margin-bottom: var(--space-2); }
+.u-mb-3 { margin-bottom: var(--space-3); }
+.u-mb-4 { margin-bottom: var(--space-4); }
+.u-mb-6 { margin-bottom: var(--space-6); }
+.u-mb-8 { margin-bottom: var(--space-8); }
+.u-mb-10 { margin-bottom: var(--space-10); }
+.u-mb-12 { margin-bottom: var(--space-12); }
+.u-mb-16 { margin-bottom: var(--space-16); }
+.u-mb-20 { margin-bottom: var(--space-20); }
+.u-mt-4 { margin-top: var(--space-4); }
+.u-mt-8 { margin-top: var(--space-8); }
+.u-mt-10 { margin-top: var(--space-10); }
+.u-mt-14 { margin-top: var(--space-14); }
+
+.u-maxw-prose { max-width: var(--w-prose); }
+.u-maxw-narrow { max-width: var(--w-narrow); }
+.u-maxw-medium { max-width: var(--w-medium); }
+.u-maxw-xs { max-width: 20rem; }
+
+@media (max-width: 1023px) {
+  .u-hide-mobile { display: none !important; }
+}
+
+@media (min-width: 1024px) {
+  .u-hide-desktop { display: none !important; }
+}
+
+@media (min-width: 640px) {
+  .u-break-mobile { display: none; }
+}
+
+/* Tons de texto (para ajustar um parágrafo sem criar componente novo) */
+.u-text-high { color: var(--text-high); }
+.u-text-body { color: var(--text-body); }
+.u-text-muted { color: var(--text-muted); }
+.u-text-soft { color: var(--text-soft); }
+.u-text-subtle { color: var(--text-subtle); }
+.u-text-faint { color: var(--text-faint); }
+.u-fw-light { font-weight: var(--fw-light); }
+.u-fw-medium { font-weight: var(--fw-medium); }
+.u-gap-3 { gap: var(--space-3); }
+.u-maxw-xl { max-width: var(--w-xl); }

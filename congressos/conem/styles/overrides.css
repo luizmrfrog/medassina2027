@@ -1,0 +1,102 @@
+/* Sobrescreve estilos compartilhados carregados depois pelo JavaScript. */
+
+:root {
+  --border-width: 1px;
+  --target-min-size: 2.75rem;
+  --color-technical-text: #ffffff;
+  --color-technical-background: #002846;
+  --color-technical-surface: #001a2e;
+  --color-technical-border: rgb(255 255 255 / 0.2);
+  --color-technical-muted: rgb(255 255 255 / 0.72);
+  --dialog-background: #001a2e;
+  --dialog-text: #ffffff;
+  --dialog-border: rgb(255 255 255 / 0.16);
+  --dialog-radius: 1.5rem;
+  --publication-card-background: rgb(22 96 124 / 0.2);
+  --publication-card-border: rgb(255 147 17 / 0.25);
+  --publication-card-text: #ffffff;
+}
+
+.countdown {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.countdown__units {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.countdown__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-black);
+  color: var(--color-accent);
+  text-shadow: var(--text-glow-accent);
+}
+
+.countdown__label {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-subtle);
+}
+
+.shared-dialog {
+  background: var(--navy-950);
+  color: var(--white);
+  border-color: var(--border);
+}
+
+.shared-dialog__header {
+  border-bottom-color: var(--border);
+}
+
+.shared-dialog__close {
+  border-color: var(--border-strong);
+  color: var(--white);
+}
+
+.legal-modal__content,
+.legal-modal__content p,
+.legal-modal__content li {
+  color: var(--text-body);
+}
+
+.legal-modal__content h1,
+.legal-modal__content h2,
+.legal-modal__content h3 {
+  color: var(--white);
+}
+
+.legal-modal__content table,
+.legal-modal__content th,
+.legal-modal__content td {
+  border-color: var(--border);
+}
+
+.legal-modal__trigger {
+  color: var(--text-high);
+}
+
+.publication-card {
+  background: var(--glass-card-bg);
+  border-color: rgb(var(--gold-rgb) / 0.25);
+  color: var(--white);
+}
+
+@media (max-width: 374px) {
+  .countdown__units {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

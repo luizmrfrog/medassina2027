@@ -1,0 +1,96 @@
+/* =====================================================================
+   HERO
+   Tela cheia, conteúdo centralizado, foto de fundo em preto e branco
+   misturada ao navy (mix-blend overlay) e degradê nas bordas.
+   Ordem no projeto: contador imediatamente abaixo da navegação,
+   depois pill de data → título gigante → subtítulo → CTA.
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.hero__content {
+  position: relative;
+  z-index: var(--z-raised);
+  width: 100%;
+  max-width: calc(var(--w-xl) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.hero__pill { margin-bottom: var(--space-12); }
+.hero__title { margin-bottom: var(--space-12); }
+
+.hero__lead {
+  max-width: var(--w-medium);
+  margin: 0 auto var(--space-16);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__countdown {
+  margin: 0 auto var(--space-12);
+}
+
+/* ---------------------------------------------------------------------
+   Fundo com mídia (serve para hero e qualquer seção)
+   <div class="bg-media bg-media--overlay"><img …><div class="bg-media__fade"></div></div>
+   --------------------------------------------------------------------- */
+.bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+}
+
+.bg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Foto P&B fundida ao navy (hero) */
+.bg-media--overlay {
+  opacity: 0.25;
+  transform: scale(1.1);
+}
+
+.bg-media--overlay img {
+  filter: grayscale(100%);
+  mix-blend-mode: overlay;
+}
+
+/* Foto apagada que "respira" lentamente (seção Local) */
+.bg-media--breathe {
+  transform: scale(1.05);
+  animation: breathe 15s ease-in-out infinite alternate;
+}
+
+.bg-media--breathe img { opacity: 0.2; }
+
+@keyframes breathe {
+  50% { opacity: 0.5; }
+}
+
+/* Degradê navy em cima e embaixo para a foto sumir nas bordas */
+.bg-media__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--color-bg), transparent, var(--color-bg));
+}

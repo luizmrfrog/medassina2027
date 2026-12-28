@@ -1,0 +1,289 @@
+/* =====================================================================
+   MODAL
+   Fundo navy 95% com blur; caixa sobe e cresce ao abrir.
+   Abre com data-modal-open="id", fecha com data-modal-close,
+   clique no fundo ou tecla ESC. O foco fica preso dentro do modal.
+   ===================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+@media (min-width: 768px) {
+  .modal { padding: var(--space-8); }
+}
+
+.modal.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--navy-950-rgb) / 0.95);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--w-medium);
+  height: 80vh;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg);
+  box-shadow: var(--glow-modal);
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  transition:
+    transform var(--dur-medium) var(--ease-out-back),
+    opacity 0.4s ease;
+}
+
+@media (min-width: 768px) {
+  .modal__dialog { border-radius: var(--radius-3xl); }
+}
+
+.modal.is-open .modal__dialog {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--border-faint);
+  background: rgb(var(--white-rgb) / 0.02);
+}
+
+@media (min-width: 768px) {
+  .modal__header { padding: var(--space-8); }
+}
+
+.modal__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.modal__heading::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.modal__title {
+  font-size: var(--fs-lg);
+  letter-spacing: var(--ls-tighter);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .modal__title { font-size: var(--fs-xl); }
+}
+
+.modal__subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+@media (min-width: 768px) {
+  .modal__body { padding: var(--space-10); }
+}
+
+.modal__body::-webkit-scrollbar { width: 6px; }
+.modal__body::-webkit-scrollbar-track { background: transparent; }
+.modal__body::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 10px; }
+
+.modal__footer {
+  padding: var(--space-4);
+  border-top: 1px solid var(--border-faint);
+  background: rgb(var(--white-rgb) / 0.02);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-widest);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+}
+
+/* ---------------------------------------------------------------------
+   .legal — texto longo (políticas, termos, editais).
+   Estiliza HTML "cru": h4, h5, p, ul, ol, table, strong. Não precisa
+   colocar classes no conteúdo, basta envolver com .legal.
+   --------------------------------------------------------------------- */
+.legal {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .legal { font-size: var(--fs-base); }
+}
+
+.legal > section + section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border-faint);
+}
+
+.legal h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .legal h4 { font-size: var(--fs-lg); }
+}
+
+.legal h4::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--gold-rgb) / 0.5);
+}
+
+.legal h5 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.legal p + p,
+.legal p + ul,
+.legal ul + p,
+.legal p + ol,
+.legal ol + p,
+.legal ol + h5,
+.legal p + h5,
+.legal ul + h5 { margin-top: var(--space-4); }
+
+.legal strong { color: var(--white); font-weight: var(--fw-bold); }
+
+.legal ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legal ul > li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.legal ul > li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+.legal ol {
+  padding-left: var(--space-6);
+  list-style: decimal;
+}
+
+.legal ol > li + li { margin-top: var(--space-2); }
+
+.legal .legal__aside {
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.legal .legal__warning {
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 1px solid rgb(var(--gold-rgb) / 0.3);
+  font-size: var(--fs-xs);
+  color: var(--text-soft);
+}
+
+.legal .legal__contact {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-md);
+  background: rgb(var(--white-rgb) / 0.02);
+}
+
+@media (min-width: 768px) {
+  .legal .legal__contact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.legal .legal__contact span {
+  display: block;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.legal .legal__contact a {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--white);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.legal .legal__contact a:hover { color: var(--color-accent); }
+
+.legal .table-wrap {
+  margin-block: var(--space-6);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgb(var(--white-rgb) / 0.01);
+}
+
+.legal table { width: 100%; font-size: var(--fs-sm); text-align: left; }
+.legal th { padding: var(--space-4); background: var(--surface-2); color: var(--color-accent); font-weight: var(--fw-bold); }
+.legal td { padding: var(--space-4); border-top: 1px solid var(--border-faint); }
+.legal td:last-child { font-weight: var(--fw-bold); color: var(--white); font-size: var(--fs-base); }
+.legal td.is-negative { color: #f87171; }

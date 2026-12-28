@@ -1,0 +1,40 @@
+/* =====================================================================
+   BOTÃO FLUTUANTE DE WHATSAPP
+   Fixo no canto inferior direito, quica continuamente.
+   ===================================================================== */
+
+.fab {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-float);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp-500);
+  color: #06210f;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  box-shadow: 0 15px 50px rgb(var(--whatsapp-rgb) / 0.5);
+  animation: bounce 1s infinite;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .fab { right: var(--space-10); bottom: var(--space-10); padding: var(--space-6); }
+}
+
+.fab .icon { width: 28px; height: 28px; }
+
+@media (min-width: 768px) {
+  .fab .icon { width: 36px; height: 36px; }
+}
+
+.fab:hover { animation-play-state: paused; transform: scale(1.1); }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+  50% { transform: none; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}

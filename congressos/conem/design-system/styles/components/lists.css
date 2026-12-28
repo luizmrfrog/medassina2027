@@ -1,0 +1,176 @@
+/* =====================================================================
+   LISTAS: benefícios, condições, links de download, passos e dados.
+   ===================================================================== */
+
+/* Benefícios grandes com ícone em círculo dourado -------------------- */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--text-high);
+}
+
+@media (min-width: 768px) {
+  .check-list li { gap: var(--space-6); font-size: var(--fs-xl); }
+}
+
+.check-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-top: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--gold-rgb) / 0.2);
+  color: var(--color-accent);
+}
+
+/* Condições pequenas com check -------------------------------------- */
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  color: var(--text-muted);
+}
+
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.bullet-list .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--bullet-color, var(--color-accent));
+}
+
+.bullet-list--secondary { --bullet-color: var(--color-secondary); }
+.bullet-list strong { color: var(--white); font-weight: var(--fw-black); }
+
+/* Linha de link com ícone (downloads, editais) ----------------------- */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: rgb(var(--white-rgb) / 0.8);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .link-row { gap: var(--space-8); }
+}
+
+.link-row__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .link-row__text { font-size: var(--fs-xl); }
+}
+
+.link-row:hover { color: var(--color-accent); }
+
+.link-row:hover .icon-tile {
+  background: var(--color-accent);
+  color: var(--navy-900);
+}
+
+/* Passos numerados (01 — Prepare-se) -------------------------------- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .steps { gap: var(--space-16); }
+}
+
+.step {
+  display: flex;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .step { gap: var(--space-12); }
+}
+
+.step .icon-tile--white .icon { width: 40px; height: 40px; }
+.step:hover .icon-tile--white { transform: scale(1.1) rotate(3deg); }
+
+.step__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.step:hover .step__title { color: var(--color-accent); }
+
+.step__text {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--text-soft);
+}
+
+/* Dados em destaque com círculo de vidro (local e data) -------------- */
+.stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .stats { flex-direction: row; gap: var(--space-32); }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.stat .icon-tile--orb .icon { width: 48px; height: 48px; }
+.stat:hover .icon-tile { transform: scale(1.1); }
+
+.stat__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tighter);
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .stat__label { font-size: 2.25rem; }
+}

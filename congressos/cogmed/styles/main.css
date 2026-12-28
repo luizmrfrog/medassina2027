@@ -1,0 +1,17 @@
+@import "@shared/styles/index.css";
+
+main {
+  max-width: var(--measure-text);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.technical-footer {
+  max-width: var(--measure-text);
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.technical-publication {
+  margin-top: var(--space-6);
+}

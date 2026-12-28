@@ -1,0 +1,76 @@
+/* =====================================================================
+   BARRA DE PROGRESSO ANIMADA
+   Enche de 0 a data-progress (%) quando entra na tela, com listras
+   diagonais em movimento e contador numérico sincronizado.
+   ===================================================================== */
+
+.progress {
+  max-width: var(--w-narrow);
+  margin-inline: auto;
+}
+
+.progress__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.progress__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tighter);
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress__track {
+  position: relative;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--white-rgb) / 0.12);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--white-rgb) / 0.07);
+}
+
+.progress__fill {
+  position: relative;
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  box-shadow: 0 0 25px rgb(var(--gold-rgb) / 0.45);
+  transition: width 2.4s var(--ease-out-quint);
+}
+
+.progress__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(var(--white-rgb) / 0.16) 0 10px,
+    transparent 10px 20px
+  );
+  background-size: 28px 28px;
+  animation: stripes 1.2s linear infinite;
+}
+
+@keyframes stripes {
+  to { background-position: 28px 0; }
+}
+
+.progress__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .progress__foot { flex-direction: row; }
+}

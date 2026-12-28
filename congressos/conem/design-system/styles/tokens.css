@@ -1,0 +1,216 @@
+/* =====================================================================
+   TOKENS — a única fonte de verdade do design system.
+   Nunca escreva um HEX, tamanho ou duração solta em um componente:
+   use sempre uma variável daqui. Para criar um novo site com outra
+   identidade, troque apenas os valores da seção "1. Paleta de marca".
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     1. PALETA DE MARCA (valores brutos)
+     --------------------------------------------------------------- */
+  --navy-950: #001a2e;      /* fundo mais profundo: modais, trilha da scrollbar */
+  --navy-900: #002846;      /* fundo padrão de todas as seções */
+  --petroleum-500: #16607c; /* secundária: eyebrows, ícones, faixas */
+  --gold-500: #ff9311;      /* destaque: palavras-chave, números, links em hover */
+  --gold-400: #ffa73d;      /* hover do botão dourado */
+  --flame-500: #e23100;     /* CTA principal e alertas */
+  --flame-400: #ff3b00;     /* hover do CTA */
+  --flame-300: #ff7a4d;     /* texto sobre fundo flame translúcido */
+  --wine-500: #ae333f;      /* hover dos cards de vídeo */
+  --whatsapp-500: #25d366;  /* botão flutuante de WhatsApp */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* RGB "cru" para montar transparências: rgb(var(--gold-rgb) / .2) */
+  --navy-950-rgb: 0 26 46;
+  --navy-900-rgb: 0 40 70;
+  --petroleum-rgb: 22 96 124;
+  --gold-rgb: 255 147 17;
+  --flame-rgb: 226 49 0;
+  --wine-rgb: 174 51 63;
+  --whatsapp-rgb: 37 211 102;
+  --white-rgb: 255 255 255;
+
+  /* ---------------------------------------------------------------
+     2. CORES SEMÂNTICAS (use estas nos componentes)
+     --------------------------------------------------------------- */
+  --color-bg: var(--navy-900);
+  --color-bg-deep: var(--navy-950);
+  --color-primary: var(--flame-500);        /* ação: comprar, inscrever */
+  --color-primary-hover: var(--flame-400);
+  --color-accent: var(--gold-500);          /* realce visual */
+  --color-accent-hover: var(--gold-400);
+  --color-secondary: var(--petroleum-500);
+
+  /* Texto: branco com opacidade. Os tons mais baixos foram elevados
+     para manter contraste WCAG AA sobre o fundo navy. */
+  --text-strong: var(--white);                     /* títulos, ênfase */
+  --text-high: rgb(var(--white-rgb) / 0.9);        /* lista de benefícios */
+  --text-body: rgb(var(--white-rgb) / 0.78);       /* parágrafos principais */
+  --text-muted: rgb(var(--white-rgb) / 0.72);      /* parágrafos secundários */
+  --text-soft: rgb(var(--white-rgb) / 0.68);       /* descrições de card */
+  --text-subtle: rgb(var(--white-rgb) / 0.64);     /* legendas, rótulos */
+  --text-faint: rgb(var(--white-rgb) / 0.6);       /* notas mínimas */
+  --text-ghost: rgb(var(--white-rgb) / 0.55);      /* palavra de apoio em títulos */
+
+  /* Superfícies e bordas */
+  --surface-1: rgb(var(--white-rgb) / 0.03);
+  --surface-2: rgb(var(--white-rgb) / 0.05);
+  --surface-3: rgb(var(--white-rgb) / 0.1);
+  --border-faint: rgb(var(--white-rgb) / 0.05);
+  --border-soft: rgb(var(--white-rgb) / 0.08);
+  --border: rgb(var(--white-rgb) / 0.1);
+  --border-strong: rgb(var(--white-rgb) / 0.2);
+
+  /* ---------------------------------------------------------------
+     3. TIPOGRAFIA
+     --------------------------------------------------------------- */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Montserrat', 'Inter', system-ui, sans-serif;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* Escala fluida: mínimo (celular) → máximo (desktop) */
+  --fs-micro: 0.75rem;                                 /* 12px  rótulos */
+  --fs-eyebrow: 0.75rem;                               /* 12px  eyebrow / pills */
+  --fs-label: 0.75rem;                                 /* 12px  menu */
+  --fs-xs: 0.8125rem;                                  /* 13px  botões pequenos */
+  --fs-sm: 0.875rem;                                   /* 14px  texto de card */
+  --fs-base: 1rem;                                     /* 16px */
+  --fs-lg: 1.125rem;                                   /* 18px */
+  --fs-xl: 1.25rem;                                    /* 20px */
+  --fs-lead: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem);  /* 18 → 24  subtítulo do hero */
+  --fs-h4: 1.5rem;                                     /* 24 títulos de card grandes */
+  --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);      /* 24 → 30 */
+  --fs-h2: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);      /* 36 → 60  título de seção */
+  --fs-h2-xl: clamp(2.25rem, 1rem + 5vw, 4.5rem);      /* 36 → 72 */
+  --fs-display: clamp(2.25rem, 0.9rem + 6.6vw, 6rem);  /* 36 → 96  título gigante de seção */
+  --fs-hero: clamp(3rem, 0.8rem + 8.2vw, 8rem);        /* 48 → 128 título do hero */
+  --fs-stat: clamp(2.25rem, 1.2rem + 4vw, 4.5rem);     /* 36 → 72  contador */
+
+  --lh-display: 0.9;
+  --lh-tight: 1;
+  --lh-snug: 1.25;
+  --lh-body: 1.625;
+  --lh-loose: 2;
+
+  --ls-tighter: -0.05em;  /* títulos display */
+  --ls-tight: -0.025em;   /* títulos de card */
+  --ls-wide: 0.1em;       /* botões */
+  --ls-wider: 0.2em;      /* menu */
+  --ls-widest: 0.3em;     /* rótulos */
+  --ls-ultra: 0.4em;      /* eyebrows e pills */
+  --ls-max: 0.5em;        /* eyebrows de seção */
+
+  /* ---------------------------------------------------------------
+     4. ESPAÇAMENTO (base 4px)
+     --------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+
+  --section-pad: var(--space-20);    /* padding vertical padrão das seções */
+  --section-pad-lg: var(--space-40); /* seções "respiro" (científico, parceiros) */
+  --gutter: var(--space-6);          /* padding lateral do container */
+
+  /* Larguras máximas */
+  --w-container: 1280px;
+  --w-prose: 42rem;   /* 672px  parágrafos longos */
+  --w-narrow: 48rem;  /* 768px */
+  --w-medium: 56rem;  /* 896px */
+  --w-wide: 64rem;    /* 1024px */
+  --w-xl: 72rem;      /* 1152px */
+  --w-2xl: 80rem;     /* 1280px */
+
+  /* ---------------------------------------------------------------
+     5. RAIOS
+     --------------------------------------------------------------- */
+  --radius-sm: 0.75rem;   /* 12px  ícones pequenos, carimbo */
+  --radius-md: 1rem;      /* 16px  botões grandes, chips */
+  --radius-lg: 1.5rem;    /* 24px  caixas internas */
+  --radius-xl: 2rem;      /* 32px  cards padrão */
+  --radius-2xl: 2.5rem;   /* 40px  cards de destaque */
+  --radius-3xl: 3rem;     /* 48px  cards de vídeo */
+  --radius-4xl: 3.75rem;  /* 60px  card de oferta no desktop */
+  --radius-pill: 9999px;
+
+  /* ---------------------------------------------------------------
+     6. SOMBRAS E BRILHOS
+     --------------------------------------------------------------- */
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-glass: 0 20px 50px rgb(0 0 0 / 0.4);
+  --shadow-glass-hover: 0 15px 45px rgb(0 0 0 / 0.5);
+  --glow-primary: 0 0 25px rgb(var(--flame-rgb) / 0.4), 0 0 50px rgb(var(--flame-rgb) / 0.1);
+  --glow-accent: 0 0 20px rgb(var(--gold-rgb) / 0.4);
+  --glow-accent-soft: 0 15px 40px rgb(var(--gold-rgb) / 0.25);
+  --glow-white: 0 20px 40px rgb(var(--white-rgb) / 0.15);
+  --glow-modal: 0 0 100px rgb(var(--gold-rgb) / 0.15);
+  --glow-wine: 0 0 60px rgb(var(--wine-rgb) / 0.3);
+  --text-glow-accent: 0 0 15px rgb(var(--gold-rgb) / 0.5);
+
+  /* ---------------------------------------------------------------
+     7. VIDRO (glassmorphism)
+     --------------------------------------------------------------- */
+  --glass-premium-bg: rgb(var(--petroleum-rgb) / 0.12);
+  --glass-premium-blur: blur(25px) saturate(180%);
+  --glass-card-bg: rgb(var(--petroleum-rgb) / 0.2);
+  --glass-card-bg-hover: rgb(var(--petroleum-rgb) / 0.3);
+  --glass-card-blur: blur(15px);
+  --glass-field-bg: var(--surface-1);
+
+  /* ---------------------------------------------------------------
+     8. MOVIMENTO
+     --------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);   /* reveal, cards */
+  --ease-out-back: cubic-bezier(0.19, 1, 0.22, 1);  /* modal */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* barra de progresso */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-medium: 500ms;
+  --dur-slow: 1000ms;
+  --dur-slower: 1500ms;
+
+  --reveal-distance: 40px;
+  --hover-lift: -8px;
+
+  /* ---------------------------------------------------------------
+     9. CAMADAS (z-index)
+     --------------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-nav: 50;
+  --z-float: 100;
+  --z-modal: 210;
+  --z-grain: 9999;
+
+  /* ---------------------------------------------------------------
+     10. COMPONENTES — alturas fixas
+     --------------------------------------------------------------- */
+  --nav-pad: var(--space-6);         /* navbar no topo */
+  --nav-pad-scrolled: var(--space-4);/* navbar após rolar */
+  --nav-offset: 90px;                /* scroll-margin das âncoras */
+  --logo-h: 3rem;
+  --logo-h-md: 3.5rem;
+}

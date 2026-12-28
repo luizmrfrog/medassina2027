@@ -1,0 +1,41 @@
+.legal-modal__trigger {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.legal-modal__content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.legal-modal__content h1,
+.legal-modal__content h2,
+.legal-modal__content h3 {
+  margin: 0;
+}
+
+.legal-modal__content p,
+.legal-modal__content ul {
+  margin: 0;
+}
+
+.legal-modal__content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.legal-modal__content th,
+.legal-modal__content td {
+  border: var(--border-width) solid var(--color-technical-border);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}

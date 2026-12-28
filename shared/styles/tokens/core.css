@@ -1,0 +1,54 @@
+/*
+  Tokens técnicos compartilhados.
+  Não representam identidade visual institucional nem paleta de congresso.
+  A tipografia oficial permanece em aberto.
+*/
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  --border-width: 1px;
+
+  --font-family-technical: system-ui, sans-serif;
+  --font-size-body: 1rem;
+  --line-height-body: 1.5;
+  --measure-text: 42rem;
+
+  --color-technical-text: #1b1b1b;
+  --color-technical-background: #ffffff;
+  --color-technical-surface: #ffffff;
+  --color-technical-border: #c8c8c8;
+  --color-technical-muted: #4a4a4a;
+
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 3px;
+  --focus-outline-color: currentColor;
+
+  --target-min-size: 2.75rem;
+
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-slow: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --z-skip-link: 1000;
+  --z-dialog: 1100;
+
+  --breakpoint-mobile: 375px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+}

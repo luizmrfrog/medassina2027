@@ -1,0 +1,84 @@
+/* =====================================================================
+   EFEITOS: revelação ao rolar, brilhos (glows), bolhas flutuantes
+   e barra de destaque vertical.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Reveal on scroll
+   <div class="reveal" data-delay="200"> … </div>
+   O JS adiciona .is-visible quando o elemento entra na tela.
+   Só esconde o conteúdo se o JS estiver ativo (html.js), então o site
+   continua legível mesmo se o JavaScript falhar.
+   --------------------------------------------------------------------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------
+   Glow: mancha de luz desfocada decorativa
+   <div class="glow glow--accent" style="--glow-size:24rem; top:25%; left:0"></div>
+   --------------------------------------------------------------------- */
+.glow {
+  position: absolute;
+  z-index: var(--z-base);
+  width: var(--glow-size, 24rem);
+  height: var(--glow-size, 24rem);
+  border-radius: var(--radius-pill);
+  filter: blur(var(--glow-blur, 150px));
+  pointer-events: none;
+}
+
+.glow--accent { background: rgb(var(--gold-rgb) / var(--glow-alpha, 0.1)); }
+.glow--primary { background: rgb(var(--flame-rgb) / var(--glow-alpha, 0.1)); }
+.glow--secondary { background: rgb(var(--petroleum-rgb) / var(--glow-alpha, 0.1)); }
+
+/* Bolha que flutua lentamente (hero) */
+.glow--float {
+  opacity: 0.2;
+  animation: blob-move 18s ease-in-out infinite alternate;
+}
+
+@keyframes blob-move {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -60px) scale(1.1); }
+  66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+/* ---------------------------------------------------------------------
+   Barra vertical dourada ao lado de um bloco de texto
+   --------------------------------------------------------------------- */
+.accent-bar {
+  position: relative;
+}
+
+.accent-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--gutter) * -1);
+  width: 0.5rem;
+  height: 10rem;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+  box-shadow: var(--glow-accent);
+}
+
+@media (min-width: 1280px) {
+  .accent-bar::before { left: calc(var(--space-10) * -1); }
+}
+
+/* Linha divisória fina */
+.divider {
+  height: 1px;
+  border: 0;
+  background: var(--border-faint);
+}

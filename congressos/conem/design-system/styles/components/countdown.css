@@ -1,0 +1,57 @@
+/* =====================================================================
+   CONTADOR REGRESSIVO
+   Números dourados gigantes com brilho, rótulos minúsculos embaixo.
+   A data-alvo vem do atributo data-countdown (ISO 8601 com fuso).
+   ===================================================================== */
+
+.countdown {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+.countdown__status {
+  margin: 0;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.countdown__units {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .countdown__units { gap: var(--space-12); }
+}
+
+.countdown__unit { text-align: center; }
+
+.countdown__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  color: var(--color-accent);
+  text-shadow: var(--text-glow-accent);
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.countdown__unit:hover .countdown__value { transform: scale(1.1); }
+
+.countdown__label {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-subtle);
+}

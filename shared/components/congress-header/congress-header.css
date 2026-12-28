@@ -1,0 +1,144 @@
+.congress-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-background, #0d324e);
+  color: var(--header-text, #f1f8fd);
+}
+
+.congress-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+  min-height: 4.5rem;
+}
+
+.congress-header__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min-size);
+}
+
+.congress-header__brand img {
+  display: block;
+  width: auto;
+  max-width: min(11rem, 52vw);
+  height: 3rem;
+  aspect-ratio: 461 / 189;
+}
+
+.congress-header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min-size);
+  min-height: var(--target-min-size);
+  border: var(--border-width) solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.congress-header__panel {
+  display: grid;
+  gap: var(--space-4);
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-bottom: var(--space-5);
+}
+
+@media (max-width: 1023px) {
+  .congress-header__panel {
+    display: none;
+  }
+
+  .congress-header[data-menu-open="true"] .congress-header__panel {
+    display: grid;
+  }
+}
+
+.congress-header__nav,
+.congress-header__actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.congress-header__nav a,
+.congress-header__nav button,
+.congress-header__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min-size);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.congress-header__nav button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.congress-header__nav button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.congress-header__nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.congress-header__nav a:focus-visible,
+.congress-header__nav button:focus-visible,
+.congress-header__actions a:focus-visible,
+.congress-header__toggle:focus-visible,
+.congress-header__brand:focus-visible {
+  outline: var(--focus-outline-width, 3px) solid currentColor;
+  outline-offset: var(--focus-outline-offset, 3px);
+}
+
+@media (min-width: 1024px) {
+  .congress-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--space-5);
+    padding-inline: max(1rem, calc((100% - 1180px) / 2));
+  }
+
+  .congress-header__bar,
+  .congress-header__panel {
+    width: auto;
+    margin: 0;
+  }
+
+  .congress-header__toggle {
+    display: none;
+  }
+
+  .congress-header__panel,
+  .congress-header[data-menu-ready="true"]:not([data-menu-open="true"]) .congress-header__panel,
+  .congress-header[data-menu-open="true"] .congress-header__panel {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-5);
+    padding-bottom: 0;
+  }
+
+  .congress-header__nav,
+  .congress-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

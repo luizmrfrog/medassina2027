@@ -1,0 +1,11 @@
+.ticket-cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.ticket-panel[data-ticket-status="sold-out"],
+.ticket-panel[data-ticket-status="closed"],
+.ticket-panel[data-ticket-status="coming-soon"] {
+  border-color: var(--ticket-alert, currentColor);
+}

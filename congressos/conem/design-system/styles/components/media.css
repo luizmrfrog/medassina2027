@@ -1,0 +1,256 @@
+/* =====================================================================
+   MÍDIA: foto com moldura luminosa, cards de vídeo 9:16 e logos.
+   ===================================================================== */
+
+/* Foto com halo em degradê dourado → petróleo ------------------------ */
+.media-frame {
+  position: relative;
+}
+
+.media-frame__halo {
+  position: absolute;
+  inset: -0.75rem;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(90deg, rgb(var(--gold-rgb) / 0.2), rgb(var(--petroleum-rgb) / 0.2));
+  filter: blur(40px);
+  opacity: 0.6;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.media-frame:hover .media-frame__halo { opacity: 1; }
+
+.media-frame__box {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.media-frame__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slower) var(--ease-standard);
+}
+
+.media-frame:hover .media-frame__box img { transform: scale(1.05); }
+
+/* Marcador exibido quando a imagem não carrega (ver js/media-fallback.js) */
+.media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-8);
+  background: var(--surface-1);
+  text-align: center;
+}
+
+.is-missing > .media-placeholder { display: flex; }
+.is-missing > img { display: none; }
+
+/* Texto alternativo visível quando um logo não carrega */
+.fallback-text { display: none; }
+.is-missing > .fallback-text { display: inline-block; }
+
+/* Card de vídeo vertical (Shorts / Reels) ---------------------------- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .video-grid { gap: var(--space-10); }
+}
+
+@media (min-width: 1024px) {
+  .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.video-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: #0f172a;
+  text-align: left;
+  transition: all var(--dur-medium) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .video-card { border-radius: var(--radius-3xl); }
+}
+
+.video-card:hover {
+  box-shadow: var(--glow-wine);
+  transform: translateY(-8px);
+}
+
+.video-card__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  transition: all var(--dur-slow) var(--ease-standard);
+}
+
+.video-card:hover .video-card__thumb { opacity: 0.8; transform: scale(1.1); }
+
+.video-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--black), rgb(0 0 0 / 0.4), transparent);
+}
+
+.video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  color: var(--white);
+  transform: translate(-50%, -50%);
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .video-card__play { width: 6rem; height: 6rem; }
+}
+
+.video-card:hover .video-card__play {
+  background: var(--wine-500);
+  border-color: transparent;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-card__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .video-card__caption { padding: var(--space-10); }
+}
+
+.video-card__name {
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tighter);
+  color: var(--white);
+}
+
+@media (min-width: 768px) {
+  .video-card__name { font-size: var(--fs-h4); }
+}
+
+.video-card__role {
+  font-size: 8px;
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+@media (min-width: 768px) {
+  .video-card__role { font-size: var(--fs-eyebrow); }
+}
+
+/* Botão invisível que cobre o card inteiro (área de clique + foco) */
+.video-card__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.video-card__trigger:focus-visible { outline-offset: -4px; }
+
+/* Quando o vídeo está tocando, o card vira só o player */
+.video-card.is-playing { cursor: default; transform: none; }
+.video-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Logos de parceiros/patrocinadores ---------------------------------- */
+.partner-group { text-align: center; }
+.partner-group .eyebrow { margin-bottom: var(--space-12); }
+
+@media (min-width: 768px) {
+  .partner-group .eyebrow { margin-bottom: var(--space-20); }
+}
+
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.partner-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 24rem;
+  height: 8rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.partner-tile:hover { border-color: rgb(var(--gold-rgb) / 0.3); }
+
+.partner-tile img {
+  max-width: 100%;
+  max-height: 5rem;
+  width: auto;
+  object-fit: contain;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.partner-tile:hover img { transform: scale(1.1) rotate(2deg); }
+.partner-tile--sm img { max-height: 3rem; }
+.partner-tile--lg img { max-height: 6rem; }
+
+.partner-tile--on-light {
+  background: var(--white);
+  border-color: rgb(var(--navy-900-rgb) / 0.08);
+}
+
+.partner-tile--on-light img {
+  max-height: 5.5rem;
+}
+
+.partner-pending {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+}
+
+/* Nome em texto quando o logo ainda não existe */
+.partner-tile__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-muted);
+}
+
+.partner-tile--on-light .partner-tile__name { color: var(--navy-900); }

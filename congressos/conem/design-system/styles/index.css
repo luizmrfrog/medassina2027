@@ -1,0 +1,29 @@
+/* =====================================================================
+   PONTO DE ENTRADA DO CSS — a ordem importa.
+   tokens → base → layout → componentes → utilitários
+   ===================================================================== */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+
+@import './components/typography.css';
+@import './components/icons.css';
+@import './components/buttons.css';
+@import './components/badges.css';
+@import './components/navbar.css';
+@import './components/hero.css';
+@import './components/countdown.css';
+@import './components/cards.css';
+@import './components/lists.css';
+@import './components/progress.css';
+@import './components/media.css';
+@import './components/modal.css';
+@import './components/footer.css';
+@import './components/floating.css';
+@import './components/effects.css';
+@import './components/faq.css';
+@import './components/speakers.css';
+@import './components/prototype.css';
+
+@import './utilities.css';

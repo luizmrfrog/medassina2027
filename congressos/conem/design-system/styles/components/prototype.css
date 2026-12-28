@@ -1,0 +1,56 @@
+.prototype-banner {
+  position: relative;
+  z-index: calc(var(--z-nav) + 1);
+  padding: var(--space-3) var(--gutter);
+  background: var(--color-accent);
+  color: var(--navy-900);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.prototype-banner p {
+  margin: 0;
+}
+
+.btn,
+.nav-link,
+.mobile-menu__link,
+.congressista-cta,
+.faq summary,
+.legal-modal__trigger {
+  min-height: 2.75rem;
+}
+
+.btn--sm {
+  min-height: 2.75rem;
+}
+
+.congressista-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-high);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.congressista-cta[aria-disabled="true"] {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.pending-link {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.anais-stack {
+  display: grid;
+  gap: var(--space-8);
+}

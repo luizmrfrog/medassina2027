@@ -1,0 +1,204 @@
+/* =====================================================================
+   NAVBAR
+   Transparente no topo; ao rolar 60px recebe fundo navy com blur,
+   borda inferior e fica mais baixa (classe .is-scrolled via JS).
+   No celular, um botão sanduíche abre o painel .mobile-menu.
+   ===================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  padding-block: var(--nav-pad);
+  border-bottom: 1px solid transparent;
+  transition:
+    padding var(--dur-medium) var(--ease-standard),
+    background-color var(--dur-medium) var(--ease-standard),
+    border-color var(--dur-medium) var(--ease-standard),
+    backdrop-filter var(--dur-medium) var(--ease-standard);
+}
+
+.navbar.is-scrolled,
+.navbar.is-open {
+  padding-block: var(--nav-pad-scrolled);
+  background-color: rgb(var(--navy-900-rgb) / 0.95);
+  border-bottom-color: var(--border-faint);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Logo: cresce e gira levemente no hover */
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar__logo {
+  height: var(--logo-h);
+  width: auto;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.navbar__brand:hover .navbar__logo { transform: scale(1.1) rotate(2deg); }
+
+@media (min-width: 1024px) {
+  .navbar__logo { height: var(--logo-h-md); }
+}
+
+/* Wordmark em texto, para quando não houver logo em imagem */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: 1.75rem;
+  letter-spacing: var(--ls-tighter);
+  color: var(--white);
+  line-height: 1;
+}
+
+.wordmark span { color: var(--color-accent); }
+.wordmark--lg { font-size: 2.25rem; }
+
+/* Links do desktop --------------------------------------------------- */
+.navbar__links,
+.navbar__actions {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .navbar__links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .navbar__links { gap: var(--space-6); }
+}
+
+/* Link com sublinhado dourado que cresce da esquerda */
+.nav-link {
+  position: relative;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-body);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width var(--dur-fast) var(--ease-standard);
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] { color: var(--white); }
+
+.nav-link:hover::after,
+.nav-link[aria-current='true']::after { width: 100%; }
+
+/* Botão sanduíche ---------------------------------------------------- */
+.navbar__toggle {
+  display: inline-flex;
+  padding: var(--space-2);
+  color: var(--white);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.navbar__toggle:hover { color: var(--color-accent); }
+.navbar__toggle .icon { width: 2rem; height: 2rem; }
+.navbar__toggle .icon--close { display: none; }
+.navbar.is-open .navbar__toggle .icon--menu { display: none; }
+.navbar.is-open .navbar__toggle .icon--close { display: block; }
+
+@media (min-width: 1024px) {
+  .navbar__toggle { display: none; }
+}
+
+/* Painel mobile ------------------------------------------------------ */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: rgb(var(--navy-900-rgb) / 0.95);
+  border-bottom: 1px solid var(--border-faint);
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  transition:
+    max-height var(--dur-base) var(--ease-standard),
+    opacity var(--dur-base) var(--ease-standard);
+}
+
+.navbar.is-open .mobile-menu {
+  max-height: 42rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--gutter);
+  border-top: 1px solid var(--border-faint);
+}
+
+.mobile-menu__link {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--border-faint);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-body);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.mobile-menu__link:hover { color: var(--white); }
+
+.mobile-menu .btn {
+  --btn-pad-y: var(--space-4);
+  --btn-radius: var(--radius-sm);
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu { display: none; }
+}
+
+.navbar .congressista-cta,
+.mobile-menu .congressista-cta {
+  min-height: 2.75rem;
+}
+
+.navbar__links .congressista-cta {
+  padding-inline: var(--space-3);
+}
