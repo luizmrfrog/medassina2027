@@ -16,7 +16,7 @@ A copy original enviada pelo responsável do projeto continua sendo a base de vo
 | Menu com Programação, Minicursos, Trabalhos, Ingressos e Dúvidas | Navegação oficial: Visão, Local, Minicursos, Científico, Anais, Área do Congressista, Ingresso |
 | Contador depois do CTA | Contador no Hero, imediatamente abaixo da navegação |
 | Hotel removido se não houver parceiro | Seção de hotel sempre presente |
-| Três modais legais de `exemplo.html` | Um acionamento: Políticas, privacidade e proteção de dados, com `politicas.md` |
+| Três modais legais de `exemplo.html` | Um acionamento: Políticas, privacidade, proteção de dados e cancelamento, com `politicas.md` |
 | Área do congressista com link | Botão sem destino até o link oficial ser enviado |
 | Título e URL com ano | URL permanente `https://medassina.com.br/conem/`. O ano pode aparecer no texto do protótipo |
 | Anais só como frase na seção científica | Página permanente `/conem/anais/` |

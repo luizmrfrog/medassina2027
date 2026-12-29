@@ -231,13 +231,15 @@ Quando a edição estiver encerrada, o contador deverá assumir um estado apropr
 
 A situação das inscrições deverá ser controlada por informação estruturada.
 
-Exemplos de estados:
+Os estados oficiais são cinco:
 
-- Em breve.
-- Abertas.
-- Último lote.
-- Esgotadas.
-- Encerradas.
+| Estado | Valor em `registration.status` | Permite compra |
+|---|---|---|
+| Em breve | `coming-soon` | Não |
+| Abertas | `available` | Sim, com link oficial |
+| Último lote | `last-batch` | Sim, com link oficial |
+| Esgotadas | `sold-out` | Não |
+| Encerradas | `closed` | Não |
 
 A interface deverá apresentar o estado correspondente.
 
@@ -508,6 +510,8 @@ Não utilizar links fictícios, temporários ou não confirmados em páginas ofi
 Quando um destino ainda não estiver disponível, utilizar uma indicação apropriada ou ocultar a ação até que esteja pronta.
 
 Não apresentar botões que aparentem funcionar, mas não possuam destino funcional.
+
+Exceção aprovada pelo usuário: o botão da Área do Congressista permanece visível mesmo sem link oficial. Nesse caso, deverá usar `aria-disabled="true"`, aparência de indisponível e nome acessível que informe a pendência, como "Área do Congressista. Link ainda não confirmado." Quando o link oficial for enviado, o controle passa a ser um link comum.
 
 ## 14. Conteúdos legais e institucionais
 

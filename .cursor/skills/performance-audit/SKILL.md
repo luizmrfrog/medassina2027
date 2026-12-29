@@ -17,7 +17,7 @@ Medir e diagnosticar o desempenho de uma página estática da Medassina, com foc
 
 ## Pré-requisitos
 
-1. Ler `standards/performance.md` e `.cursor/rules/performance.mdc`.
+1. Ler `standards/performance.md`.
 2. Identificar o projeto e gerar o build com o comando oficial, quando a análise for do resultado publicável.
 3. Não inventar números. Se a ferramenta não estiver disponível, registrar a limitação.
 
@@ -41,7 +41,6 @@ Metas de referência: LCP até 2,5 s, INP até 200 ms, CLS até 0,1.
 
 - `standards/performance.md`
 - `docs/architecture/static-architecture.md`
-- `.cursor/rules/performance.mdc`
 
 ## Critérios de validação
 

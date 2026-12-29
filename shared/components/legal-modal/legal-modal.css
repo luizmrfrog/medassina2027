@@ -1,3 +1,27 @@
+.legal-modal.shared-dialog {
+  width: min(52rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.legal-modal .shared-dialog__header {
+  align-items: center;
+  padding: var(--space-5) var(--space-5);
+}
+
+.legal-modal .shared-dialog__title {
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.legal-modal .shared-dialog__body {
+  padding: var(--space-5) 0 var(--space-7);
+}
+
+.legal-modal .legal-modal__content {
+  padding-inline: var(--space-5);
+}
+
 .legal-modal__trigger {
   display: inline-flex;
   align-items: center;
@@ -13,29 +37,104 @@
 
 .legal-modal__content {
   display: grid;
-  gap: var(--space-4);
+  gap: 1.15rem;
+  max-width: var(--measure-text);
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 
-.legal-modal__content h1,
-.legal-modal__content h2,
-.legal-modal__content h3 {
+.legal-modal__content h3,
+.legal-modal__content h4,
+.legal-modal__content h5 {
   margin: 0;
+  line-height: 1.35;
+}
+
+.legal-modal__content h3 {
+  margin-top: 0.75rem;
+  font-size: 1.35rem;
+}
+
+.legal-modal__content h4 {
+  margin-top: 1.35rem;
+  font-size: 1.15rem;
+}
+
+.legal-modal__content h5 {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+.legal-modal__content h3:first-child,
+.legal-modal__content h4:first-child,
+.legal-modal__content h5:first-child {
+  margin-top: 0;
 }
 
 .legal-modal__content p,
-.legal-modal__content ul {
+.legal-modal__content ul,
+.legal-modal__content ol {
   margin: 0;
+}
+
+.legal-modal__content ul,
+.legal-modal__content ol {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.35rem;
+}
+
+.legal-modal__content ul {
+  list-style: disc;
+}
+
+.legal-modal__content ol {
+  list-style: decimal;
+}
+
+.legal-modal__content li {
+  padding-left: 0.2rem;
+}
+
+.legal-modal__content .legal-modal__table {
+  overflow-x: auto;
+  margin-block: 0.35rem;
 }
 
 .legal-modal__content table {
   width: 100%;
+  min-width: 28rem;
   border-collapse: collapse;
 }
 
 .legal-modal__content th,
 .legal-modal__content td {
   border: var(--border-width) solid var(--color-technical-border);
-  padding: var(--space-2);
+  padding: 0.85rem 1rem;
   text-align: left;
   vertical-align: top;
+  line-height: 1.5;
+}
+
+.legal-modal__content th {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .legal-modal .shared-dialog__header {
+    padding-inline: var(--space-6);
+  }
+
+  .legal-modal .shared-dialog__body {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .legal-modal .legal-modal__content {
+    padding-inline: var(--space-6);
+  }
+
+  .legal-modal__content {
+    gap: 1.25rem;
+    font-size: 1.125rem;
+  }
 }

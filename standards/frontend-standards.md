@@ -374,7 +374,7 @@ O CSS compartilhado deverá funcionar sem impor a identidade visual de um projet
 
 Desenvolver com abordagem mobile-first.
 
-Utilizar layouts fluidos e breakpoints conforme `.cursor/rules/responsive-design.mdc`.
+Utilizar layouts fluidos e breakpoints conforme `standards/responsive-design.md`.
 
 Evitar:
 
@@ -832,12 +832,7 @@ Não depender de comportamentos específicos do ambiente local.
 
 ## 15. Compatibilidade
 
-Os projetos deverão funcionar nas versões atuais dos principais navegadores:
-
-- Google Chrome.
-- Microsoft Edge.
-- Mozilla Firefox.
-- Safari.
+Os navegadores e as versões suportadas estão em `standards/browser-compatibility.md`.
 
 Considerar especialmente as diferenças de renderização entre navegadores e dispositivos móveis.
 

@@ -26,7 +26,7 @@ Integrar o `LegalModal` compartilhado para apresentar o documento jurídico ofic
 ## Procedimento
 
 1. Reutilizar o componente existente. Não criar um segundo modal jurídico.
-2. No rodapé, usar um `button` ou controle equivalente com o texto visível: `Políticas, privacidade e proteção de dados`.
+2. No rodapé, usar um `button` ou controle equivalente com o texto visível: `Políticas, privacidade, proteção de dados e cancelamento`.
 3. Marcar o acionamento com `data-legal-modal-trigger`, ou chamar `createLegalModal({ trigger })`.
 4. Importar `mountLegalModal` de `@shared/components/legal-modal/legal-modal.js`.
 5. Garantir que o build incorpore o markdown via `?raw`. A página publicada não pode buscar `shared/` em tempo de execução.
@@ -38,7 +38,7 @@ Integrar o `LegalModal` compartilhado para apresentar o documento jurídico ofic
 
 Implementação atual de referência:
 
-- Trigger label e título: `Políticas, privacidade e proteção de dados`
+- Trigger label e título: `Políticas, privacidade, proteção de dados e cancelamento`
 - Fonte: `politicas.md?raw`
 - API: `mountLegalModal()`, `createLegalModal()`, `getLegalMarkdown()`
 

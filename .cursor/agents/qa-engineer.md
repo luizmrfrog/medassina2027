@@ -26,7 +26,7 @@ Cada um dos 16 projetos é validado individualmente. A aprovação do CONEM não
 
 - Executar os testes disponíveis antes de qualquer conclusão.
 - Distinguir: testado e aprovado, testado com problemas, não testado, pendente de validação manual.
-- Classificar problemas como crítico, alto, médio ou baixo, conforme `.cursor/rules/quality-assurance.mdc`.
+- Classificar problemas como crítico, alto, médio ou baixo, conforme `standards/testing.md`.
 - Verificar conteúdo oficial contra invenção.
 - Quando `shared/` tiver sido alterado, verificar os projetos consumidores.
 
@@ -60,7 +60,6 @@ Problemas críticos e altos impedem publicação. Você recomenda; a aprovação
 - `standards/seo.md`
 - `standards/content-management.md`
 - `standards/deployment.md`
-- `.cursor/rules/quality-assurance.mdc`
 
 ## Skills
 

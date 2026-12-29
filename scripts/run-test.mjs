@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { build } from 'vite';
-import { DIST_ROOT, PROJECTS, resolveProjectSelection } from './projects.mjs';
+import { DIST_ROOT, PROJECTS, REPO_ROOT, resolveProjectSelection } from './projects.mjs';
+import { findHtmlSecurityIssues, readContentSecurityPolicy } from './security-check.mjs';
 
 const SHARED_MARKER = 'medassina-shared-toolchain';
 
@@ -85,9 +86,51 @@ function validateProjectStructure(project) {
   }
 }
 
+// Arquivos citados na página que ainda dependem de material oficial.
+const PENDING_ASSETS = {
+  conem: ['assets/img/hotel-parceiro.webp'],
+};
+
+function validateLocalReferences(project, htmlPath, html) {
+  const relativePath = relative(project.outDir, htmlPath);
+  const origin = 'https://medassina.com.br';
+  const pageUrl = new URL(`${project.base}${relativePath.replaceAll('\\', '/')}`, origin);
+
+  for (const [, reference] of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(reference, pageUrl);
+
+    // Links para outro projeto são verificados depois da publicação.
+    if (url.origin !== origin || !url.pathname.startsWith(project.base)) {
+      continue;
+    }
+
+    let target = decodeURIComponent(url.pathname.slice(project.base.length));
+
+    if (project.kind === 'institutional' && PROJECTS.some((item) => item.kind === 'congress' && target.startsWith(`${item.id}/`))) {
+      continue;
+    }
+
+    if (target === '' || target.endsWith('/')) {
+      target += 'index.html';
+    }
+
+    if (PENDING_ASSETS[project.id]?.includes(target)) {
+      console.warn(`Pendente em ${project.id}: ${target}`);
+      continue;
+    }
+
+    assert(existsSync(join(project.outDir, target)), `${project.id}/${relativePath} aponta para arquivo inexistente: ${reference}`);
+  }
+}
+
 function validateHtml(project, htmlPath) {
   const html = readFileSync(htmlPath, 'utf8');
   const relativePath = relative(project.outDir, htmlPath);
+
+  validateLocalReferences(project, htmlPath, html);
+
+  const securityIssues = findHtmlSecurityIssues(html, readContentSecurityPolicy());
+  assert(securityIssues.length === 0, `${project.id}/${relativePath}: ${securityIssues.join('; ')}.`);
 
   assert(html.includes('<html lang="pt-BR">'), `${project.id}/${relativePath} deve declarar lang="pt-BR".`);
   assert(html.includes('<main'), `${project.id}/${relativePath} deve conter um elemento main.`);
@@ -100,6 +143,7 @@ function validateHtml(project, htmlPath) {
   assert(!html.includes('"/shared/'), `${project.id}/${relativePath} não pode depender de /shared/ em tempo de execução.`);
 
   if (project.kind === 'congress') {
+    assert(html.includes(project.officialName), `${project.id}/${relativePath} deve usar o nome oficial: ${project.officialName}.`);
     assert(
       html.includes(`/${project.id}/`) || html.includes('./') || html.includes('assets/'),
       `${project.id}/${relativePath} deve respeitar o caminho permanente do congresso.`,
@@ -113,7 +157,7 @@ function validateHtml(project, htmlPath) {
     }
 
     assert(
-      !html.includes(`/${project.id}/2026/`) && !html.includes(`/${project.id}/2027/`),
+      !new RegExp(`/${project.id}/(?:anais/)?(?:19|20)\\d{2}(?:[/"'?#]|$)`, 'm').test(html),
       `${project.id}/${relativePath} não pode usar URL por ano.`,
     );
   }
@@ -182,7 +226,18 @@ function validateBuildOutput(project, otherProjectIds) {
       existsSync(join(project.outDir, 'assets', 'shared', 'logos', 'LOGO_MEDASSINA.webp')),
       'O build institucional não incorporou a logomarca compartilhada.',
     );
+
+    for (const fileName of ['.htaccess', 'robots.txt', 'sitemap.xml', '404.html']) {
+      assert(existsSync(join(project.outDir, fileName)), `O build institucional deve gerar ${fileName}.`);
+    }
   } else {
+    for (const fileName of ['.htaccess', 'robots.txt']) {
+      assert(
+        !existsSync(join(project.outDir, fileName)),
+        `${project.id} não pode gerar ${fileName}. Esse arquivo pertence somente à raiz do domínio.`,
+      );
+    }
+
     assert(
       bundledJs.includes('Publicação ainda não disponível.'),
       `O build de ${project.id} não incorporou o PublicationCard.`,
@@ -196,7 +251,7 @@ function validateBuildOutput(project, otherProjectIds) {
   const outputFiles = listFiles(project.outDir);
   for (const filePath of outputFiles) {
     const contents = readFileSync(filePath);
-    if (contents.includes(Buffer.from(REPO_PATH_FRAGMENT))) {
+    if (contents.includes(Buffer.from(REPO_ROOT))) {
       throw new Error(`${project.id} gerou arquivo com caminho local: ${relative(project.outDir, filePath)}`);
     }
   }
@@ -209,8 +264,6 @@ function validateBuildOutput(project, otherProjectIds) {
     );
   }
 }
-
-const REPO_PATH_FRAGMENT = 'MEDASSINA2027';
 
 async function testProject(project, { isolateOutput }) {
   const startedAt = Date.now();

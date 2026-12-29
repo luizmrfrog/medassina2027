@@ -108,7 +108,7 @@ Deverá permitir:
 - Conferência de conteúdo.
 - Aprovação humana.
 
-Quando possível, utilizar uma URL de homologação separada da produção.
+Utilizar `https://homologacao.medassina.com.br/`, com pasta própria fora da raiz de produção, os mesmos caminhos dos projetos e acesso por senha.
 
 A homologação não deverá ser indexada como versão oficial pelos mecanismos de busca.
 
@@ -290,7 +290,9 @@ A estrutura publicada deverá separar claramente:
 - Recursos compartilhados necessários à execução.
 - Arquivos estáticos de cada projeto.
 
-A organização física dos arquivos deverá ser definida de acordo com a configuração real do ambiente de hospedagem.
+A organização física e o passo a passo de publicação e recuperação estão em `docs/operations/publicacao-hostinger.md`.
+
+Como os congressos ficam em subpastas da raiz ocupada pelo site institucional, nenhuma publicação poderá limpar, substituir ou sincronizar com exclusão o diretório raiz da hospedagem.
 
 Não presumir que a estrutura do monorepo deverá ser copiada diretamente para o diretório público.
 
@@ -302,7 +304,7 @@ Verificar:
 
 - Certificado TLS.
 - Redirecionamento HTTP para HTTPS.
-- Funcionamento do domínio com e sem `www`, conforme a versão canônica escolhida.
+- Redirecionamento permanente de `www` para `https://medassina.com.br/`, que é a versão canônica.
 - Redirecionamentos.
 - Resolução DNS.
 - Acesso aos caminhos dos congressos.
@@ -320,6 +322,9 @@ A hospedagem deverá estar configurada para:
 - Respeitar os caminhos permanentes.
 - Não expor arquivos internos.
 - Aplicar cabeçalhos de segurança compatíveis.
+- Apresentar a página 404 da plataforma.
+
+Essa configuração fica em um único arquivo, `site/medassina/.htaccess`, publicado na raiz do domínio e válido para os 16 projetos. Os congressos não deverão possuir `.htaccess` próprio.
 
 ### 7.4. Rotas e caminhos
 

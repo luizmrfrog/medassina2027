@@ -18,7 +18,7 @@ Auditar a qualidade visual de uma página ou componente, confrontando identidade
 ## Pré-requisitos
 
 1. Identificar o projeto e a identidade aplicável.
-2. Ler `standards/visual-identity.md`, `standards/design-system.md` e `.cursor/rules/visual-excellence.mdc`.
+2. Ler `standards/visual-identity.md`, `standards/design-system.md` e `standards/visual-identity.md`.
 3. Reunir logomarca, paleta oficial e conteúdo confirmado.
 4. Abrir a página renderizada. Auditoria só por código não basta.
 
@@ -40,9 +40,8 @@ Auditar a qualidade visual de uma página ou componente, confrontando identidade
 
 - `standards/visual-identity.md`
 - `standards/design-system.md`
-- `.cursor/rules/visual-excellence.mdc`
-- `.cursor/rules/responsive-design.mdc`
-- `.cursor/rules/quality-assurance.mdc`
+- `standards/responsive-design.md`
+- `standards/testing.md`
 
 ## Critérios de validação
 

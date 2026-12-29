@@ -19,8 +19,8 @@ O Hero institucional não recebe automaticamente o contador nem o módulo de hot
 
 ## Pré-requisitos
 
-1. Identificar o projeto e se a etapa autoriza direção de arte.
-2. Ler `standards/design-system.md`, `standards/visual-identity.md`, `standards/performance.md` e `.cursor/rules/visual-excellence.mdc`.
+1. Identificar o projeto e confirmar em `docs/projetos.md` se o desenvolvimento está autorizado.
+2. Ler `standards/design-system.md`, `standards/visual-identity.md`, e `standards/performance.md`.
 3. Reunir somente conteúdo confirmado: nome, edição, data, local e chamadas reais.
 4. Identificar a imagem LCP, se houver.
 5. Para congressos, confirmar data e fuso oficiais antes de ligar o contador. Sem data oficial, não inventar contagem.
@@ -37,14 +37,14 @@ O Hero institucional não recebe automaticamente o contador nem o módulo de hot
 8. Manter chamadas para ação acessíveis por teclado e com área de toque adequada.
 9. Respeitar `prefers-reduced-motion`: o conteúdo permanece disponível sem movimento decorativo.
 10. Validar contraste do texto sobre imagem ou fundo.
-11. Inspecionar o Hero em 320, 375, 768, 1024 e 1440 px, no mínimo.
+11. Inspecionar o Hero nas dez larguras de `standards/responsive-design.md`.
 
 ## Padrões técnicos aplicáveis
 
 - `standards/design-system.md` seções de Hero e contador.
 - `standards/performance.md` para LCP e imagens.
 - `standards/accessibility.md` para contraste, foco e texto alternativo.
-- `.cursor/rules/responsive-design.mdc` e `.cursor/rules/animation-design.mdc`.
+- `standards/responsive-design.md` e `standards/animation-design.md`.
 
 ## Critérios de validação
 

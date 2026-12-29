@@ -48,6 +48,10 @@ A plataforma possui uma hierarquia documental obrigatória:
 3. `standards/`, fonte oficial dos requisitos de cada domínio.
 4. `AGENTS.md`, para governança, procedimentos e limites dos agentes.
 5. `.cursor/rules/`, instruções operacionais de execução.
+6. Documentação específica do projeto e `docs/architecture/`, que explica a arquitetura sem criar requisitos.
+7. Documentação oficial das ferramentas e tecnologias utilizadas.
+
+`docs/decisions/` registra as decisões explícitas do usuário e tem a autoridade delas. `docs/projetos.md` é a fonte do nome oficial, da situação e da autorização de cada projeto. `docs/archive/` guarda documentos superados, sem autoridade.
 
 As Cursor Rules orientam a aplicação dos padrões. Elas não substituem, flexibilizam nem contradizem `standards/` ou este documento.
 
@@ -130,7 +134,7 @@ Não apresentar informações de edições encerradas como se fossem atuais.
 
 Cada congresso é uma landing page: um único `index.html` na URL permanente, por exemplo `https://medassina.com.br/conem/`. Visão, Local, Minicursos, Científico, Hotel e Ingresso são seções dessa landing page. A navegação desses itens aponta para âncoras da própria landing, por exemplo `https://medassina.com.br/conem/#local`.
 
-Área do Congressista é um serviço externo de backend. Na navegação e no rodapé ela aparece somente como botão. Não criar seção na landing, página HTML, pasta ou URL própria. Enquanto o link oficial não for enviado, o botão permanece visível e sem destino. Não inventar URL.
+Área do Congressista é um serviço externo de backend. Na navegação e no rodapé ela aparece somente como botão. Não criar seção na landing, página HTML, pasta ou URL própria. Enquanto o link oficial não for enviado, o botão permanece visível e sem destino, com estado acessível de indisponível, conforme a seção 13 de `standards/content-management.md`. Não inventar URL.
 
 Não criar páginas, pastas ou URLs separadas para Local, Hotel, Minicursos, Científico, Visão, Área do Congressista ou Ingresso.
 
@@ -266,7 +270,6 @@ Estrutura inicial proposta:
     ├── shared/
     │   ├── components/
     │   ├── styles/
-    │   ├── scripts/
     │   ├── assets/
     │   ├── content/
     │   └── utilities/
@@ -307,7 +310,12 @@ Estrutura inicial proposta:
     │
     └── docs/
         ├── architecture/
-        └── decisions/
+        ├── archive/
+        ├── decisions/
+        ├── operations/
+        ├── qa/
+        ├── references/
+        └── projetos.md
 
 A pasta `site/medassina/` representa exclusivamente o site institucional.
 
@@ -315,7 +323,7 @@ A pasta `congressos/` contém os 15 projetos individuais.
 
 A pasta `shared/content/` concentra conteúdos reutilizáveis da plataforma. O arquivo `shared/content/legal/politicas.md` é a fonte oficial dos textos jurídicos apresentados pelo `LegalModal` compartilhado. Esses textos não devem ser duplicados em cada congresso.
 
-O arquivo `package.json` da raiz e o diretório `scripts/` concentrarão a automação centralizada do monorepo. O diretório `scripts/` não substitui `shared/scripts/`, que permanece reservado a comportamentos frontend reutilizáveis.
+O arquivo `package.json` da raiz e o diretório `scripts/` concentrarão a automação centralizada do monorepo.
 
 O `package.json`, o `package-lock.json` e o diretório `scripts/` já existem na raiz do monorepo. A saída de build de cada projeto é gerada em `dist/<projeto>/`.
 
@@ -410,7 +418,7 @@ Exemplo:
 
 `congressos/conem/` corresponde a `https://medassina.com.br/conem/`.
 
-O ano e a edição não deverão fazer parte do nome da pasta, da URL ou da página de Anais do congresso.
+O ano e a edição não deverão fazer parte do nome da pasta nem da URL do congresso ou de Anais. O conteúdo da página de Anais identifica o ano de cada publicação.
 
 Cada congresso deverá possuir a landing page em `index.html` e a página permanente de Anais, com navegação ANAIS, edição vigente e arquivo histórico para download, utilizando o componente compartilhado `PublicationCard`.
 

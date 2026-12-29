@@ -1,16 +1,16 @@
 # POLÍTICA DE PRIVACIDADE
 
-MEDASSINA EDUCAÇÃO • ATUALIZADO EM JUNHO DE 2026
+MEDASSINA EDUCAÇÃO • ATUALIZADO EM DEZEMBRO DE 2026
 
-## APRESENTAÇÃO
+## 1. APRESENTAÇÃO
 
 A MEDASSINA EDUCAÇÃO E GESTÃO EM SAÚDE LTDA. ("MEDASSINA", "nós" ou "Organizadora"), inscrita no CNPJ nº 37.789.429/0001-10, valoriza a privacidade, a proteção dos dados pessoais e a transparência em todas as relações estabelecidas com participantes, palestrantes, patrocinadores, parceiros e usuários de seus eventos, plataformas e serviços.
 
 Esta Política de Privacidade, Proteção de Dados, Uso de Imagem e Cancelamento tem como objetivo informar de forma clara e transparente como realizamos a coleta, utilização, armazenamento, compartilhamento e proteção dos dados pessoais, bem como esclarecer os direitos dos titulares, nos termos da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais – LGPD).
 
-Ao realizar sua inscrição, acessar nossos sistemas ou participar de nossos eventos, o usuário declara que leu, compreendeu e concorda com os termos desta Política.
+Ao realizar sua inscrição, o participante declara que leu e compreendeu esta Política. Quando o tratamento de dados depender de consentimento, ele será solicitado de forma específica e destacada.
 
-## DEFINIÇÕES
+## 2. DEFINIÇÕES
 
 Para os fins desta Política, aplicam-se as seguintes definições:
 
@@ -20,17 +20,17 @@ Para os fins desta Política, aplicam-se as seguintes definições:
 - Tratamento de Dados: Toda operação realizada com dados pessoais, incluindo coleta, recepção, utilização, armazenamento, compartilhamento, eliminação, atualização ou qualquer outra forma de manipulação.
 - Controladora: A MEDASSINA EDUCAÇÃO E GESTÃO EM SAÚDE LTDA., responsável pelas decisões relativas ao tratamento dos dados pessoais.
 - Operadora: Pessoa física ou jurídica que realiza o tratamento de dados pessoais em nome da Controladora, incluindo plataformas tecnológicas, fornecedores e prestadores de serviços contratados.
-- Cookies: Arquivos armazenados em dispositivos eletrônicos utilizados para melhorar a experiência de navegação e o funcionamento dos serviços digitais.
+- Cookies: Arquivos armazenados em dispositivos eletrônicos utilizados para o funcionamento dos serviços digitais, a melhoria da navegação, a medição de audiência e, quando autorizado, a publicidade.
 
-## DADOS PESSOAIS COLETADOS
+## 3. DADOS PESSOAIS COLETADOS
 
-A MEDASSINA coleta apenas os dados estritamente necessários para a execução de suas atividades e prestação dos serviços relacionados aos eventos. Os dados poderão incluir:
+A MEDASSINA coleta apenas os dados necessários para a execução de suas atividades e prestação dos serviços relacionados aos eventos. Os dados poderão incluir:
 
 - Dados de identificação: Nome completo, CPF, RG, Data de nascimento, Nacionalidade, Instituição de ensino, Curso e Período acadêmico.
 - Dados de contato: E-mail, Telefone, Endereço e CEP.
 - Dados financeiros: Para processamento de pagamentos poderão ser utilizados serviços de terceiros especializados. Os pagamentos realizados em nossas plataformas poderão ocorrer por meio de: Cartão de crédito, PIX, Boleto bancário ou outros meios disponibilizados pela plataforma de pagamento. As operações financeiras são processadas por empresas especializadas que adotam padrões internacionais de segurança, incluindo certificações compatíveis com o padrão PCI-DSS.
 
-## FINALIDADES DO TRATAMENTO DOS DADOS
+## 4. FINALIDADES DO TRATAMENTO DOS DADOS
 
 Os dados pessoais poderão ser utilizados para:
 
@@ -42,13 +42,13 @@ Os dados pessoais poderão ser utilizados para:
 - Gestão interna administrativa, operacional e financeira dos eventos;
 - Envio de novidades e comunicações promocionais ou operacionais sobre futuras edições, congressos, simpósios, cursos e oportunidades acadêmicas promovidas ou coordenadas pela MEDASSINA.
 
-## COMUNICAÇÕES E MARKETING
+## 5. COMUNICAÇÕES E MARKETING
 
-Ao realizar sua inscrição, o participante autoriza o recebimento de comunicações relacionadas ao evento contratado, à emissão de certificados, à programação, a eventuais alterações organizacionais e a futuras edições dos congressos promovidos pela MEDASSINA.
+O participante inscrito receberá as comunicações necessárias ao evento contratado, como confirmação de inscrição, programação, alterações organizacionais e emissão de certificados.
 
-O participante poderá solicitar o cancelamento do recebimento de comunicações promocionais e informativas a qualquer momento, sem prejuízo do recebimento de comunicações operacionais e essenciais ao andamento do evento contratado.
+Comunicações promocionais, inclusive sobre futuras edições e outros congressos da MEDASSINA, poderão ser recusadas a qualquer momento e gratuitamente, pelo recurso de descadastro da própria mensagem ou pelos canais de contato desta Política. A recusa não afeta as comunicações essenciais ao evento contratado.
 
-## DIREITOS DO TITULAR DOS DADOS
+## 6. DIREITOS DO TITULAR DOS DADOS
 
 Nos termos da Lei Geral de Proteção de Dados (LGPD), o titular poderá solicitar:
 
@@ -59,23 +59,23 @@ Nos termos da Lei Geral de Proteção de Dados (LGPD), o titular poderá solicit
 - Portabilidade dos dados a outro prestador de serviço, de acordo com diretrizes da ANPD;
 - Informações claras sobre o compartilhamento de seus dados com entidades públicas ou privadas;
 - Revogação facilitada e livre do consentimento previamente concedido e eliminação dos dados correspondentes;
-- Informações e esclarecimentos sobre as bases legais do tratamento de seus dados.
+- Informações e esclarecimentos sobre as bases legais do tratamento de seus dados;
+- Oposição ao tratamento realizado em desacordo com a LGPD;
+- Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa;
+- Revisão de decisões tomadas unicamente com base em tratamento automatizado.
 
-As solicitações poderão ser encaminhadas formalmente por meio dos canais oficiais listados no campo "Contato" deste documento.
+As solicitações poderão ser encaminhadas formalmente por meio dos canais listados na seção "Canais de contato". O titular também poderá apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).
 
-## FORO DE ELEIÇÃO
+## 7. FORO DE ELEIÇÃO
 
-Fica eleito o Foro da Comarca de Goiânia, no Estado de Goiás, como o único competente para dirimir quaisquer dúvidas, controvérsias ou litígios decorrentes dos termos desta Política, com expressa renúncia a qualquer outro foro, por mais privilegiado que se apresente.
+Fica eleito o Foro da Comarca de Goiânia, no Estado de Goiás, para dirimir dúvidas, controvérsias ou litígios decorrentes desta Política, ressalvado o direito do consumidor de propor a ação no foro de seu próprio domicílio.
 
-## CANAIS DE CONTATO
+## 8. CANAIS DE CONTATO
 
 Em caso de dúvidas, reclamações, solicitações referentes à privacidade, proteção de dados pessoais ou para exercer os direitos previstos na LGPD, por favor acione nossos contatos dedicados:
 
-E-MAIL ADMINISTRATIVO  
+E-MAIL ADMINISTRATIVO, PRIVACIDADE E LGPD  
 📧 adm@medassina.com.br
-
-E-MAIL LGPD / PRIVACIDADE  
-📧 privacidade@eventogyn.com.br
 
 SUPORTE TELEFÔNICO / WHATSAPP  
 📞 +55 (62) 98190-1910
@@ -84,18 +84,18 @@ SUPORTE TELEFÔNICO / WHATSAPP
 
 MEDASSINA EDUCAÇÃO • PROCEDIMENTOS DE SEGURANÇA
 
-## 5. BASES LEGAIS DO TRATAMENTO
+## 9. BASES LEGAIS DO TRATAMENTO
 
-A MEDASSINA realiza o tratamento dos dados pessoais com estrito amparo nas bases legais previstas no Artigo 7º da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que englobam:
+A MEDASSINA realiza o tratamento dos dados pessoais com amparo nas bases legais previstas no Artigo 7º da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que englobam:
 
 - Execução de contrato: Para a prestação dos serviços contratados (inscrições nos eventos, credenciamento e emissão de certificados);
 - Cumprimento de obrigação legal ou regulatória: Guardar registros, notas fiscais, relatórios tributários e cumprir determinações judiciais;
 - Exercício regular de direitos: Eventual defesa ou instrução em processos judiciais, administrativos ou em arbitragens;
 - Legítimo interesse: Para melhoria contínua de nossos sistemas, proteção da segurança de nossas plataformas digitais e fomento institucional;
-- Proteção do crédito: Prevenção de golpes em transações financeiras;
-- Consentimento expresso: Coletado formalmente do titular nas circunstâncias onde nenhuma outra base de dados seja aplicável.
+- Proteção do crédito: Nos termos da legislação aplicável;
+- Consentimento expresso: Coletado formalmente do titular nas circunstâncias onde nenhuma outra base legal seja aplicável.
 
-## 6. USO DE COOKIES
+## 10. USO DE COOKIES
 
 Nosso website poderá operar através da utilização de cookies nas seguintes modalidades:
 
@@ -108,11 +108,16 @@ Permitem monitorar volumes de tráfego de forma anonimizada, compreender como os
 3. Cookies Funcionais  
 Utilizados para memorizar preferências pré-definidas do usuário (como idioma inicial ou termos aceitos) garantindo uma experiência contínua e personalizada.
 
-* O usuário detém autonomia para parametrizar seu navegador (Chrome, Safari, Firefox, Edge, etc.) para bloquear ou remover os cookies a qualquer momento. Todavia, alertamos que isso poderá prejudicar severamente ou inviabilizar o acesso a determinadas funcionalidades integradas neste portal.
+4. Cookies de Publicidade  
+Utilizados para medir campanhas e apresentar anúncios relacionados aos eventos da MEDASSINA, inclusive por meio de plataformas de terceiros.
 
-## SEGURANÇA DOS DADOS
+Cookies que não sejam necessários ao funcionamento do site, incluindo os de desempenho e de publicidade, somente serão ativados após o consentimento do usuário, que poderá ser recusado ou revogado a qualquer momento.
 
-A MEDASSINA tem compromisso indeclinável com a proteção dos dados mantidos em seu poder. Por isso, adota infraestrutura tecnológica que contempla rígidas medidas de segurança cibernética e de governança administrativa, desenvolvidas com o fim de mitigar riscos de incidentes envolvendo dados pessoais, protegendo-os ativamente contra:
+O usuário também poderá configurar seu navegador para bloquear ou remover cookies. O bloqueio de cookies necessários poderá prejudicar algumas funcionalidades do site.
+
+## 11. SEGURANÇA DOS DADOS
+
+A MEDASSINA adota medidas técnicas e administrativas de segurança para proteger os dados pessoais mantidos em seu poder e reduzir os riscos de:
 
 - Acessos informáticos não autorizados ou intrusões cibernéticas;
 - Perda ou extravio acidental de bases cadastrais;
@@ -120,115 +125,127 @@ A MEDASSINA tem compromisso indeclinável com a proteção dos dados mantidos em
 - Divulgação pública indevida ou qualquer forma ilegal de compartilhamento;
 - Destruição acidental, ilícita ou prematura.
 
-O acesso aos registros de dados é concedido com base no princípio do privilégio mínimo, limitando-se única e exclusivamente às pessoas devidamente cadastradas, sob rito de sigilo, cuja competência técnica no evento torne o acesso mandatório.
+O acesso aos dados é limitado às pessoas autorizadas que precisam deles para exercer suas funções, sob dever de sigilo.
 
-## COMPARTILHAMENTO DE DADOS
+Incidentes de segurança que possam acarretar risco ou dano relevante aos titulares serão comunicados à ANPD e aos titulares afetados, nos termos da LGPD.
 
-Os dados pessoais sob custódia da Organizadora poderão ser compartilhados exclusivamente nos cenários restritivos indispensáveis para a concretização dos ritos operacionais do congresso, compreendendo:
+## 12. COMPARTILHAMENTO DE DADOS
 
-- Plataformas credenciadas para coleta e organização de inscrições;
-- Sistemas homologados para confecção e distribuição eletrônica dos certificados acadêmicos;
+Os dados pessoais poderão ser compartilhados somente quando necessário à realização do congresso e às finalidades desta Política, com:
+
+- Plataformas de inscrição e de área do congressista;
+- Sistemas de emissão e distribuição eletrônica de certificados;
 - Empresas processadoras de pagamento e sistemas antifraude associados;
-- Prestadores idôneos de serviços de infraestrutura de nuvem e segurança de rede;
+- Prestadores de serviços de infraestrutura de nuvem e segurança de rede;
+- Plataformas de medição de audiência e publicidade, quando houver consentimento;
 - Órgãos públicos e entidades reguladoras, sempre que exigido em lei ou por intimação judicial competente.
 
-A MEDASSINA expressamente declara que não comercializa, sob qualquer pretexto ou hipótese, dados pessoais de usuários. Patrocinadores, parceiros ou expositores comerciais dos eventos não usufruirão de acesso às bases de dados cadastrais dos participantes, exceto em circunstâncias onde o titular fornecer consentimento de livre iniciativa ou sob base legal claramente mapeada na LGPD.
+A MEDASSINA não comercializa dados pessoais. Patrocinadores, parceiros e expositores não terão acesso à base cadastral dos participantes, exceto com o consentimento do titular ou com amparo em outra base legal prevista na LGPD.
 
-## PRAZO DE ARMAZENAMENTO DOS DADOS
+Quando um fornecedor armazenar dados fora do Brasil, a transferência internacional observará os requisitos da LGPD.
 
-A conservação dos dados pessoais será mantida ativa pela Controladora exclusivamente durante o período requerido para abranger as seguintes finalidades legítimas:
+## 13. PRAZO DE ARMAZENAMENTO DOS DADOS
+
+Os dados pessoais serão mantidos somente pelo período necessário para:
 
 - Período de execução do evento e fornecimento completo dos serviços contratados;
-- Manutenção e validação vitalícia ou simplificada de certificados, garantindo acesso perpétuo pelo congressista;
-- Cumprimento tempestivo de obrigações contábeis, civis e fiscais vigentes;
-- Exercício regular de direitos e salvaguardas contratuais aplicáveis.
+- Emissão, reemissão e validação de certificados;
+- Cumprimento de obrigações contábeis, civis e fiscais vigentes;
+- Exercício regular de direitos.
 
-Uma vez encerradas as balizas de fundamentação legal, os dados serão eliminados de maneira segura ou submetidos a irreversível processo de anonimização.
+Encerradas essas finalidades, os dados serão eliminados de maneira segura ou anonimizados.
 
-⚠️ ATENÇÃO: Na ocorrência de o titular demandar a imediata exclusão voluntária de seus dados pessoais identificáveis antes do prazo padrão, isso acarretará a inviabilidade material de nossa organização emitir, validar, reimprimir ou autenticar futuramente quaisquer certificados associados ao seu CPF.
+⚠️ ATENÇÃO: A exclusão dos dados pessoais a pedido do titular poderá impedir a emissão, a reemissão e a validação futura de certificados associados ao seu CPF.
 
 # IMAGEM, VOZ E REEMBOLSOS
 
 MEDASSINA EDUCAÇÃO • REGRAS CONTRATUAIS E ORGANIZACIONAIS
 
-## USO DE IMAGEM, VOZ E NOME
+## 14. USO DE IMAGEM, VOZ E NOME
 
-Ao efetuar a inscrição e comparecer ou participar ativamente de qualquer atividade conexa aos eventos realizados pela MEDASSINA, o congressista está ciente de que o recinto do evento sofrerá filmagens e registros fotográficos sistemáticos conduzidos pela assessoria oficial ou imprensa credenciada.
+Os eventos da MEDASSINA são filmados e fotografados pela equipe oficial e pela imprensa credenciada.
 
-Pelo presente instrumento, o participante autoriza de forma irrevogável, perpétua, irrestrita, universal e totalmente gratuita a exploração promocional de sua imagem, voz e indicação nominal pela MEDASSINA EDUCAÇÃO, coligações econômicas parceiras, patrocinadores master ou veículos autorizados de comunicação do evento.
-
-Esta exploração poderá se dar com foco nos seguintes fins legítimos:
+Ao se inscrever e participar, o congressista autoriza gratuitamente a MEDASSINA a utilizar sua imagem, voz e nome captados durante o evento, inclusive em materiais produzidos com parceiros e patrocinadores do próprio evento, para os seguintes fins:
 
 - Fins institucionais de portfólio e histórico de congressos;
 - Fins educacionais ou científicos promovidos na rede;
-- Publicidade corporativa, rituais promocionais e fomento de novas datas;
-- Jornalismo de cobertura e reportagem de relevância setorial.
+- Divulgação da MEDASSINA e de seus eventos;
+- Cobertura jornalística do evento.
 
-As mídias capturadas estarão sujeitas a veiculação irrestrita em:
+Os registros poderão ser veiculados em:
 
-- Portais de internet oficiais, mídias e redes sociais de relevância;
+- Sites e redes sociais oficiais;
 - Catálogos impressos, panfletos, folders de divulgação acadêmica;
-- Transmissões síncronas ao vivo, vídeos-resumo do simpósio, relatos e registros internos.
+- Transmissões ao vivo, vídeos-resumo e registros internos.
 
-Não será devido qualquer montante indenizatório, compensação material, royalties ou pagamento pecuniário correspondente à utilização retro citada.
+Não será devido pagamento pela utilização prevista nesta seção.
 
-## POLÍTICA DE CANCELAMENTO E REEMBOLSO
+O participante poderá revogar a autorização para usos futuros pelos canais de contato desta Política. A revogação não alcança materiais já impressos ou veiculados. É vedado o uso que atinja a honra, a boa fama ou a respeitabilidade do participante.
 
-### 13.1 CANCELAMENTO PELO PARTICIPANTE
+## 15. POLÍTICA DE CANCELAMENTO E REEMBOLSO
 
-Quaisquer solicitações formais de cancelamento de inscrição com devolução proporcional deverão ser requeridas de forma compulsória através de contato pelo WhatsApp Oficial de cancelamentos da organização:
+### 15.1 CANCELAMENTO PELO PARTICIPANTE
+
+O cancelamento da inscrição deverá ser solicitado pelos canais oficiais:
 
 💬 WHATSAPP DE SUPORTE  
 +55 (62) 98190-1910
 
-A mensagem correspondente deve conter, obrigatoriamente:
+📧 E-MAIL  
+adm@medassina.com.br
 
-- Nome Civil Completo;
-- CPF correspondente;
-- Identificação do Evento;
-- Comprovante bancário/nota da inscrição impressa.
+A mensagem deverá conter:
 
-### REGRAS DE REEMBOLSO RECÍPROCO
+- Nome completo;
+- CPF;
+- Nome do evento;
+- Comprovante de pagamento da inscrição.
 
-A devolução financeira ocorrerá de forma parametrizada com base no período de antecedência da notificação formal do cancelamento, conforme quadro regulatório a seguir:
+### 15.2 DIREITO DE ARREPENDIMENTO
 
-| Prazo Real da Solicitação de Cancelamento | Percentual Contratual de Reembolso |
+Nas inscrições feitas pela internet ou por outro meio a distância, o participante poderá desistir em até 7 (sete) dias corridos, contados da contratação, com devolução integral dos valores pagos, conforme o artigo 49 do Código de Defesa do Consumidor.
+
+### 15.3 REGRAS DE REEMBOLSO
+
+Após o prazo de arrependimento, a devolução considerará a antecedência da solicitação em relação à data de início do evento:
+
+| Antecedência da solicitação | Percentual de reembolso |
 |---|---|
-| Até 60 dias antes da data programada para o evento | 80% |
-| De 59 a 31 dias antes da data programada para o evento | 50% |
-| Até 30 dias antes da data programada para o evento | 40% |
-| Menos de 30 dias antes da data programada do evento | Sem direito a reembolso |
+| 60 dias ou mais antes do evento | 80% |
+| De 59 a 31 dias antes do evento | 50% |
+| Exatamente 30 dias antes do evento | 40% |
+| Menos de 30 dias antes do evento | Sem direito a reembolso |
 
-* Os percentuais residuais retidos pela MEDASSINA destinam-se a amortizar despesas de custeio administrativo, assessoria bancária, taxas de operadoras de crédito, impostos locais gerados e reservas e contratos pré-adquiridos de materiais, espaço físico, alimentação e brindes promocionais.
+Os valores retidos destinam-se a cobrir despesas administrativas, taxas de pagamento, impostos e contratos já firmados para a realização do evento.
 
-### 13.2 TRANSFERÊNCIA DE INSCRIÇÃO
+### 15.4 TRANSFERÊNCIA DE INSCRIÇÃO
 
-A transferência de titularidade sobre a inscrição para outro participante (novo CPF) poderá ser efetuada sob petição formal até no máximo 7 (sete) dias corridos antes da data inicial programada do evento. Passado este marco, a organização não executará qualquer alteração de cadastro nos canais operacionais.
+A inscrição poderá ser transferida para outro participante mediante solicitação pelos canais oficiais até 7 (sete) dias corridos antes do início do evento. Após esse prazo, não serão feitas transferências.
 
-### 13.3 NÃO COMPARECIMENTO (NO-SHOW)
+### 15.5 NÃO COMPARECIMENTO (NO-SHOW)
 
-O não comparecimento do congressista registrado ao evento físico por qualquer motivo alheio não constituirá fator de direito a reembolsos extemporâneos, compensações monetárias, créditos comerciais ou revalidações acadêmicas de qualquer tipo.
+O não comparecimento ao evento não gera direito a reembolso ou crédito, ressalvadas as situações excepcionais previstas nesta Política e os direitos assegurados em lei.
 
-### 13.4 SITUAÇÕES EXCEPCIONAIS
+### 15.6 SITUAÇÕES EXCEPCIONAIS
 
-A MEDASSINA poderá analisar e atuar com rito diferenciado para devoluções excepcionais ante a ocorrência de episódios graves, imperativos e devidamente comprovados por documentação legal comprobatória, tais como:
+A MEDASSINA analisará pedidos de devolução fora dos prazos acima em situações graves e comprovadas por documentos, tais como:
 
 - Internação hospitalar imprevista do participante;
 - Acidente automobilístico ou de trânsito grave;
-- Óbito e luto decorrente de familiar direto em 1º grau consanguíneo;
-- Mandados imperativos ou ordens explícitas do Poder Judiciário.
+- Falecimento de familiar em 1º grau;
+- Determinação judicial.
 
-A REFERIDA LIBERAÇÃO OCORRERÁ SOB EXAME UNILATERAL E EXCLUSIVO A CRITÉRIO DA COMISSÃO ORGANIZADORA.
+A comissão organizadora analisará a documentação e informará ao participante a decisão e o motivo.
 
-### 13.5 CANCELAMENTO OU ADIAMENTO PELA ORGANIZAÇÃO
+### 15.7 CANCELAMENTO OU ADIAMENTO PELA ORGANIZAÇÃO
 
-Na hipótese excepcional de um evento ser cancelado de forma voluntária por iniciativa privativa da MEDASSINA, restará resguardado aos congressistas o estrito e inequívoco direito à devolução monetária em base integral (100% do saldo efetivamente pago).
+Se o evento for cancelado pela MEDASSINA, o participante terá direito à devolução integral (100%) do valor pago.
 
-Na circunstância de adiamento técnico do evento por forças imputáveis, o congressista terá o privilégio de:
+Se o evento for adiado, o participante poderá:
 
-- Confirmar a migração e reserva sem custos adicionais de sua inscrição para o novo período reprogramado;
-- Recusar a nova grade e reivindicar formalmente a devolução amigável integral dos saldos pagos.
+- Manter a inscrição para a nova data, sem custo adicional;
+- Recusar a nova data e receber a devolução integral do valor pago.
 
-### 13.6 PRAZO REAL PARA REEMBOLSO OPERACIONAL
+### 15.8 PRAZO DE REEMBOLSO
 
-Todos os trâmites de estorno e reembolsos financeiros devidamente acolhidos e validados pela administração serão consolidados em até no máximo 30 (trinta) dias úteis ou corridos contados da respectiva validação do pleito administrativo.
+Os reembolsos aprovados serão pagos em até 30 (trinta) dias corridos, contados da aprovação do pedido. Em pagamentos com cartão de crédito, a data de lançamento do estorno na fatura depende da administradora do cartão.

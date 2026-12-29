@@ -177,6 +177,11 @@
   --glass-card-bg-hover: rgb(var(--petroleum-rgb) / 0.3);
   --glass-card-blur: blur(15px);
   --glass-field-bg: var(--surface-1);
+  --glass-nav-bg: rgb(var(--navy-900-rgb) / 0.76);
+  --glass-nav-bg-solid: rgb(var(--navy-900-rgb) / 0.95);
+  --glass-nav-menu-bg: rgb(var(--navy-900-rgb) / 0.92);
+  --glass-nav-blur: blur(25px) saturate(180%);
+  --glass-nav-shadow: 0 12px 32px rgb(var(--navy-950-rgb) / 0.28);
 
   /* ---------------------------------------------------------------
      8. MOVIMENTO

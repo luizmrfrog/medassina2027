@@ -1,0 +1,87 @@
+# Configuração do servidor da plataforma Medassina (Apache/LiteSpeed).
+# Vale para a raiz do domínio e para os 15 congressos.
+# Não criar outro .htaccess nas pastas dos congressos.
+# Procedimento de publicação: docs/operations/publicacao-hostinger.md
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Arquivos ocultos não são públicos. /.well-known/ é usado pelo certificado TLS.
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+  # Endereço oficial: https, sem www. Restrito ao domínio de produção
+  # para que a homologação não redirecione para o site oficial.
+  RewriteCond %{HTTP_HOST} ^www\.medassina\.com\.br$ [NC]
+  RewriteRule ^ https://medassina.com.br%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^medassina\.com\.br$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://medassina.com.br%{REQUEST_URI} [R=301,L]
+
+  # Em produção, os redirecionamentos abaixo apontam sempre para https.
+  RewriteCond %{HTTP_HOST} ^medassina\.com\.br$ [NC]
+  RewriteRule ^ - [E=ORIGEM:https://medassina.com.br]
+
+  # /conem/index.html -> /conem/
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ %{ENV:ORIGEM}/$1 [R=301,L]
+
+  # /conem -> /conem/
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ %{ENV:ORIGEM}/$1/ [R=301,L]
+</IfModule>
+
+# Arquivos internos que não devem ser servidos, mesmo se enviados por engano.
+<FilesMatch "\.(map|md|log|sql|bak|zip|ya?ml|lock)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType text/javascript .js .mjs
+  AddType application/pdf .pdf
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+
+# A homologação nunca deve ser indexada.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host ^homologacao\. MEDASSINA_HOMOLOGACAO
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Um dia no início. Aumentar somente depois de confirmar o HTTPS em produção.
+  Header always set Strict-Transport-Security "max-age=86400"
+  Header always set X-Robots-Tag "noindex, nofollow" env=MEDASSINA_HOMOLOGACAO
+
+  # O navegador só carrega o que vem do próprio domínio. O código sha256 libera
+  # um único script embutido, o que marca a página como tendo JavaScript.
+  # Para liberar um serviço: docs/operations/servicos-externos.md
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|jpe?g|png|gif|svg|ico|woff2|pdf)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # O Vite gera CSS e JavaScript com hash no nome.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

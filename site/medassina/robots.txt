@@ -1,0 +1,7 @@
+# Único robots.txt da plataforma. Buscadores leem somente o da raiz do domínio.
+# Incluir a linha Sitemap de um congresso quando ele for publicado.
+User-agent: *
+Allow: /
+
+Sitemap: https://medassina.com.br/sitemap.xml
+Sitemap: https://medassina.com.br/conem/sitemap.xml

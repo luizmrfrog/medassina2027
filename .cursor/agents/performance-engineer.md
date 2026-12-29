@@ -52,8 +52,7 @@ Não pode:
 - `standards/performance.md`
 - `standards/frontend-standards.md`
 - `docs/architecture/static-architecture.md`
-- `.cursor/rules/performance.mdc`
-- `.cursor/rules/animation-design.mdc`
+- `standards/animation-design.md`
 
 Metas de referência: LCP até 2,5 s, INP até 200 ms, CLS até 0,1. Lighthouse mobile 90+ é meta de excelência.
 

@@ -57,9 +57,11 @@
     "test:cscmed": "node scripts/run-test.mjs cscmed",
     "test:ctem": "node scripts/run-test.mjs ctem",
     "test:all": "node scripts/run-test.mjs all",
-    "test:shared": "node scripts/run-shared-test.mjs"
+    "test:shared": "node scripts/run-shared-test.mjs",
+    "screenshots:conem": "node docs/qa/conem-piloto/capture-screenshots.mjs"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.1",
     "vite": "^8.4.6"
   }
 }

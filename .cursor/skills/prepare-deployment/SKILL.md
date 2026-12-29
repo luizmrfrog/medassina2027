@@ -17,7 +17,7 @@ Preparar e verificar os requisitos de uma futura publicação. Esta skill não a
 
 ## Pré-requisitos
 
-1. Ler `standards/deployment.md`, `standards/testing.md` e `docs/architecture/static-architecture.md`.
+1. Ler `docs/operations/publicacao-hostinger.md`, `standards/deployment.md`, `standards/testing.md` e `docs/architecture/static-architecture.md`.
 2. Identificar um único projeto. Publicação é individual.
 3. Confirmar que existe pedido explícito apenas para preparação, não para publicar.
 4. Reunir evidências de QA, acessibilidade, SEO, performance e conteúdo.
@@ -28,7 +28,7 @@ Preparar e verificar os requisitos de uma futura publicação. Esta skill não a
 2. Inspecionar `dist/<projeto>/`: HTML, CSS, JS, imagens e downloads necessários.
 3. Confirmar que o publicado não referencia `@shared/`, `../../shared/` nem depende do diretório `shared/` em tempo de execução.
 4. Confirmar isolamento: o congresso não inclui logomarca institucional copiada, salvo decisão específica; o institucional pode copiar assets compartilhados previstos.
-5. Remover ou impedir dados fictícios, stubs de desenvolvimento e conteúdo de teste na versão candidata.
+5. Interromper se `config/congress.js` tiver `prototype: true`. Remover ou impedir dados fictícios, stubs de desenvolvimento e conteúdo de teste na versão candidata.
 6. Conferir URLs canônicas, barra final e ausência de ano. Confirmar landing page única e Anais como única página adicional.
 7. Conferir `LegalModal`, e nos congressos também contador, hotel, Anais e `PublicationCard`, conforme o estágio real do projeto.
 8. Executar as skills de auditoria pertinentes e anexar resultados.
@@ -42,7 +42,6 @@ Preparar e verificar os requisitos de uma futura publicação. Esta skill não a
 - `standards/testing.md`
 - `standards/security.md`
 - `docs/architecture/project-isolation.md`
-- `.cursor/rules/quality-assurance.mdc`
 
 ## Critérios de validação
 
@@ -58,5 +57,6 @@ Preparar e verificar os requisitos de uma futura publicação. Esta skill não a
 - Tratar esta skill como autorização de deploy.
 - Publicar os 16 projetos de uma vez sem aprovação individual.
 - Incluir sourcemaps, `.env` ou arquivos internos no pacote público.
+- Limpar ou sincronizar com exclusão a raiz da hospedagem, que contém os 15 congressos.
 - Apagar `dist/` de outro projeto sem necessidade e sem autorização.
 - Declarar homologação ou produção validadas sem inspeção.

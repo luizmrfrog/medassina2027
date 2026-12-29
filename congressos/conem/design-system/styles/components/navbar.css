@@ -1,6 +1,6 @@
 /* =====================================================================
    NAVBAR
-   Transparente no topo; ao rolar 60px recebe fundo navy com blur,
+   Transparente no topo; ao rolar 60px recebe glassfield navy,
    borda inferior e fica mais baixa (classe .is-scrolled via JS).
    No celular, um botão sanduíche abre o painel .mobile-menu.
    ===================================================================== */
@@ -15,16 +15,18 @@
     padding var(--dur-medium) var(--ease-standard),
     background-color var(--dur-medium) var(--ease-standard),
     border-color var(--dur-medium) var(--ease-standard),
+    box-shadow var(--dur-medium) var(--ease-standard),
     backdrop-filter var(--dur-medium) var(--ease-standard);
 }
 
 .navbar.is-scrolled,
 .navbar.is-open {
   padding-block: var(--nav-pad-scrolled);
-  background-color: rgb(var(--navy-900-rgb) / 0.95);
-  border-bottom-color: var(--border-faint);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
+  background-color: var(--glass-nav-bg);
+  border-bottom-color: var(--border-soft);
+  box-shadow: var(--glass-nav-shadow);
+  -webkit-backdrop-filter: var(--glass-nav-blur);
+  backdrop-filter: var(--glass-nav-blur);
 }
 
 .navbar__inner {
@@ -95,8 +97,12 @@
 /* Link com sublinhado dourado que cresce da esquerda */
 .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-size: var(--fs-label);
   font-weight: var(--fw-bold);
+  line-height: 1;
   letter-spacing: var(--ls-wider);
   text-transform: uppercase;
   color: var(--text-body);
@@ -107,12 +113,15 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: -4px;
+  bottom: calc(50% - 0.85em);
   width: 0;
   height: 1px;
   background: var(--color-accent);
   transition: width var(--dur-fast) var(--ease-standard);
 }
+
+.navbar.is-scrolled .nav-link,
+.navbar.is-open .nav-link { color: var(--text-high); }
 
 .nav-link:hover,
 .nav-link[aria-current='true'] { color: var(--white); }
@@ -148,10 +157,10 @@
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  background: rgb(var(--navy-900-rgb) / 0.95);
-  border-bottom: 1px solid var(--border-faint);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
+  background: var(--glass-nav-menu-bg);
+  border-bottom: 1px solid var(--border-soft);
+  -webkit-backdrop-filter: var(--glass-nav-blur);
+  backdrop-filter: var(--glass-nav-blur);
   transition:
     max-height var(--dur-base) var(--ease-standard),
     opacity var(--dur-base) var(--ease-standard);
@@ -172,10 +181,14 @@
 }
 
 .mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   padding-block: var(--space-2);
   border-bottom: 1px solid var(--border-faint);
   font-size: var(--fs-label);
   font-weight: var(--fw-bold);
+  line-height: 1;
   letter-spacing: var(--ls-wider);
   text-transform: uppercase;
   color: var(--text-body);
@@ -201,4 +214,15 @@
 
 .navbar__links .congressista-cta {
   padding-inline: var(--space-3);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar.is-scrolled,
+  .navbar.is-open {
+    background-color: var(--glass-nav-bg-solid);
+  }
+
+  .mobile-menu {
+    background: var(--glass-nav-bg-solid);
+  }
 }

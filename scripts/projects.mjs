@@ -7,28 +7,30 @@ export const REPO_ROOT = resolve(currentDir, '..');
 export const SHARED_ROOT = resolve(REPO_ROOT, 'shared');
 export const DIST_ROOT = resolve(REPO_ROOT, 'dist');
 
-const congressIds = [
-  'conem',
-  'cmed',
-  'cpmed',
-  'cgmed',
-  'camed',
-  'capmed',
-  'cbamed',
-  'cbrmed',
-  'ccemed',
-  'ccmed',
-  'cogmed',
-  'cpamed',
-  'cprmed',
-  'cscmed',
-  'ctem',
+// Nomes oficiais informados pelo responsável em 2026-12-28. Ver docs/projetos.md.
+const CONGRESSES = [
+  { id: 'conem', officialName: 'Congresso Nordestino de Estudantes de Medicina' },
+  { id: 'cmed', officialName: 'Congresso Mineiro de Estudantes de Medicina' },
+  { id: 'cpmed', officialName: 'Congresso Paulista de Estudantes de Medicina' },
+  { id: 'cgmed', officialName: 'Congresso Gaúcho de Estudantes de Medicina' },
+  { id: 'camed', officialName: 'Congresso Amazonense de Estudantes de Medicina' },
+  { id: 'capmed', officialName: 'Congresso Capixaba de Estudantes de Medicina' },
+  { id: 'cbamed', officialName: 'Congresso Baiano de Estudantes de Medicina' },
+  { id: 'cbrmed', officialName: 'Congresso Brasiliense de Estudantes de Medicina' },
+  { id: 'ccemed', officialName: 'Congresso Cearense de Estudantes de Medicina' },
+  { id: 'ccmed', officialName: 'Congresso Carioca de Estudantes de Medicina' },
+  { id: 'cogmed', officialName: 'Congresso Goiano de Estudantes de Medicina' },
+  { id: 'cpamed', officialName: 'Congresso Paraense de Estudantes de Medicina' },
+  { id: 'cprmed', officialName: 'Congresso Paranaense de Estudantes de Medicina' },
+  { id: 'cscmed', officialName: 'Congresso Catarinense de Estudantes de Medicina' },
+  { id: 'ctem', officialName: 'Congresso Tocantinense das Escolas Médicas' },
 ];
 
-function createCongressProject(id, index) {
+function createCongressProject({ id, officialName }, index) {
   return {
     id,
     name: id.toUpperCase(),
+    officialName,
     kind: 'congress',
     root: resolve(REPO_ROOT, 'congressos', id),
     configFile: resolve(REPO_ROOT, 'congressos', id, 'vite.config.js'),
@@ -43,6 +45,7 @@ export const PROJECTS = [
   {
     id: 'medassina',
     name: 'Medassina',
+    officialName: 'Medassina',
     kind: 'institutional',
     root: resolve(REPO_ROOT, 'site', 'medassina'),
     configFile: resolve(REPO_ROOT, 'site', 'medassina', 'vite.config.js'),
@@ -51,7 +54,7 @@ export const PROJECTS = [
     port: 5173,
     copySharedAssets: true,
   },
-  ...congressIds.map((id, index) => createCongressProject(id, index)),
+  ...CONGRESSES.map(createCongressProject),
 ];
 
 export const PROJECT_IDS = PROJECTS.map((project) => project.id);

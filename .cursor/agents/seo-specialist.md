@@ -53,7 +53,6 @@ Não pode:
 - `standards/content-management.md`
 - `standards/performance.md`
 - `docs/architecture/static-architecture.md`
-- `.cursor/rules/seo.mdc`
 
 ## Skills
 

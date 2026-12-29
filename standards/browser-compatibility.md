@@ -309,7 +309,7 @@ Diferenças de renderização deverão ser avaliadas quanto ao impacto real.
 
 ### 14.4. Testes responsivos
 
-Verificar os principais breakpoints e dimensões definidos em `.cursor/rules/responsive-design.mdc` e `standards/testing.md`.
+Verificar os principais breakpoints e dimensões definidos em `standards/responsive-design.md` e `standards/testing.md`.
 
 ### 14.5. Automação
 

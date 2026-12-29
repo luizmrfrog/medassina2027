@@ -1,12 +1,22 @@
 import './ticket-status.css';
 
-export const TICKET_STATUSES = ['available', 'sold-out', 'closed', 'coming-soon'];
+export const TICKET_STATUSES = ['coming-soon', 'available', 'last-batch', 'sold-out', 'closed'];
+
+const SELLABLE_STATUSES = ['available', 'last-batch'];
 
 export const TICKET_COPY = {
   available: {
     navLabel: 'Ingresso',
     eyebrow: 'Inscrições',
     title: 'Inscrições disponíveis',
+    message: 'O link oficial de inscrição ainda não foi confirmado.',
+    ctaLabel: 'Ver ingressos',
+    ctaEnabled: true,
+  },
+  'last-batch': {
+    navLabel: 'Ingresso',
+    eyebrow: 'Inscrições',
+    title: 'Último lote',
     message: 'O link oficial de inscrição ainda não foi confirmado.',
     ctaLabel: 'Ver ingressos',
     ctaEnabled: true,
@@ -46,17 +56,18 @@ export function getTicketPresentation(registration = {}) {
   const copy = TICKET_COPY[status];
   const href = typeof registration.href === 'string' ? registration.href.trim() : '';
   const pageHref = typeof registration.pageHref === 'string' ? registration.pageHref.trim() : '';
-  const hasOfficialLink = status === 'available' && href.length > 0;
+  const isSellable = SELLABLE_STATUSES.includes(status);
+  const hasOfficialLink = isSellable && href.length > 0;
 
   return {
     status,
     ...copy,
     href: hasOfficialLink ? href : pageHref,
     hasOfficialLink,
-    message: status === 'available' && hasOfficialLink
-      ? 'As inscrições estão disponíveis.'
+    message: hasOfficialLink
+      ? (status === 'last-batch' ? 'As inscrições do último lote estão disponíveis.' : 'As inscrições estão disponíveis.')
       : copy.message,
-    ctaLabel: status === 'available' && hasOfficialLink ? 'Inscrever-se' : copy.ctaLabel,
+    ctaLabel: hasOfficialLink ? 'Inscrever-se' : copy.ctaLabel,
   };
 }
 

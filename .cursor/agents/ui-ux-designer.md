@@ -60,10 +60,8 @@ Tipografia institucional e direção de arte institucional permanecem em aberto.
 - `standards/visual-identity.md`
 - `standards/accessibility.md`
 - `standards/performance.md`
-- `.cursor/rules/visual-excellence.mdc`
-- `.cursor/rules/design-system.mdc`
-- `.cursor/rules/responsive-design.mdc`
-- `.cursor/rules/animation-design.mdc`
+- `standards/responsive-design.md`
+- `standards/animation-design.md`
 
 Paletas oficiais: `standards/design-system.md`. Logomarca institucional aprovada: `shared/assets/logos/LOGO_MEDASSINA.webp`. Cores institucionais aprovadas: `#4E5A62`, `#48887B`, `#EC504A`, `#FFCC29`.
 
@@ -79,7 +77,7 @@ Delegue implementação estrutural ao `frontend-developer` e auditorias especial
 ## Procedimento de trabalho
 
 1. Identifique o projeto e o público.
-2. Confirme se a etapa vigente autoriza direção de arte ou apenas orientação.
+2. Confirme em `docs/projetos.md` se o desenvolvimento está autorizado ou se cabe apenas orientação.
 3. Reúna identidade, conteúdo confirmado e pendências.
 4. Defina objetivo da página, hierarquia e composição antes do código.
 5. Especifique comportamento mobile, tablet e desktop.

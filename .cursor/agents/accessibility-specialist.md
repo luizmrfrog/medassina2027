@@ -46,9 +46,8 @@ Ferramentas automatizadas não substituem teste manual.
 - `AGENTS.md`
 - `standards/accessibility.md`
 - `standards/design-system.md`
-- `.cursor/rules/accessibility.mdc`
-- `.cursor/rules/animation-design.mdc`
-- `.cursor/rules/responsive-design.mdc`
+- `standards/animation-design.md`
+- `standards/responsive-design.md`
 
 ## Skills
 

@@ -1,7 +1,7 @@
 # SECURITY STANDARDS
 ## Padrões de Segurança da Plataforma Digital Medassina
 
-**Versão:** 1.0  
+**Versão:** 1.1  
 **Status:** Finalizado  
 **Escopo:** Site institucional Medassina + 15 sites de congressos
 
@@ -304,6 +304,13 @@ Avaliar:
 
 Quando aplicável, utilizar Subresource Integrity (SRI).
 
+Os 16 sites dividem o mesmo domínio. Um script inseguro em um deles alcança os demais. Por isso:
+
+- Todo serviço externo exige aprovação do usuário e registro em `docs/operations/servicos-externos.md`.
+- A Content-Security-Policy da raiz libera somente o próprio domínio e os serviços registrados.
+- Dados salvos no navegador usam nome próprio por site.
+- Dados pessoais, senhas e tokens não são salvos no navegador.
+
 ## 8. Segurança de arquivos e downloads
 
 Arquivos disponibilizados publicamente deverão ser verificados antes da publicação.
@@ -437,7 +444,7 @@ A política deverá ser compatível com os serviços realmente utilizados.
 
 Não aplicar uma Content Security Policy genérica que quebre funcionalidades legítimas.
 
-Quando possível, iniciar com uma política em modo de relatório e evoluir para aplicação efetiva após validação.
+A política vigente está em `site/medassina/.htaccess` e é aplicada com bloqueio. Mudanças que liberem serviços devem ser validadas na homologação antes da produção.
 
 ## 12. Cookies, rastreamento e privacidade
 

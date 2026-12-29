@@ -1,267 +1,90 @@
 ---
-description: Regras fundamentais de governança, arquitetura, organização e decisões estruturais da plataforma digital Medassina.
+description: Regras essenciais da plataforma Medassina, válidas em toda tarefa.
 alwaysApply: true
 ---
 
-# PROJECT GOVERNANCE — MEDASSINA
-
-## 1. CONTEXTO GERAL
-
-Este repositório contém a plataforma digital da Medassina, composta por 16 experiências digitais:
-
-- 1 site institucional da Medassina.
-- 15 sites de congressos médicos.
-
-Todos os projetos estão organizados em um único monorepo, com arquitetura compartilhada e infraestrutura comum.
-
-O site institucional representa a empresa e funciona como portal central de apresentação e acesso aos congressos.
-
-Cada congresso possui identidade visual, conteúdo, comunicação e experiência digital próprios.
-
-O agente deve compreender essa estrutura antes de executar qualquer tarefa.
-
-## 2. DOCUMENTAÇÃO OBRIGATÓRIA
-
-A hierarquia documental obrigatória é a definida em `AGENTS.md`.
-
-Ordem de autoridade:
-
-1. Decisões explícitas do usuário.
-2. `ENGINEERING.md`: arquitetura geral e decisões técnicas fundamentais.
-3. `standards/`: fonte oficial dos requisitos de cada domínio.
-4. `AGENTS.md`: governança, procedimentos e limites dos agentes.
-5. `.cursor/rules/`: instruções operacionais de execução.
-6. Documentação específica do projeto.
-7. Documentação oficial das tecnologias utilizadas.
-
-As Cursor Rules orientam a aplicação dos padrões. Elas não substituem, flexibilizam nem contradizem `standards/` ou `ENGINEERING.md`.
-
-Em conflito entre documentos do mesmo nível, prevalece a decisão mais recente expressamente aprovada pelo usuário. Sem decisão clara, interrompa a alteração e solicite esclarecimento.
-
-Não ignore decisões documentadas.
-
-Não invente informações para preencher lacunas.
-
-Não escolha arbitrariamente qual documento ignorar.
-
-## 3. ESTRUTURA DOS PROJETOS
-
-Existem dois tipos de projeto.
-
-### 3.1. Site institucional
-
-Localização:
-
-`site/medassina/`
-
-Domínio:
-
-`https://medassina.com.br/`
-
-O site institucional apresenta a Medassina, seu posicionamento e seu portfólio de congressos.
-
-Ele possui identidade visual própria, independente das identidades dos eventos.
-
-Não transforme o site institucional em uma simples página de divulgação de congressos.
-
-### 3.2. Sites dos congressos
-
-Localização:
-
-`congressos/`
-
-Exemplos:
-
-- `congressos/conem/`
-- `congressos/cmed/`
-- `congressos/cpmed/`
-- `congressos/cgmed/`
-
-Cada diretório representa um congresso permanente.
-
-As URLs canônicas seguem o padrão com HTTPS e barra final:
-
-- `https://medassina.com.br/conem/`
-- `https://medassina.com.br/cmed/`
-- `https://medassina.com.br/cpmed/`
-- `https://medassina.com.br/cgmed/`
-
-A versão sem barra final deve redirecionar de forma permanente para a versão com barra.
-
-Cada congresso é uma landing page na URL permanente. A única página adicional é Anais, por exemplo `https://medassina.com.br/conem/anais/`. Essa página preserva o arquivo histórico para download das edições anteriores e não cria URL por ano. Não criar páginas separadas para Local, Hotel, Minicursos, Científico, Visão, Área do Congressista ou Ingresso. Área do Congressista é somente um botão para o backend externo.
-
-Não criar diretórios separados por ano ou edição.
-
-O diretório `congressos/` deve sempre utilizar essa nomenclatura em português. Nunca utilizar `congresses/`.
-
-## 4. ARQUITETURA DO MONOREPO
-
-A arquitetura é compartilhada.
-
-Os projetos devem aproveitar uma infraestrutura técnica comum, preservando suas particularidades.
-
-O diretório `shared/` concentra recursos reutilizáveis, como:
-
-- Componentes.
-- Estilos.
-- Scripts.
-- Assets compartilhados.
-- Utilitários.
-
-Antes de criar algo novo, verifique se já existe uma solução compartilhada adequada.
-
-Não duplique código sem justificativa.
-
-Não introduza particularidades de uma marca nos componentes genéricos.
-
-Alterações no núcleo compartilhado devem considerar os impactos no site institucional e nos 15 congressos.
-
-## 5. TECNOLOGIAS E LIMITES ARQUITETURAIS
-
-Os sites publicados utilizam:
-
-- HTML5.
-- CSS3.
-- JavaScript moderno.
-
-A arquitetura deve permanecer estática.
-
-O desenvolvimento, os testes e a automação do monorepo utilizarão Node.js e npm, conforme `ENGINEERING.md` e `docs/architecture/static-architecture.md`. Essas ferramentas não fazem parte dos sites publicados.
-
-Não introduzir, sem revisão e aprovação:
-
-- Backend próprio.
-- Banco de dados próprio.
-- Supabase.
-- Sistemas próprios de autenticação.
-- Infraestrutura de servidor desnecessária.
-- Dependências estruturais incompatíveis com a arquitetura.
-
-A ferramenta oficial de desenvolvimento e build é o Vite, sem framework de interface.
-
-O resultado final deve continuar publicável como site estático.
-
-Não inventar comandos npm diferentes dos registrados no `package.json`.
-
-## 6. IDENTIDADES VISUAIS INDEPENDENTES
-
-Existem dois níveis de identidade visual:
-
-1. Identidade institucional da Medassina.
-2. Identidades individuais dos 15 congressos.
-
-Não misture essas identidades.
-
-O site institucional deve respeitar os materiais oficiais da Medassina.
-
-Cada congresso deve respeitar sua própria logomarca, paleta, tipografia e linguagem visual.
-
-Nunca invente cores oficiais, logotipos ou elementos de identidade visual.
-
-Não altere, distorça ou redesenhe logotipos oficiais.
-
-Não modifique fotografias oficiais ou fotografias fornecidas pelo usuário sem autorização explícita.
-
-Imagens conceituais e ilustrativas geradas por IA são permitidas como apoio visual.
-
-Elas não podem ser apresentadas como registros reais de pessoas, palestrantes, locais ou acontecimentos.
-
-## 7. INTEGRIDADE DAS INFORMAÇÕES
-
-Nunca invente informações institucionais ou informações dos congressos.
-
-Isso inclui:
-
-- Datas.
-- Locais.
-- Palestrantes.
-- Professores.
-- Patrocinadores.
-- Valores.
-- Programações.
-- Links.
-- Estatísticas.
-- Informações científicas.
-- Dados sobre a empresa.
-
-Quando uma informação não estiver confirmada, sinalize claramente sua pendência.
-
-Não transforme informações provisórias em informações oficiais.
-
-## 8. PRESERVAÇÃO DA ARQUITETURA
-
-Não altere decisões estruturais por conveniência.
-
-Antes de realizar mudanças relevantes:
-
-1. Investigue a estrutura existente.
-2. Identifique os arquivos afetados.
-3. Avalie os impactos nos demais projetos.
-4. Verifique a possibilidade de reutilização.
-5. Planeje a implementação.
-6. Defina como validar o resultado.
-
-Não execute refatorações abrangentes sem compreender suas consequências.
-
-Não remova funcionalidades existentes sem autorização ou justificativa técnica.
-
-## 9. NAVEGAÇÃO E INTEGRAÇÃO ENTRE PROJETOS
-
-O site institucional e os sites dos congressos são experiências independentes, mas fazem parte da mesma plataforma.
-
-Preserve a coerência da navegação entre eles.
-
-O site institucional deve direcionar corretamente aos sites dos congressos.
-
-Cada congresso poderá oferecer acesso ao portal institucional da Medassina, quando previsto no projeto.
-
-Não crie links, rotas ou destinos fictícios.
-
-Sempre valide os caminhos e destinos utilizados.
-
-## 10. PRINCÍPIOS DE EXECUÇÃO
-
-Todo trabalho deve priorizar:
-
-- Qualidade técnica.
-- Excelência visual.
-- Responsividade.
-- Acessibilidade.
-- Performance.
-- SEO.
-- Segurança.
-- Manutenibilidade.
-- Consistência arquitetural.
-
-Não entregue soluções genéricas apenas para concluir uma tarefa rapidamente.
-
-Não considere uma implementação concluída sem validar seu funcionamento.
-
-Não declare testes como executados se não tiverem sido realizados.
-
-## 11. AUTONOMIA E APROVAÇÕES
-
-O agente possui autonomia para decisões técnicas locais e melhorias de baixo risco.
-
-Entretanto, deve solicitar aprovação antes de:
-
-- Alterar a arquitetura central.
-- Modificar identidades visuais oficiais.
-- Remover funcionalidades relevantes.
-- Introduzir dependências estruturais.
-- Alterar contratos de componentes compartilhados de maneira incompatível.
-- Modificar integrações críticas.
-- Publicar alterações em produção.
-- Executar mudanças com impacto significativo nos 16 projetos.
-
-Autonomia técnica não significa autorização para alterar decisões de negócio.
-
-## 12. PRINCÍPIO FUNDAMENTAL
-
-A Medassina não é apenas um conjunto de páginas independentes.
-
-É uma plataforma digital composta por um portal institucional e 15 experiências digitais de congressos, conectadas por uma infraestrutura de engenharia compartilhada.
-
-Toda decisão técnica deve preservar esse modelo.
-
-O agente deve trabalhar considerando a plataforma como um todo, mas respeitando a autonomia, a identidade e as necessidades individuais de cada projeto.
+# Medassina: regras essenciais
+
+Monorepo estático com 16 sites: o institucional em `site/medassina/` e 15 congressos em `congressos/<slug>/`.
+
+## Antes de alterar
+
+1. Identifique o projeto afetado e consulte sua situação em `docs/projetos.md`: nome oficial, autorização e pendências.
+2. Leia somente os documentos do assunto da tarefa. Eles estão na tabela no fim desta regra.
+3. Verifique o que já existe em `shared/` antes de criar.
+4. Se `shared/` mudar, considere os 16 projetos.
+
+## Autoridade
+
+1. Decisões explícitas do usuário, registradas em `docs/decisions/`.
+2. `ENGINEERING.md`.
+3. `standards/`.
+4. `AGENTS.md`.
+5. `.cursor/rules/`.
+6. Documentação do projeto e `docs/architecture/`.
+7. Documentação oficial das ferramentas.
+
+Rules não criam requisitos. Em divergência, vale o documento superior. Entre iguais, vale a decisão mais recente do usuário. Sem decisão clara, pare e pergunte.
+
+## Arquitetura
+
+- O publicado é HTML, CSS e JavaScript estáticos. Sem backend, banco, autenticação própria ou framework de interface.
+- Vite, Node.js e npm servem só ao desenvolvimento. Use apenas os comandos do `package.json`.
+- Cada congresso é uma landing page em `/<slug>/`. A única página adicional é `/<slug>/anais/`.
+- Visão, Local, Minicursos, Científico, Hotel e Ingresso são seções, nunca páginas.
+- Não crie URL, pasta ou página por ano ou edição.
+- URLs usam HTTPS, sem `www`, com barra final.
+- Um projeto nunca depende de arquivos de outro.
+- `robots.txt` e `.htaccess` existem somente em `site/medassina/`.
+- A pasta é `congressos/`, nunca `congresses/`.
+
+## Menu dos congressos
+
+VISÃO, LOCAL, MINICURSOS, CIENTÍFICO, ANAIS, ÁREA DO CONGRESSISTA, INGRESSO, nesta ordem.
+
+Área do Congressista é só um botão para serviço externo. Sem link oficial, ele fica visível, com `aria-disabled="true"` e nome acessível que informa a pendência. Não invente URL.
+
+## Conteúdo
+
+- Não invente datas, locais, pessoas, preços, lotes, hotéis, patrocinadores, links ou números.
+- Sinalize o que falta: "A confirmar", "Em breve" ou "Informação pendente".
+- Hotel sem dados oficiais: "Informações sobre hospedagem em breve".
+- Não reaproveite dados de outra edição ou de outro congresso.
+- Dados de protótipo nunca vão para produção.
+
+## Identidade
+
+- Cada projeto tem identidade própria. O CONEM não é modelo visual dos demais.
+- Paletas: `standards/design-system.md`.
+- Não altere logomarcas nem fotografias oficiais.
+- Tipografia e direção de arte institucionais estão em aberto. Não as defina por conta própria.
+
+## Exige aprovação explícita
+
+- Publicar ou substituir um site em produção.
+- Mudar arquitetura, URL, identidade oficial ou integração crítica.
+- Adicionar dependência estrutural.
+- Incluir script, pixel, mapa, vídeo, formulário ou outro serviço externo.
+- Salvar dados no navegador. Dado pessoal nunca é salvo.
+- Remover funcionalidade.
+- Alterar `shared/content/legal/politicas.md`.
+
+## Entrega
+
+Teste o que foi afetado e relate só o que executou. Build ou teste aprovado não autoriza publicação.
+
+## Onde ler
+
+| Assunto | Documento |
+|---|---|
+| Situação e nomes dos projetos | `docs/projetos.md` |
+| Paletas, módulos e componentes | `standards/design-system.md` |
+| Direção de arte | `standards/visual-identity.md` |
+| Código | `standards/frontend-standards.md` |
+| Responsividade e animação | `standards/responsive-design.md`, `standards/animation-design.md` |
+| Acessibilidade, performance, SEO | arquivos de mesmo nome em `standards/` |
+| Conteúdo e edições | `standards/content-management.md` |
+| Testes e navegadores | `standards/testing.md`, `standards/browser-compatibility.md` |
+| Segurança e integrações | `standards/security.md`, `standards/integrations.md` |
+| Serviços externos | `docs/operations/servicos-externos.md` |
+| Publicação e recuperação | `docs/operations/publicacao-hostinger.md` |

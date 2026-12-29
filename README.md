@@ -2,7 +2,7 @@
 
 Este repositório contém a plataforma digital da Medassina: um site institucional e 15 sites de congressos médicos.
 
-A toolchain de desenvolvimento com Node.js, npm e Vite já está implementada, assim como a infraestrutura compartilhada de estilos, componentes e utilitários. O CONEM possui landing page única, Anais à parte e identidade visual escura aprovada em 2026-12-28. Os outros 14 congressos e o site institucional ainda são stubs técnicos. Nenhum projeto está aprovado para publicação. Dados oficiais da edição CONEM ainda estão pendentes.
+A toolchain de desenvolvimento com Node.js, npm e Vite já está implementada, assim como a infraestrutura compartilhada de estilos, componentes e utilitários. O CONEM possui landing page única, Anais à parte e identidade visual escura aprovada em 2026-12-28. Os outros 14 congressos e o site institucional ainda são stubs técnicos. Nenhum projeto está aprovado para publicação. Os dados da edição exibidos no CONEM são fictícios. A situação de cada projeto está em `docs/projetos.md`.
 
 ## Composição
 
@@ -13,23 +13,23 @@ A plataforma possui 16 experiências digitais:
 
 Os congressos são:
 
-| Congresso | Diretório | URL canônica |
-|---|---|---|
-| CONEM | `congressos/conem/` | `https://medassina.com.br/conem/` |
-| CMED | `congressos/cmed/` | `https://medassina.com.br/cmed/` |
-| CPMED | `congressos/cpmed/` | `https://medassina.com.br/cpmed/` |
-| CGMED | `congressos/cgmed/` | `https://medassina.com.br/cgmed/` |
-| CAMED | `congressos/camed/` | `https://medassina.com.br/camed/` |
-| CAPMED | `congressos/capmed/` | `https://medassina.com.br/capmed/` |
-| CBAMED | `congressos/cbamed/` | `https://medassina.com.br/cbamed/` |
-| CBRMED | `congressos/cbrmed/` | `https://medassina.com.br/cbrmed/` |
-| CCEMED | `congressos/ccemed/` | `https://medassina.com.br/ccemed/` |
-| CCMED | `congressos/ccmed/` | `https://medassina.com.br/ccmed/` |
-| COGMED | `congressos/cogmed/` | `https://medassina.com.br/cogmed/` |
-| CPAMED | `congressos/cpamed/` | `https://medassina.com.br/cpamed/` |
-| CPRMED | `congressos/cprmed/` | `https://medassina.com.br/cprmed/` |
-| CSCMED | `congressos/cscmed/` | `https://medassina.com.br/cscmed/` |
-| CTEM | `congressos/ctem/` | `https://medassina.com.br/ctem/` |
+| Sigla | Nome oficial | Diretório | URL canônica |
+|---|---|---|---|
+| CONEM | Congresso Nordestino de Estudantes de Medicina | `congressos/conem/` | `https://medassina.com.br/conem/` |
+| CMED | Congresso Mineiro de Estudantes de Medicina | `congressos/cmed/` | `https://medassina.com.br/cmed/` |
+| CPMED | Congresso Paulista de Estudantes de Medicina | `congressos/cpmed/` | `https://medassina.com.br/cpmed/` |
+| CGMED | Congresso Gaúcho de Estudantes de Medicina | `congressos/cgmed/` | `https://medassina.com.br/cgmed/` |
+| CAMED | Congresso Amazonense de Estudantes de Medicina | `congressos/camed/` | `https://medassina.com.br/camed/` |
+| CAPMED | Congresso Capixaba de Estudantes de Medicina | `congressos/capmed/` | `https://medassina.com.br/capmed/` |
+| CBAMED | Congresso Baiano de Estudantes de Medicina | `congressos/cbamed/` | `https://medassina.com.br/cbamed/` |
+| CBRMED | Congresso Brasiliense de Estudantes de Medicina | `congressos/cbrmed/` | `https://medassina.com.br/cbrmed/` |
+| CCEMED | Congresso Cearense de Estudantes de Medicina | `congressos/ccemed/` | `https://medassina.com.br/ccemed/` |
+| CCMED | Congresso Carioca de Estudantes de Medicina | `congressos/ccmed/` | `https://medassina.com.br/ccmed/` |
+| COGMED | Congresso Goiano de Estudantes de Medicina | `congressos/cogmed/` | `https://medassina.com.br/cogmed/` |
+| CPAMED | Congresso Paraense de Estudantes de Medicina | `congressos/cpamed/` | `https://medassina.com.br/cpamed/` |
+| CPRMED | Congresso Paranaense de Estudantes de Medicina | `congressos/cprmed/` | `https://medassina.com.br/cprmed/` |
+| CSCMED | Congresso Catarinense de Estudantes de Medicina | `congressos/cscmed/` | `https://medassina.com.br/cscmed/` |
+| CTEM | Congresso Tocantinense das Escolas Médicas | `congressos/ctem/` | `https://medassina.com.br/ctem/` |
 
 A forma canônica das páginas dos congressos usa HTTPS e barra final. A versão sem barra final deverá redirecionar de forma permanente para a versão com barra.
 
@@ -53,7 +53,6 @@ MEDASSINA2027/
 ├── shared/
 │   ├── components/
 │   ├── styles/
-│   ├── scripts/
 │   ├── assets/
 │   ├── content/
 │   └── utilities/
@@ -63,11 +62,15 @@ MEDASSINA2027/
 ├── congressos/
 └── docs/
     ├── architecture/
-    └── decisions/
+    ├── archive/
+    ├── decisions/
+    ├── operations/
+    ├── qa/
+    ├── references/
+    └── projetos.md
 ```
 
 - `package.json`, `package-lock.json` e `scripts/` concentram a automação centralizada do monorepo.
-- `scripts/` não substitui `shared/scripts/`, reservado a comportamentos frontend reutilizáveis.
 - `shared/` concentra recursos reutilizáveis.
 - `shared/content/legal/politicas.md` é a fonte oficial dos textos jurídicos apresentados pelo `LegalModal`.
 - `shared/assets/logos/` guarda as logomarcas institucionais da Medassina.
@@ -104,7 +107,7 @@ Pré-requisitos:
 A instalação das dependências deve ser feita na raiz do monorepo:
 
 ```bash
-npm install
+npm ci
 ```
 
 Comandos de desenvolvimento:
@@ -173,11 +176,17 @@ npm run test:all
 npm run test:shared
 ```
 
+Capturas do piloto em dez larguras, com `npm run dev:conem` ativo e o Google Chrome instalado:
+
+```bash
+npm run screenshots:conem
+```
+
 O comando de desenvolvimento abre somente o projeto solicitado. O site institucional usa a porta `5173` e a raiz `/`. Os congressos usam as portas `5174` a `5188` e o caminho permanente `/<slug>/`.
 
 Cada build gera somente a saída do projeto solicitado, em `dist/<projeto>/`. `build:all` processa os 16 projetos individualmente, sem misturar os diretórios de saída.
 
-Os testes atuais validam a infraestrutura de build e os recursos compartilhados: estrutura do projeto, HTML gerado, incorporação de `shared/`, isolamento da saída, `LegalModal` e `PublicationCard`. Um build ou teste de infraestrutura bem-sucedido não aprova o site para publicação.
+Os testes atuais validam a infraestrutura de build e os recursos compartilhados: estrutura do projeto, nome oficial, HTML gerado, arquivos citados nas páginas, incorporação de `shared/`, isolamento da saída, `LegalModal` e `PublicationCard`. Um build ou teste de infraestrutura bem-sucedido não aprova o site para publicação.
 
 Não inventar comandos diferentes da configuração real do projeto.
 
@@ -197,6 +206,8 @@ Hierarquia de autoridade:
 3. `standards/`.
 4. `AGENTS.md`.
 5. `.cursor/rules/`.
+6. Documentação do projeto e `docs/architecture/`.
+7. Documentação oficial das ferramentas.
 
 Documentos principais:
 
@@ -219,6 +230,11 @@ Documentos principais:
 - `standards/deployment.md`
 - `standards/testing.md`
 - `standards/browser-compatibility.md`
+- `standards/responsive-design.md`
+- `standards/animation-design.md`
+- `docs/projetos.md`: nomes, situação e pendências.
+- `docs/decisions/README.md`: índice de decisões.
+- `docs/operations/README.md`: publicação, virada de edição e Anais.
 
 As Cursor Rules estão em `.cursor/rules/` e orientam a aplicação desses padrões. Elas não substituem nem contradizem os documentos oficiais.
 
@@ -226,7 +242,7 @@ As Cursor Rules estão em `.cursor/rules/` e orientam a aplicação desses padr�
 
 Rules, Agents e Skills têm funções diferentes:
 
-- Rules, em `.cursor/rules/`, são instruções operacionais persistentes.
+- Rules, em `.cursor/rules/`, são instruções curtas. Só `project-governance.mdc` é carregada sempre.
 - Agents, em `.cursor/agents/`, são especialistas que o agente principal pode delegar.
 - Skills, em `.cursor/skills/`, são procedimentos para tarefas específicas.
 
@@ -268,7 +284,7 @@ A hospedagem inicial prevista é a Hostinger, com publicação de arquivos está
 - O site institucional ocupa a raiz de `https://medassina.com.br/`.
 - Cada congresso ocupa sua rota permanente canônica, com HTTPS e barra final.
 
-O processo detalhado está em `standards/deployment.md`. A publicação em produção depende de aprovação humana explícita.
+Os requisitos estão em `standards/deployment.md` e o passo a passo em `docs/operations/publicacao-hostinger.md`. Nunca limpe a pasta raiz da hospedagem: ela contém os 15 congressos. A publicação em produção depende de aprovação humana explícita.
 
 ## Governança essencial
 

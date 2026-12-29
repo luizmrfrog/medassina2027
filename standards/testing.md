@@ -647,6 +647,8 @@ Sempre que aplicável, executar:
 8. Build.
 9. Verificação dos arquivos de saída.
 
+Situação atual: `.github/workflows/verificacao.yml` executa os testes compartilhados, os testes dos 16 projetos e a verificação de dependências em pull requests e na `main`. Lint, acessibilidade automatizada e testes ponta a ponta ainda não estão automatizados.
+
 ### 15.1. Execução seletiva
 
 Os workflows deverão identificar quais projetos foram modificados.
@@ -654,6 +656,8 @@ Os workflows deverão identificar quais projetos foram modificados.
 Alterações em um congresso deverão executar os testes daquele projeto e das dependências compartilhadas afetadas.
 
 Alterações em `shared/` deverão acionar testes dos projetos que utilizam os recursos modificados.
+
+Enquanto a execução completa for rápida, o workflow poderá testar sempre os 16 projetos, o que dispensa a seleção.
 
 ### 15.2. Falhas
 
@@ -721,6 +725,7 @@ Exemplos:
 - Exposição de credenciais.
 - Vulnerabilidade crítica.
 - Site indisponível.
+- Navegação principal sem funcionamento.
 - Inscrições direcionadas ao destino errado.
 - Informações comerciais gravemente incorretas.
 
@@ -732,7 +737,6 @@ Problemas que prejudicam significativamente a experiência ou funcionalidades im
 
 Exemplos:
 
-- Menu principal sem funcionamento.
 - Formulário essencial quebrado.
 - Layout mobile gravemente comprometido.
 - Arquivos científicos incorretos.
@@ -789,6 +793,8 @@ A aprovação final de produção continua sujeita a autorização humana explí
 
 ## 19. Relatórios de testes
 
+Cada verificação deverá receber um destes resultados, com data e evidência: testado e aprovado, testado com problemas, não testado ou pendente de validação manual.
+
 Cada ciclo de validação deverá produzir um registro.
 
 O relatório deverá conter:
@@ -833,7 +839,7 @@ A matriz de acompanhamento deverá contemplar:
 - CSCMED.
 - CTEM.
 
-Para cada projeto, registrar:
+O registro fica em `docs/qa/matriz-16-projetos.md`. Para cada projeto, registrar:
 
 - Testes automatizados.
 - Testes funcionais.

@@ -1,7 +1,8 @@
 /* =====================================================================
    HERO
-   Tela cheia, conteúdo centralizado, foto de fundo em preto e branco
-   misturada ao navy (mix-blend overlay) e degradê nas bordas.
+   Tela cheia, conteúdo centralizado, foto de Recife no fundo com
+   véu navy e grão por cima. A foto some de baixo para cima na
+   passagem para a seção seguinte.
    Ordem no projeto: contador imediatamente abaixo da navegação,
    depois pill de data → título gigante → subtítulo → CTA.
    ===================================================================== */
@@ -18,6 +19,48 @@
   padding-bottom: var(--space-12);
   background-color: var(--color-bg);
   overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgb(0 0 0 / 0.28) 16%,
+    rgb(0 0 0 / 0.78) 34%,
+    #000 52%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgb(0 0 0 / 0.28) 16%,
+    rgb(0 0 0 / 0.78) 34%,
+    #000 52%
+  );
+}
+
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      var(--color-bg) 0%,
+      rgb(var(--navy-900-rgb) / 0.97) 18%,
+      rgb(var(--navy-900-rgb) / 0.84) 46%,
+      rgb(var(--navy-900-rgb) / 0.95) 100%
+    );
 }
 
 .hero__content {

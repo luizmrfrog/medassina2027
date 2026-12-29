@@ -1,5 +1,7 @@
 # Proposta técnica — site-base dos congressos
 
+> **Arquivada em 2026-12-28. Não usar como orientação.** O documento mistura situações já superadas. Consulte `docs/projetos.md`, `docs/architecture/` e `docs/decisions/`.
+
 **Versão:** 1.5  
 **Status:** Revisada após landing page única e Área do Congressista como botão  
 **Data:** 2026-12-27  
@@ -132,12 +134,12 @@ Lucide, carregado de `unpkg.com/lucide@latest`, usado em menu, benefícios, loca
 | Tailwind CSS 3.4.17 | CSS compilado e embutido | Não é dependência do monorepo |
 | Google Fonts | Inter 300–800 e Montserrat 400–900 | Não são tipografia oficial documentada |
 | Lucide `@latest` | Ícones | Versão não fixada |
-| Google Tag Manager | `GTM-KCXGMZF2` | Rastreamento |
-| Meta Pixel | `2140546260075228` | Rastreamento |
+| Google Tag Manager | Código removido | Rastreamento |
+| Meta Pixel | Código removido | Rastreamento |
 | Unsplash | Fundo do local | Imagem de terceiros |
 | YouTube | Capas e iframes com autoplay | Depoimentos |
 | WhatsApp | `wa.me/5562981901910` | Contato e suporte |
-| Eventogyn | Área do congressista e submissão | Integração externa |
+| Plataforma externa da edição de 2026 | Área do congressista e submissão | Integração externa |
 | Jotform | Proposta de minicurso | Integração externa |
 | Letsbook / Atlantica | Reserva do hotel | Link comercial |
 | Google Docs | Escala de apresentações | Documento externo |
@@ -268,7 +270,7 @@ Um único campo `registration.status` controla Hero, botões, seção de ingress
 | `closed` | Inscrições encerradas | Sem destino de compra |
 | `coming-soon` | Inscrições em breve | Sem destino de compra |
 
-O estado inicial da estrutura-base é `available`. Sem `href` confirmado, o botão não aponta para um link inventado nem para o Eventogyn do CONEM.
+O estado inicial da estrutura-base é `available`. Sem `href` confirmado, o botão não aponta para um link inventado nem para a plataforma da edição de 2026.
 
 O original mistura `Esgotado` e `Inscrições encerradas` no mesmo fluxo. Na arquitetura, esses são estados distintos. O CONEM 2026 da referência não define automaticamente o estado do piloto.
 
@@ -317,7 +319,7 @@ Dados configuráveis:
 - Telefone, e-mail e redes, somente se confirmados.
 - Acionamento do `LegalModal`.
 
-O texto do acionamento aprovado é **Políticas, privacidade e proteção de dados**. Os três botões do original não devem duplicar o documento jurídico. O modal oficial já contém privacidade, proteção de dados e cancelamento.
+O texto do acionamento aprovado é **Políticas, privacidade, proteção de dados e cancelamento**. Os três botões do original não devem duplicar o documento jurídico. O modal oficial já contém privacidade, proteção de dados e cancelamento.
 
 O componente não inclui cores do CONEM. Cada projeto define aparência por tokens. A hierarquia das colunas permanece a mesma.
 
@@ -365,9 +367,9 @@ Não confirmar como vigentes, porque pertencem à referência do CONEM 2026 ou n
 - Local Shopping RioMar Recife como dado republicável.
 - Preços R$ 260, R$ 305, ISS de 5%, desconto de 30% e promocode `CONEM26`.
 - Taxa de submissão R$ 55,00.
-- Links de Eventogyn, Jotform, Letsbook, Google Docs e WhatsApp.
+- Links da plataforma de 2026, Jotform, Letsbook, Google Docs e WhatsApp.
 - Telefones divergentes: `(63) 99242-1841` no rodapé e `+55 (62) 98190-1910` nos links.
-- E-mails `adm@medassina.com.br` e `privacidade@eventogyn.com.br` aparecem no arquivo; o uso público depende da fonte oficial já aprovada em `politicas.md`, sem reescrevê-la.
+- E-mails de contato aparecem no arquivo; o uso público depende da fonte oficial já aprovada em `politicas.md`, sem reescrevê-la.
 - Instagram sem URL.
 - Nomes Kleyviany, Amanda e Lucas, instituições e vídeos.
 - Patrocinadores MedGrupo, Dasa Educa, Smart e o arquivo `c1b.webp`.

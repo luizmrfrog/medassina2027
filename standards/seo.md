@@ -392,11 +392,13 @@ Regras:
 - Evitar URLs duplicadas.
 - Informar a localização correta do sitemap.
 
-Quando a estrutura de publicação exigir, poderão existir sitemaps separados por projeto.
+Cada projeto terá seu próprio sitemap, por exemplo `https://medassina.com.br/conem/sitemap.xml`. O `robots.txt` da raiz lista os sitemaps dos projetos publicados.
 
 ### 10.2. Robots.txt
 
-Cada projeto deverá possuir configuração de robots.txt compatível com sua estrutura de publicação. Projetos ainda em stub técnico recebem `robots.txt` e sitemap quando o desenvolvimento da página for autorizado. O CONEM já possui esses arquivos.
+Deverá existir um único `robots.txt`, na raiz do domínio, mantido em `site/medassina/robots.txt`. Buscadores ignoram esse arquivo em subpastas, portanto os congressos não deverão possuir `robots.txt` próprio.
+
+O sitemap de cada congresso será criado quando o desenvolvimento da página for autorizado e incluído no `robots.txt` da raiz quando o site for publicado.
 
 O arquivo deverá permitir o rastreamento dos conteúdos públicos relevantes.
 
@@ -679,7 +681,7 @@ Um projeto deverá ser considerado aprovado em SEO quando:
 - Possuir canonical adequada.
 - Possuir Open Graph configurado.
 - Possuir sitemap válido.
-- Possuir robots.txt adequado.
+- Estar listado no robots.txt da raiz, quando publicado.
 - Possuir dados estruturados quando aplicáveis.
 - Apresentar links internos funcionais.
 - Não apresentar problemas graves de indexação.

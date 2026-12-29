@@ -17,7 +17,7 @@ Auditar SEO técnico e de conteúdo de um projeto, respeitando URLs permanentes 
 
 ## Pré-requisitos
 
-1. Ler `standards/seo.md` e `.cursor/rules/seo.mdc`.
+1. Ler `standards/seo.md`.
 2. Identificar a URL canônica do projeto.
 3. Confrontar metadados com o conteúdo visível e confirmado.
 
@@ -31,7 +31,7 @@ Auditar SEO técnico e de conteúdo de um projeto, respeitando URLs permanentes 
 6. Verificar Open Graph e, quando aplicável, Twitter card, com URLs absolutas.
 7. Verificar links internos, inclusive institucional ↔ congressos quando existirem.
 8. Verificar dados estruturados somente com informação real e visível. Sem dado oficial, não preencher Event com invenção.
-9. Verificar sitemap e robots quando fizerem parte do escopo atual.
+9. Verificar o sitemap do projeto e sua presença no `robots.txt` único de `site/medassina/`. Congresso não possui `robots.txt` próprio.
 10. Verificar textos alternativos e conteúdo duplicado entre congressos.
 11. Confirmar que homologação, se existir, não compete com a URL oficial.
 12. Registrar o que não pôde ser verificado, como indexação real no Search Console.
