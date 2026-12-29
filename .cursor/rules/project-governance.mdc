@@ -64,6 +64,8 @@ VISÃO, LOCAL, MINICURSOS, CIENTÍFICO, ANAIS, ÁREA DO CONGRESSISTA, INGRESSO, 
 - Publicar ou substituir um site em produção.
 - Mudar arquitetura, URL, identidade oficial ou integração crítica.
 - Adicionar dependência estrutural.
+- Incluir script, pixel, mapa, vídeo, formulário ou outro serviço externo.
+- Salvar dados no navegador. Dado pessoal nunca é salvo.
 - Remover funcionalidade.
 - Alterar `shared/content/legal/politicas.md`.
 
@@ -84,4 +86,5 @@ Teste o que foi afetado e relate só o que executou. Build ou teste aprovado nã
 | Conteúdo e edições | `standards/content-management.md` |
 | Testes e navegadores | `standards/testing.md`, `standards/browser-compatibility.md` |
 | Segurança e integrações | `standards/security.md`, `standards/integrations.md` |
+| Serviços externos | `docs/operations/servicos-externos.md` |
 | Publicação e recuperação | `docs/operations/publicacao-hostinger.md` |

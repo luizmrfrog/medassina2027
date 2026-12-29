@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { build } from 'vite';
 import { DIST_ROOT, PROJECTS, REPO_ROOT, resolveProjectSelection } from './projects.mjs';
+import { findHtmlSecurityIssues, readContentSecurityPolicy } from './security-check.mjs';
 
 const SHARED_MARKER = 'medassina-shared-toolchain';
 
@@ -127,6 +128,9 @@ function validateHtml(project, htmlPath) {
   const relativePath = relative(project.outDir, htmlPath);
 
   validateLocalReferences(project, htmlPath, html);
+
+  const securityIssues = findHtmlSecurityIssues(html, readContentSecurityPolicy());
+  assert(securityIssues.length === 0, `${project.id}/${relativePath}: ${securityIssues.join('; ')}.`);
 
   assert(html.includes('<html lang="pt-BR">'), `${project.id}/${relativePath} deve declarar lang="pt-BR".`);
   assert(html.includes('<main'), `${project.id}/${relativePath} deve conter um elemento main.`);

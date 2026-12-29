@@ -103,6 +103,7 @@ Essa ordem evita que uma página nova procure arquivos que ainda não chegaram.
 
 - [ ] A página abre em uma janela anônima, sem erro no console.
 - [ ] `http://`, `www` e o endereço sem barra final levam ao endereço oficial.
+- [ ] O console não mostra recurso bloqueado pela Content-Security-Policy.
 - [ ] Um endereço inexistente mostra a página 404.
 - [ ] `https://medassina.com.br/robots.txt` lista o sitemap do projeto.
 - [ ] Os PDFs dos Anais continuam baixando.

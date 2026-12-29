@@ -11,7 +11,8 @@ Registram decisões do usuário e escolhas técnicas aprovadas. Entre decisões 
 | 2026-12-27 | [Landing única e Anais](2026-12-27-landing-page-unica-congressos.md) | Vigente. Substitui o modelo de páginas separadas |
 | 2026-12-27 | [Área do Congressista só como botão](2026-12-27-area-do-congressista-botao.md) | Vigente. Complementada em 2026-12-28 |
 | 2026-12-28 | [Identidade escura e contatos do CONEM](2026-12-28-conem-identidade-conteudo.md) | Vigente. Cores serão revistas com o usuário |
-| 2026-12-28 | [Nomes, servidor, políticas e regras](2026-12-28-revisao-documental-e-publicacao.md) | Vigente |
+| 2026-12-28 | [Nomes, servidor, políticas e regras](2026-12-28-revisao-documental-e-publicacao.md) | Vigente. Proteção entre sites definida em 2026-12-29 |
+| 2026-12-29 | [Proteção entre os sites do mesmo domínio](2026-12-29-protecao-entre-sites.md) | Vigente |
 
 ## Modelo para novas decisões
 

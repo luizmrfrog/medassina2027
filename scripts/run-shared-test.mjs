@@ -5,6 +5,7 @@ import { hasOfficialPublicationData, normalizePublication } from '../shared/comp
 import { prefersReducedMotion } from '../shared/utilities/motion.js';
 import { sharedAssetUrl, withBase } from '../shared/utilities/assets.js';
 import { REPO_ROOT, SHARED_ROOT } from './projects.mjs';
+import { findHtmlSecurityIssues, findStorageIssues, readContentSecurityPolicy } from './security-check.mjs';
 
 function assert(condition, message) {
   if (!condition) {
@@ -37,6 +38,20 @@ assert(normalizePublication({}).fileHref === '', 'PublicationCard não pode inve
 assert(withBase('assets/shared/logos/LOGO_MEDASSINA.webp', '/') === '/assets/shared/logos/LOGO_MEDASSINA.webp', 'URL institucional de asset compartilhado incorreta.');
 assert(sharedAssetUrl('logos/LOGO_MEDASSINA.webp', '/conem/') === '/conem/assets/shared/logos/LOGO_MEDASSINA.webp', 'URL de asset compartilhado com base de congresso incorreta.');
 assert(typeof prefersReducedMotion({ matches: true }) === 'boolean', 'Utilitário de movimento reduzido inválido.');
+
+const policy = readContentSecurityPolicy();
+assert(!/script-src[^;]*'unsafe-(?:inline|eval)'/.test(policy), 'A Content-Security-Policy não pode liberar scripts embutidos em geral.');
+assert(findHtmlSecurityIssues('<script src="/a.js"></script><a href="https://wa.me/1">x</a>', policy).length === 0, 'A verificação de segurança recusou uma página válida.');
+for (const unsafeHtml of [
+  '<script src="https://exemplo.com/a.js"></script>',
+  '<script>alert(1)</script>',
+  '<button onclick="a()">x</button>',
+  '<iframe src="https://exemplo.com/"></iframe>',
+  '<link rel="stylesheet" href="https://exemplo.com/a.css">',
+]) {
+  assert(findHtmlSecurityIssues(unsafeHtml, policy).length === 1, `A verificação de segurança deixou passar: ${unsafeHtml}`);
+}
+assert(findStorageIssues().length === 0, `Gravação no navegador sem autorização: ${findStorageIssues().join(', ')}. Consulte docs/operations/servicos-externos.md.`);
 
 const requiredFiles = [
   'shared/styles/tokens/core.css',
