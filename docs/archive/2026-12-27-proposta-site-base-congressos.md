@@ -134,8 +134,8 @@ Lucide, carregado de `unpkg.com/lucide@latest`, usado em menu, benefícios, loca
 | Tailwind CSS 3.4.17 | CSS compilado e embutido | Não é dependência do monorepo |
 | Google Fonts | Inter 300–800 e Montserrat 400–900 | Não são tipografia oficial documentada |
 | Lucide `@latest` | Ícones | Versão não fixada |
-| Google Tag Manager | `GTM-KCXGMZF2` | Rastreamento |
-| Meta Pixel | `2140546260075228` | Rastreamento |
+| Google Tag Manager | Código removido | Rastreamento |
+| Meta Pixel | Código removido | Rastreamento |
 | Unsplash | Fundo do local | Imagem de terceiros |
 | YouTube | Capas e iframes com autoplay | Depoimentos |
 | WhatsApp | `wa.me/5562981901910` | Contato e suporte |
